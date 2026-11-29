@@ -82,13 +82,13 @@ Use Svelte 5 runes (`$state`, `$derived`, `$effect`, `$props`), not legacy `expo
 
 ## Commands
 
-Node 22 (`.nvmrc`). SvelteKit 2, Svelte 5, Vite 8, TypeScript 6 (versions pinned in `package-lock.json`).
+Node 22 (`.nvmrc`). SvelteKit 3, Svelte 5, Vite 8, TypeScript 6 (versions pinned in `package-lock.json`; decision D-002). SvelteKit config lives in the `sveltekit()` call in `vite.config.ts` (there is no `svelte.config.js`), and library imports use `#lib/…` rather than `$lib/…`.
 
 ```
 npm ci             # install exactly what package-lock.json pins
 npm run dev        # local dev server at http://localhost:5173/ (base path '')
 npm run build      # static build to build/, assets under /living-world/_app/
-BASE_PATH='' npm run build   # build for serving from a domain root
+BASE_PATH='' npm run build   # build for serving from a domain root (any other value must start with '/'; the build fails otherwise)
 npm run preview    # serve the production build locally
 npm run check      # svelte-kit sync + svelte-check (types)
 npm run verify     # every check CI runs, in one command (added by P0-13)

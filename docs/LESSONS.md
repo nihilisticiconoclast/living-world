@@ -73,7 +73,7 @@ Taken forward: any PR that edits a section of DESIGN.md that a script reads must
 
 29 November 2026. `tasks/P0-06.md` specified "SvelteKit 2" and a `svelte.config.js`, written from Claude's knowledge. By the time Gemini ran it, `npx sv create` defaulted to **SvelteKit 3**, which drops `svelte.config.js`. Gemini followed the brief (correctly) and flagged the divergence (also correctly). The cost: we start on a superseded major version, whose **1 high, 1 moderate and 3 low** `npm audit` advisories are fixed only in Kit ≥ 3.0–3.1. None of them can be exploited on a static Pages site, because all are in the server runtime.
 
-Two things kept this cheap: the brief asked for exact versions in the PR, and the agent reported a divergence rather than silently picking one. Taken forward: when a brief names a tool version, Claude checks the current release before handing it over (CLAUDE.md rule 10, applied to tooling), and any brief that pins a version says why. The Kit 2 vs 3 decision is P0-15.
+Two things kept this cheap: the brief asked for exact versions in the PR, and the agent reported a divergence rather than silently picking one. Taken forward: when a brief names a tool version, Claude checks the current release before handing it over (CLAUDE.md rule 10, applied to tooling), and any brief that pins a version says why. The Kit 2 vs 3 decision was P0-15, which migrated to Kit 3 (D-002): 8 files, audit 5 advisories → 0. The migration tool missed two type errors that only appeared once config moved into a type-checked `.ts` file, so its "All tasks applied successfully!" was not the end of the check.
 
 ### LW-3. Reproducible is a property of the thing you commit, not of everything
 
