@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Act2BusScale from '#lib/components/acts/Act2BusScale.svelte';
 	import Act3TrueSizeDrag from '#lib/components/acts/Act3TrueSizeDrag.svelte';
 </script>
 
@@ -9,6 +10,7 @@
 		about how satellites are now measuring <strong>how much the world's forests weigh</strong>.
 	</p>
 
+	<Act2BusScale />
 	<Act3TrueSizeDrag />
 </main>
 
