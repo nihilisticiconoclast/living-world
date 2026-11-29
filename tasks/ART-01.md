@@ -4,9 +4,9 @@
 
 ## What this is
 
-The site's look is set by Gemini's own concept art: the painted cross-section of rainforest, oak woodland and boreal forest under a satellite. The page now uses that image as a **placeholder** (`static/plates/cross-section-concept.webp`, labels painted out), with live animation drawn on top of it in code: radar pulses, sunlight rays, the trunk lighting up, the soil breathing, and a height scale.
+The site's look is set by Gemini's own concept art: the painted cross-section of rainforest, oak woodland and boreal forest under a satellite. The page now uses Gemini's full-resolution redraw of it (`static/plates/cross-section.webp`, 2392 × 1258, no text or marks, received 29 November 2026), with live animation drawn on top of it in code: radar pulses, sunlight rays, the trunk lighting up, the soil breathing, and a height scale.
 
-The placeholder is a 763 × 413 screenshot, so it goes soft at full width, and everything is baked into one flat picture. This task replaces it with **the same picture, redrawn at full resolution and split into layers**, so code can move the pieces independently.
+It is still one flat picture. This task's remaining work is **the same picture split into layers**, so code can move the pieces independently (the satellite drifting, the soil peeling back).
 
 Attach the concept image (`1795968747658_image.png`, the cross-section) to the Gemini conversation as the style reference.
 
