@@ -1,0 +1,48 @@
+/* Generated from DESIGN.md §2. Do not edit by hand: change DESIGN.md first. */
+:root {
+  /* Paper */
+  --paper-vellum: #F7F0DF;
+  --paper-manilla: #F2E8CF;
+  --paper-cardstock: #E6D7B5;
+
+  /* Map */
+  --map-sea-buff: #E8DEC4;
+  --map-land-warm: #EFE5CD;
+
+  /* Ink */
+  --ink-sepia: #241F1A;
+  --ink-umber: #3A3128;
+  --ink-walnut: #594D40;
+
+  /* Lines */
+  --border-control: #7C6B50;
+  --rule-engraved: #B8A684;
+
+  /* Accents */
+  --accent-moss: #2D4F38;
+  --accent-sage: #3C5947;
+  --accent-ochre: #784C0A;
+  --accent-sienna: #8A3A22;
+  --accent-radar: #9A6314;
+
+  /* Biomass density ramp, stops 1-7 (0 -> 450+ t/ha) */
+  --ramp-biomass-1: #EFE5CD;
+  --ramp-biomass-2: #CBC297;
+  --ramp-biomass-3: #9FA76F;
+  --ramp-biomass-4: #758B54;
+  --ramp-biomass-5: #4E7143;
+  --ramp-biomass-6: #2F5638;
+  --ramp-biomass-7: #1D3A2A;
+
+  /* Ten-year change ramp, stops 1-5 (-150 -> +150 t/ha) */
+  --ramp-change-1: #8C4A1C;
+  --ramp-change-2: #C78B4E;
+  --ramp-change-3: #F2E8CF;
+  --ramp-change-4: #6E9E8C;
+  --ramp-change-5: #2B6659;
+
+  /* Font stacks */
+  --font-serif: Newsreader, Georgia, serif;
+  --font-sans: Jost, "Futura", "Century Gothic", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
