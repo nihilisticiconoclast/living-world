@@ -34,8 +34,8 @@ Status key: ☐ to do · ◐ in progress · ☑ done · ⏸ blocked
 | ☑ P0-01 | Write `DESIGN.md` (tokens, ramps, type rules, banned list) and `CLAUDE.md` (agent rules, link to DESIGN.md, branch/PR workflow) | Claude | — | Both files merged; every token in README matches DESIGN.md |
 | ☑ P0-02 | Write `.claude/skills/archival-cartography/SKILL.md` (scale metaphors, Martini Glass pacing, label typography, ramp rules) | Claude | P0-01 | Skill merged |
 | ☑ P0-03 | Write the task brief template `tasks/_TEMPLATE.md` and briefs for all Phase 0–1 tasks | Claude | P0-01 | Briefs exist for every P0/P1 task |
-| P0-04 | Add `.gitignore` (Node, Python, `.svelte-kit/`, `build/`, `pipeline/raw/`, `.env`) | Mistral | P0-03 | File matches the brief's list exactly |
-| ⏸ P0-05 | Add an empty `static/.nojekyll` and a `LICENSE` file (licence chosen by James) | Mistral | P0-03, licence decision | Both files present |
+| ☑ P0-04 | Add `.gitignore` (Node, Python, `.svelte-kit/`, `build/`, `pipeline/raw/`, `.env`) | Mistral | P0-03 | File matches the brief's list exactly |
+| P0-05 | Add an empty `static/.nojekyll` and an MIT `LICENSE` file | Mistral | P0-03 | Both files present |
 | P0-06 | Scaffold SvelteKit + TypeScript + adapter-static, `prerender = true`, `paths.base = '/living-world'` in production | Gemini | P0-03 | `npm run build` produces `build/index.html`; dev server runs |
 | P0-07 | Write `src/lib/styles/tokens.css`, copying every colour token from DESIGN.md into CSS custom properties exactly | Mistral | P0-01, P0-06 | Script diff of hexes against DESIGN.md shows zero mismatches |
 | P0-08 | Download Newsreader, Jost and IBM Plex Mono WOFF2 files (weights listed in the brief) into `static/fonts/` and write the `@font-face` rules | Mistral | P0-06 | Fonts load locally with no external requests; total ≤ 200 KB |

@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Status** | Proposed (James to confirm) |
+| **Status** | Adopted |
 | **Date** | 29 November 2026 |
-| **Decided by** | Claude, pending James |
+| **Decided by** | Claude; confirmed by James, 29 November 2026 |
 
 ## Problem
 
@@ -20,7 +20,7 @@ This site is different in one respect: GitHub Pages serves files from the build,
 | B. Store data as GitHub Release assets; the deploy workflow downloads a pinned release | History stays small; data versions are explicit | More moving parts; the deploy depends on the release existing; local dev needs a fetch step |
 | C. Git LFS | Transparent in git | LFS bandwidth quotas; Pages doesn't serve LFS files; adds a dependency for every agent |
 
-## Decision (proposed)
+## Decision
 
 **Option A, with discipline.**
 
