@@ -1,0 +1,110 @@
+{
+  "biomass-first-scene": {
+    "act": "III",
+    "measure": "event date",
+    "source": {
+      "locator": "Image description, paragraph 2 (published 23 June 2025)",
+      "title": "Biomass sees through rainforest",
+      "url": "https://www.esa.int/media/biomass-sees-through-rainforest"
+    },
+    "text": "Biomass's first P-band acquisition was over northern Brazil in June 2025",
+    "unit": "date",
+    "value": "22 May 2025"
+  },
+  "biomass-scene-dimensions": {
+    "act": "III",
+    "measure": "scene footprint",
+    "source": {
+      "locator": "Image description, paragraph 3 (23 June 2025)",
+      "title": "Biomass sees through rainforest",
+      "url": "https://www.esa.int/media/biomass-sees-through-rainforest"
+    },
+    "text": "Biomass's first image covered about 100 km × 60 km",
+    "unit": "km",
+    "value": "100 × 60"
+  },
+  "bolivia-loss-rank-2025": {
+    "act": "III",
+    "measure": "primary forest loss",
+    "source": {
+      "locator": "Section 'Commodity Expansion Drove Forest Loss in Latin America and Southeast Asia' — Bolivia, paragraph 1",
+      "title": "Tropical Rainforest Loss Slowed in 2025, but Fire is a Growing Threat to Forests Worldwide (WRI Global Forest Review)",
+      "url": "https://gfr.wri.org/latest-analysis-deforestation-trends"
+    },
+    "text": "Bolivia recorded its second-highest primary forest loss on record in 2025",
+    "unit": "rank",
+    "value": "second-highest on record"
+  },
+  "earth-mean-radius": {
+    "act": "III",
+    "measure": "constant",
+    "source": {
+      "locator": "Section 4 (Numerical values — Derived Geometric Constants), p. 131",
+      "title": "Geodetic Reference System 1980 (Moritz, 2000, Journal of Geodesy 74(1): 128–133)",
+      "url": "https://doi.org/10.1007/s001900050278"
+    },
+    "text": "Earth's mean radius is 6,371 km",
+    "unit": "km",
+    "value": 6371
+  },
+  "gloucestershire-area": {
+    "act": "III",
+    "measure": "area",
+    "source": {
+      "locator": "CSV rows for CTYUA24CD=E10000013 (Gloucestershire) and E06000025 (South Gloucestershire), column AREALHECT",
+      "title": "Standard Area Measurements for the County and Unitary Authorities (December 2024) in the UK",
+      "url": "https://geoportal.statistics.gov.uk/datasets/standard-area-measurements-for-the-county-and-unitary-authorities-december-2024-in-the-uk/about"
+    },
+    "text": "Ceremonial Gloucestershire covers 3,149 km²",
+    "unit": "km²",
+    "value": 3149
+  },
+  "greater-london-area": {
+    "act": "III",
+    "measure": "area",
+    "source": {
+      "locator": "CSV row 8 (ObjectId 7, RGN24CD=E12000007, London), column AREALHECT",
+      "title": "Standard Area Measurements for the Regions (December 2024) in EN",
+      "url": "https://geoportal.statistics.gov.uk/datasets/standard-area-measurements-for-the-regions-december-2024-in-en/about"
+    },
+    "text": "Greater London's land area is 1,572 km²",
+    "unit": "km²",
+    "value": 1572
+  },
+  "tropical-primary-loss-2025": {
+    "act": "III",
+    "measure": "primary forest loss",
+    "source": {
+      "locator": "Opening section, paragraph 3 (updated April 29, 2026)",
+      "title": "Tropical Rainforest Loss Slowed in 2025, but Fire is a Growing Threat to Forests Worldwide (WRI Global Forest Review)",
+      "url": "https://gfr.wri.org/latest-analysis-deforestation-trends"
+    },
+    "text": "Tropical primary forest loss in 2025 was 4.3 million hectares",
+    "unit": "Mha",
+    "value": 4.3
+  },
+  "tropical-primary-loss-change-2025": {
+    "act": "III",
+    "measure": "primary forest loss",
+    "source": {
+      "locator": "Opening section, first chart title (and opening paragraph 1), updated April 29, 2026",
+      "title": "Tropical Rainforest Loss Slowed in 2025, but Fire is a Growing Threat to Forests Worldwide (WRI Global Forest Review)",
+      "url": "https://gfr.wri.org/latest-analysis-deforestation-trends"
+    },
+    "text": "2025's tropical primary forest loss was 36% lower than 2024's",
+    "unit": "%",
+    "value": "−36"
+  },
+  "tropical-primary-loss-pitches-per-minute": {
+    "act": "III",
+    "measure": "derived: tropical-primary-loss-2025 / football-pitch-dimensions / minutes in a year",
+    "source": {
+      "locator": "",
+      "title": "",
+      "url": ""
+    },
+    "text": "2025's loss is equivalent to more than 11 football pitches every minute",
+    "unit": "pitches/min",
+    "value": 11
+  }
+}
