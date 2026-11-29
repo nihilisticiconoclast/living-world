@@ -59,9 +59,9 @@ This comes before any storytelling code because the story is built around these 
 |---|---|---|---|---|
 | ☑ P1-01 | Extract every figure, date and citation the Acts plan to show into `data/claims.csv` (claim, act, value, unit, **measure** from `docs/GLOSSARY.md`, cited source) | Claude | P0-03, P0-14 | List complete and agreed with James |
 | ☑ P1-02 | For each claim, find the primary source (paper, dataset page, ESA/NASA release), record the URL, the exact quote or table reference, and the value found | Gemini | P1-01 | Every row has a source URL and the value found |
-| P1-03 | Independently spot-check P1-02: every headline figure, every `partial` and rank claim, plus a random 30% of the rest, **oversampling `high` confidence**. Mark rows verified / corrected / unsupported / dropped. Record results against H1–H5 in `docs/HYPOTHESES.md` | Claude | P1-02 | No row left unmarked; unsupported claims removed from the plan; hypothesis verdicts recorded |
+| P1-03 | Independently spot-check P1-02, **in Act order: Act III's five claims first, then Act II's**, then the rest: every headline figure, every `partial` and rank claim, plus a random 30% of the rest, oversampling `high` confidence. Mark rows verified / corrected / unsupported / dropped; split bundled rows (e.g. `wytham-large-tree-threshold`); add bus length and width. Record results against H1–H6 | Claude | P1-02 | No row left unmarked; unsupported claims removed from the plan; hypothesis verdicts recorded |
 | ☑ P1-04 | Check the colour ramps for colourblind safety: compute CIE L\* and ΔE between adjacent stops under protanopia, deuteranopia and tritanopia simulation (e.g. `colorspacious`) | Gemini | P0-01 | Script and results committed; Claude adjusts the ramps if any adjacent pair is too close |
-| P1-05 | Reformat `data/claims.csv` into `src/lib/data/sources.json` (id, short citation, URL) using the given schema | Mistral | P1-03 | Valid JSON, same row count as the verified rows |
+| P1-05 | Reformat `data/claims.csv` into `src/lib/data/sources.json` (id, short citation, URL) using the given schema. **Run once Act III's claims are marked, and again after each P1-03 batch**, so footprints appear as soon as their figures are verified | Mistral | P1-03 (first batch) | Valid JSON, same row count as the verified rows |
 
 Known items to resolve in P1: Biomass L2A/L2B release dates, the current CCI Biomass version and its release date, the three European forest-sink papers and their percentages, the 2025 tropical primary forest loss figure, the Wytham Woods 409.9 vs 231.9 t/ha comparison, the African plot biomass figures, Pan et al. (2024) soil/biomass shares, Menara's height, and the bus kerb weight.
 
@@ -71,17 +71,19 @@ Known items to resolve in P1: Biomass L2A/L2B release dates, the current CCI Bio
 
 *Gate: both Acts work at 1440 px and 375 px, with a static fallback under `prefers-reduced-motion`.*
 
+**Reordered 29 November 2026:** Phase 2 now runs **in parallel with** P1-03 rather than after it. Components render unverified figures as a visible `TODO(source)` (and Act III draws no footprint) until P1-03 verifies them and P1-05 regenerates `sources.json`. No unverified number can reach the page. Act III goes first because it needs only five claims.
+
 These two Acts need the least data and are the most original, so they come first. Either one could stand alone as a portfolio piece.
 
 | ID | Task | Owner | Depends on | Done when |
 |---|---|---|---|---|
-| P2-01 | Write the layout brief and component contracts for Acts II and III (props, scroll steps, data shapes, mobile stacking) | Claude | P1-03 | James signs off the brief |
+| ☑ P2-01 | Layout brief and component contracts for Acts II and III: `docs/design/acts-II-III.md` (steps, comparators, the `claims.ts`/`<Fig>` contract, `TODO(source)` rule) | Claude | P1-01 | James signs off (merging the doc) |
 | P2-02 | Fetch the Wytham Woods summary tree table from Zenodo and write `pipeline/wytham.py` to produce `static/data/wytham_trees.json` (diameter, biomass, live/dead) and the size-class summary | Gemini | P1-03 | Script reproduces the verified per-hectare totals |
 | P2-03 | Build `Act2BusScale.svelte`: bus outlines (formula prediction) → solid buses (laser-scanned), large-tree highlight, Scrollama steps | Gemini | P2-01, P2-02 | Matches the brief; bus counts come from the data, not hard-coded |
 | P2-04 | Draw a single bus silhouette SVG (side elevation, single colour, to the dimensions in the brief) | Gemini | P2-01 | One clean SVG file with no embedded raster images |
-| P2-05 | Prepare the Natural Earth 1:50m TopoJSON and the footprint GeoJSONs (Biomass scene, 2025 loss as an equal-area disc or real region, Wytham inset) | Gemini | P1-03 | Files committed; areas from `d3.geoArea × R²` within 1% of target |
-| P2-06 | Build `Act3TrueSizeDrag.svelte`: d3-geo rotation dragging, antimeridian unwrapping, origin ghost, projection switch (Winkel Tripel / Equal Earth / Mercator), area and *k*(φ) cartouche | Gemini | P2-01, P2-05 | Dragged area stays constant; no tears at ±180° |
-| P2-07 | Write unit tests for the area and antimeridian helper functions (cases provided in the brief) | Mistral | P2-06 | Tests pass |
+| P2-05 | `claims.ts` + `<Fig>` (verified value or `TODO(source)`) and `geo/footprints.ts` (area-preserving disc, rectangle, sphere rotation, *k*), with tests. Natural Earth comes from `world-atlas`, so no pipeline is needed | Gemini | P2-01 | `npm test` covers every hazard in the brief; negative check shows a planar move failing area preservation |
+| P2-06 | Build `Act3TrueSizeDrag.svelte`: four scroll steps, then an open plate with draggable true-size footprints, a projection toggle (Equal Earth / Winkel Tripel / Mercator) and a live cartouche | Gemini | P2-05 | Area constant while dragging; Mercator *k* over Britain ≈ 2.70; `TODO(source)` and no footprint when unverified; DESIGN §11 screenshots |
+| ~~P2-07~~ | *Folded into P2-05, whose brief requires a test for every geometry hazard* | — | — | — |
 | P2-08 | Visual quality check of Acts II and III: desktop and mobile screenshots against DESIGN.md; list violations as surgical edits | Claude | P2-03, P2-06 | Zero banned-list violations |
 | P2-09 | Apply the fixes from the P2-08 review | Gemini | P2-08 | Claude re-checks and passes |
 | P2-10 | Accessibility pass: alt text and ARIA labels for every figure, from the wording Claude supplies | Mistral | P2-08 | Every SVG and interactive control has the specified label |
@@ -141,4 +143,4 @@ This is the riskiest phase because the data export is heavy. If it slips, Acts I
 |---|---|
 | Claude | 18: briefs, design system, lessons and standards, decisions, reviews, fact sign-off, captions |
 | Gemini | 23: pipelines, components, illustration, research, fonts, hosting smoke test, verification suite, fixes |
-| Mistral | 8: config files, token copying, tests, labels, attribution, spelling |
+| Mistral | 7: config files, token copying, labels, attribution, spelling |
