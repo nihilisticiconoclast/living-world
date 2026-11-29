@@ -44,8 +44,15 @@ Written 29 November 2026, before P1-01 (listing the claims) and P1-02 (finding s
 **Expected:** rank-type claims ("second-highest on record", "tallest known", "first time") will have the lowest verification rate of any claim type.
 **🔵 Open.**
 
+### H6. P1-02 match distribution across the 69 non-derived claims (Gemini)
+Written 29 November 2026, before running any primary-source searches for P1-02.
+**Expected:** across the 69 non-derived rows in `data/claims.csv`, roughly **55%** (`yes`, ~38 rows), **22%** (`partial`, ~15 rows — rounding, version/date drift, measure mismatch, or unstated rank), **10%** (`no`, ~7 rows), and **13%** (`not_found`, ~9 rows — mostly recent 2026 agency releases, gallery specifics, or paywalled/unverifiable 2026 European sink studies).
+**Why:** pre-2025 peer-reviewed papers, physical/geographic specs, and 2025 launches (Biomass, AlphaEarth) are well-documented, whereas 2026 release dates (EUDR, CCI Biomass v7.0, Biomass L2A/L2B, anniversary gallery) and three 2026 European sink papers carry much higher risk of drift, version supersession, or missing primary verification.
+**Observed (P1-02, 29 November 2026, n = 69 non-derived rows):** **78.3%** `yes` (54), **17.4%** `partial` (12), **4.3%** `no` (3), **0.0%** `not_found` (0). Every 2026 agency release and peer-reviewed paper (Ritter et al., Kowalski et al., Besnard et al., Brandt et al. CHMv2, CCI Biomass v7.0, WRI/UMD GLAD April 2026) existed and was retrieved directly; however, 6 of 8 European sink rows ended `partial` on measure/scope caveats, and the three outright `no` rows were `biomass-first-scene` (captured 22 May 2025, released 23 June 2025), `bus-kerb-weight` (12.0 t unladen in official Wrightbus/TfL specs vs 12.65 t), and `bus-height` (4.42 m vs 4.39 m).
+**❌ Wrong** — `yes` was 23 percentage points higher than expected and `not_found` was 0% vs 13% predicted; the sharpest errors were in the bus specs and capture-vs-release date rather than missing 2026 papers. (Pending Claude's independent spot-check in P1-03.)
+
 ---
 
 ## Tally
 
-*Computed from the entries above when the first result is in.*
+Counted from H1–H6 above (6 entries): **0 ✅ Held · 1 ❌ Wrong · 0 🟡 Wrong in size · 5 🔵 Open**.
