@@ -1,4 +1,28 @@
 {
+  "biomass-builder": {
+    "act": "I",
+    "measure": "event detail",
+    "source": {
+      "locator": "Paragraph 6 (29 April 2025 press release)",
+      "title": "Airbus built forest monitoring satellite Biomass successfully launched | Airbus",
+      "url": "https://www.airbus.com/en/newsroom/press-releases/2025-04-airbus-built-forest-monitoring-satellite-biomass-successfully"
+    },
+    "text": "Biomass was built by an industrial team led by Airbus UK",
+    "unit": "text",
+    "value": "Airbus UK"
+  },
+  "biomass-data-open": {
+    "act": "I",
+    "measure": "event date",
+    "source": {
+      "locator": "Publication date header (26 JAN. 2026) and paragraph 5",
+      "title": "ESA’s Biomass goes live with data now open to all",
+      "url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/futureeo/biomass/esa-s-biomass-goes-live-with-data-now-open-to-all"
+    },
+    "text": "ESA opened Biomass data to the public on 26 January 2026",
+    "unit": "date",
+    "value": "26 January 2026"
+  },
   "biomass-first-scene": {
     "act": "III",
     "measure": "event date",
@@ -10,6 +34,90 @@
     "text": "Biomass's first P-band acquisition was over northern Brazil in June 2025",
     "unit": "date",
     "value": "22 May 2025"
+  },
+  "biomass-frequency": {
+    "act": "I",
+    "measure": "P-band",
+    "source": {
+      "locator": "Satellite Design section, Satellite specifications list",
+      "title": "Mission Overview - Earth Online",
+      "url": "https://earth.esa.int/eogateway/missions/biomass/description"
+    },
+    "text": "Biomass carries a P-band synthetic aperture radar operating at 435 MHz",
+    "unit": "MHz",
+    "value": 435
+  },
+  "biomass-l2a-release": {
+    "act": "I",
+    "measure": "event date",
+    "source": {
+      "locator": "Expected schedule table, row 1 (26 March 2026)",
+      "title": "Biomass Level-2 product release schedule - Earth Online",
+      "url": "https://earth.esa.int/eogateway/news/biomass-level-2-product-release-schedule"
+    },
+    "text": "Initial Level-2A forest height products were scheduled for release on 30 June 2026",
+    "unit": "date",
+    "value": "30 June 2026"
+  },
+  "biomass-launch-date": {
+    "act": "I",
+    "measure": "event date",
+    "source": {
+      "locator": "Mission Operations section, paragraph 6",
+      "title": "Mission Overview - Earth Online",
+      "url": "https://earth.esa.int/eogateway/missions/biomass/description"
+    },
+    "text": "ESA's Biomass satellite launched on 29 April 2025",
+    "unit": "date",
+    "value": "29 April 2025"
+  },
+  "biomass-launch-vehicle-site": {
+    "act": "I",
+    "measure": "event detail",
+    "source": {
+      "locator": "Opening paragraph (29 April 2025)",
+      "title": "Biomass launched to count forest carbon",
+      "url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/futureeo/biomass/biomass-launched-to-count-forest-carbon"
+    },
+    "text": "Biomass launched on a Vega-C rocket from Kourou, French Guiana",
+    "unit": "text",
+    "value": "Vega-C; Kourou"
+  },
+  "biomass-orbit-altitude": {
+    "act": "I",
+    "measure": "orbit spec",
+    "source": {
+      "locator": "Mission Operations section, paragraph 1",
+      "title": "Mission Overview - Earth Online",
+      "url": "https://earth.esa.int/eogateway/missions/biomass/description"
+    },
+    "text": "Biomass flies in a dawn-dusk orbit at 666 km",
+    "unit": "km",
+    "value": 666
+  },
+  "biomass-polarimetric": {
+    "act": "I",
+    "measure": "instrument spec",
+    "source": {
+      "locator": "Satellite Design section, Satellite specifications list",
+      "title": "Mission Overview - Earth Online",
+      "url": "https://earth.esa.int/eogateway/missions/biomass/description"
+    },
+    "text": "Biomass's radar is fully polarimetric",
+    "unit": "text",
+    "value": "fully polarimetric"
+  },
+  "biomass-reflector-diameter": {
+    "act": "I",
+    "measure": "instrument spec",
+    "source": {
+      "locator": "Paragraph 4 (29 April 2025)",
+      "title": "Biomass launched to count forest carbon",
+      "url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/futureeo/biomass/biomass-launched-to-count-forest-carbon"
+    },
+    "text": "Biomass deploys a 12 m mesh reflector",
+    "unit": "m",
+    "value": 12
   },
   "biomass-scene-dimensions": {
     "act": "III",
@@ -23,6 +131,30 @@
     "unit": "km",
     "value": "100 × 60"
   },
+  "biomass-validation-gabon": {
+    "act": "I",
+    "measure": "event detail",
+    "source": {
+      "locator": "Paragraphs 14-17 (26 January 2026)",
+      "title": "ESA’s Biomass goes live with data now open to all",
+      "url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/futureeo/biomass/esa-s-biomass-goes-live-with-data-now-open-to-all"
+    },
+    "text": "Biomass commissioning included airborne validation flights over Gabon",
+    "unit": "text",
+    "value": "Gabon"
+  },
+  "biomass-wavelength": {
+    "act": "I",
+    "measure": "P-band",
+    "source": {
+      "locator": "Opening paragraph (9 February 2025)",
+      "title": "Biomass beyond forests",
+      "url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/futureeo/biomass/biomass-beyond-forests"
+    },
+    "text": "Biomass's radar wavelength is about 70 cm",
+    "unit": "cm",
+    "value": 70
+  },
   "bolivia-loss-rank-2025": {
     "act": "III",
     "measure": "primary forest loss",
@@ -34,6 +166,30 @@
     "text": "Bolivia recorded its second-highest primary forest loss on record in 2025",
     "unit": "rank",
     "value": "second-highest on record"
+  },
+  "boreal-carbon-biomass-share": {
+    "act": "I",
+    "measure": "carbon stock share (living biomass)",
+    "source": {
+      "locator": "p. 564, 'Global forest areas, carbon stocks and sinks', para. 2; Extended Data Table 2",
+      "title": "The enduring world forest carbon sink",
+      "url": "https://doi.org/10.1038/s41586-024-07602-x"
+    },
+    "text": "Boreal forests hold 20% of their carbon in living biomass",
+    "unit": "%",
+    "value": 20
+  },
+  "boreal-carbon-soil-share": {
+    "act": "I",
+    "measure": "carbon stock share (soil)",
+    "source": {
+      "locator": "p. 564, 'Global forest areas, carbon stocks and sinks', para. 2; Extended Data Table 2",
+      "title": "The enduring world forest carbon sink",
+      "url": "https://doi.org/10.1038/s41586-024-07602-x"
+    },
+    "text": "Boreal forests hold 64% of their carbon in soil",
+    "unit": "%",
+    "value": 64
   },
   "bus-height": {
     "act": "II",
@@ -83,6 +239,30 @@
     "unit": "m",
     "value": 2.52
   },
+  "canopy-height-v2-model": {
+    "act": "I",
+    "measure": "canopy height",
+    "source": {
+      "locator": "Abstract; Section 1 'Background & Summary'; Section 2.1 & 2.2",
+      "title": "CHMv2: Improvements in Global Canopy Height Mapping using DINOv3",
+      "url": "https://doi.org/10.48550/arXiv.2603.06382"
+    },
+    "text": "Canopy Height Maps v2 uses a DINOv3 vision transformer on Maxar imagery mostly from 2018–2020",
+    "unit": "text",
+    "value": "DINOv3; 2018–2020"
+  },
+  "canopy-height-v2-resolution": {
+    "act": "I",
+    "measure": "canopy height",
+    "source": {
+      "locator": "Section 2.1 'Overview of Workflow'; Section 3 'Data Record'; Abstract",
+      "title": "CHMv2: Improvements in Global Canopy Height Mapping using DINOv3",
+      "url": "https://doi.org/10.48550/arXiv.2603.06382"
+    },
+    "text": "Meta and WRI's Canopy Height Maps v2 map canopy height at about 1 m resolution",
+    "unit": "m",
+    "value": "~1"
+  },
   "earth-mean-radius": {
     "act": "III",
     "measure": "constant",
@@ -94,6 +274,18 @@
     "text": "Earth's mean radius is 6,371 km",
     "unit": "km",
     "value": 6371
+  },
+  "elizabeth-tower-height": {
+    "act": "I",
+    "measure": "structure height",
+    "source": {
+      "locator": "Elizabeth Tower facts and figures page",
+      "title": "Big Ben and the Elizabeth Tower: Facts and figures — UK Parliament",
+      "url": "https://www.parliament.uk/about/living-heritage/building/palace/big-ben/facts-figures/"
+    },
+    "text": "Elizabeth Tower is 96 m tall",
+    "unit": "m",
+    "value": 96
   },
   "football-pitch-dimensions": {
     "act": "II",
@@ -130,6 +322,78 @@
     "text": "Greater London's land area is 1,572 km²",
     "unit": "km²",
     "value": 1572
+  },
+  "menara-height": {
+    "act": "I",
+    "measure": "tree height",
+    "source": {
+      "locator": "Main text, paragraph 3 (immediately following Figure 2)",
+      "title": "The World's Tallest Tropical Tree in Three Dimensions",
+      "url": "https://doi.org/10.3389/ffgc.2019.00032"
+    },
+    "text": "Menara, the world's tallest known tropical tree, is 100.8 m tall",
+    "unit": "m",
+    "value": 100.8
+  },
+  "menara-tallest-tropical": {
+    "act": "I",
+    "measure": "tree height",
+    "source": {
+      "locator": "Main text, paragraph 3 (immediately following Figure 2); also Title and paragraph 1",
+      "title": "The World's Tallest Tropical Tree in Three Dimensions",
+      "url": "https://doi.org/10.3389/ffgc.2019.00032"
+    },
+    "text": "Menara is the world's tallest known tropical tree",
+    "unit": "rank",
+    "value": "tallest known tropical tree"
+  },
+  "st-pauls-height": {
+    "act": "I",
+    "measure": "structure height",
+    "source": {
+      "locator": "Section 'The Dome'",
+      "title": "Explore our map — St Paul's Cathedral",
+      "url": "https://www.stpauls.co.uk/explore-our-map"
+    },
+    "text": "St Paul's Cathedral is 111 m tall",
+    "unit": "m",
+    "value": 111
+  },
+  "temperate-carbon-soil-share": {
+    "act": "I",
+    "measure": "carbon stock share (soil)",
+    "source": {
+      "locator": "p. 564, 'Global forest areas, carbon stocks and sinks', para. 2; Extended Data Table 2",
+      "title": "The enduring world forest carbon sink",
+      "url": "https://doi.org/10.1038/s41586-024-07602-x"
+    },
+    "text": "Temperate forests hold 54% of their carbon in soil",
+    "unit": "%",
+    "value": 54
+  },
+  "tropical-carbon-biomass-share": {
+    "act": "I",
+    "measure": "carbon stock share (living biomass)",
+    "source": {
+      "locator": "p. 564, 'Global forest areas, carbon stocks and sinks', para. 2; Extended Data Table 2",
+      "title": "The enduring world forest carbon sink",
+      "url": "https://doi.org/10.1038/s41586-024-07602-x"
+    },
+    "text": "Tropical forests hold 57% of their carbon in living biomass",
+    "unit": "%",
+    "value": 57
+  },
+  "tropical-carbon-soil-share": {
+    "act": "I",
+    "measure": "carbon stock share (soil)",
+    "source": {
+      "locator": "p. 564, 'Global forest areas, carbon stocks and sinks', para. 2; Extended Data Table 2",
+      "title": "The enduring world forest carbon sink",
+      "url": "https://doi.org/10.1038/s41586-024-07602-x"
+    },
+    "text": "Tropical forests hold 32% of their carbon in soil",
+    "unit": "%",
+    "value": 32
   },
   "tropical-primary-loss-2025": {
     "act": "III",
