@@ -56,7 +56,7 @@ This comes before any storytelling code because the story is built around these 
 
 | ID | Task | Owner | Depends on | Done when |
 |---|---|---|---|---|
-| P1-01 | Extract every figure, date and citation the Acts plan to show into `data/claims.csv` (claim, act, value, unit, **measure** from `docs/GLOSSARY.md`, cited source) | Claude | P0-03, P0-14 | List complete and agreed with James |
+| ☑ P1-01 | Extract every figure, date and citation the Acts plan to show into `data/claims.csv` (claim, act, value, unit, **measure** from `docs/GLOSSARY.md`, cited source) | Claude | P0-03, P0-14 | List complete and agreed with James |
 | P1-02 | For each claim, find the primary source (paper, dataset page, ESA/NASA release), record the URL, the exact quote or table reference, and the value found | Gemini | P1-01 | Every row has a source URL and the value found |
 | P1-03 | Independently spot-check P1-02: every headline figure, every `partial` and rank claim, plus a random 30% of the rest, **oversampling `high` confidence**. Mark rows verified / corrected / unsupported / dropped. Record results against H1–H5 in `docs/HYPOTHESES.md` | Claude | P1-02 | No row left unmarked; unsupported claims removed from the plan; hypothesis verdicts recorded |
 | ☑ P1-04 | Check the colour ramps for colourblind safety: compute CIE L\* and ΔE between adjacent stops under protanopia, deuteranopia and tritanopia simulation (e.g. `colorspacious`) | Gemini | P0-01 | Script and results committed; Claude adjusts the ramps if any adjacent pair is too close |
