@@ -94,12 +94,12 @@ The WCAG contrast ratios below were recomputed independently and match the origi
 | `--accent-radar` | `#9A6314` | Radar wave, arcs (graphics or text ≥ 18 pt only) | 4.43 / 4.13 / 3.54 |
 
 **Biomass density ramp** (0 → 500+ Mg/ha):
-`#EFE5CD` `#DDD4A8` `#BAC289` `#8FA66D` `#5F8354` `#396041` `#1D3A2A`
+`#EFE5CD` `#CBC297` `#9FA76F` `#758B54` `#4E7143` `#2F5638` `#1D3A2A`
 
 **Ten-year gain/loss ramp** (−150 → +150 Mg/ha):
 `#8C4A1C` `#C78B4E` `#F2E8CF` `#6E9E8C` `#2B6659`
 
-The colourblind-safety figures for both ramps (ΔE under dichromacy simulations) have **not been verified yet**. See the roadmap.
+Both ramps have been tested for colour-vision deficiency and greyscale (`pipeline/qa/ramp_cvd_report.md`). The biomass ramp was rebalanced as a result.
 
 ### Type
 

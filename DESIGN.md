@@ -44,24 +44,28 @@ Use these as CSS custom properties from `src/lib/styles/tokens.css`. **Never har
 
 Translucent overlays are made with `color-mix(in oklab, var(--token) N%, transparent)`, never with a new hex.
 
-### 2.2 Data ramps (provisional until task P1-04)
+### 2.2 Data ramps
 
 **Biomass density, sequential, 7 stops, 0 → 500+ t/ha:**
+
+Rebalanced after the P1-04 colour-vision audit (`pipeline/qa/ramp_cvd_report.md`): stops 2–6 are evenly spaced in lightness (ΔL\* 11–13), and every adjacent pair is ΔE2000 ≥ 8.67 under normal vision, protanopia, deuteranopia and tritanopia, and ΔL\* ≥ 10.96 in greyscale. Re-run `python3 -I pipeline/qa/ramp_cvd.py` after any change to these values.
 
 | Stop | Hex | Bin (t/ha) |
 |---|---|---|
 | 1 | `#EFE5CD` | 0–25 |
-| 2 | `#DDD4A8` | 25–75 |
-| 3 | `#BAC289` | 75–150 |
-| 4 | `#8FA66D` | 150–225 |
-| 5 | `#5F8354` | 225–325 |
-| 6 | `#396041` | 325–450 |
+| 2 | `#CBC297` | 25–75 |
+| 3 | `#9FA76F` | 75–150 |
+| 4 | `#758B54` | 150–225 |
+| 5 | `#4E7143` | 225–325 |
+| 6 | `#2F5638` | 325–450 |
 | 7 | `#1D3A2A` | 450+ |
 
 The bin edges are a starting point. Finalise them once the CCI data distribution is known (task P4-03).
 
 **Ten-year change, diverging, 5 stops, −150 → +150 t/ha:**
 `#8C4A1C` (severe loss) · `#C78B4E` (loss) · `#F2E8CF` (stable) · `#6E9E8C` (gain) · `#2B6659` (strong gain)
+
+The two ends have almost the same lightness (ΔL\* 0.31), so in greyscale loss and gain are told apart only by labels. That is why the legend rule below is mandatory.
 
 Ramp rules:
 - Lightness must change monotonically along a sequential ramp.
