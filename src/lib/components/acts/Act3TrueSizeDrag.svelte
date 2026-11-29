@@ -510,8 +510,8 @@
 	<header class="act3-header">
 		<h2 id="act3-heading">Act III: Drag the footprint across home</h2>
 		<p class="act3-lead">
-			A year of tropical forest loss would cover Britain from coast to coast, and the map you grew up
-			with makes it look far bigger than it is.
+			A year of tropical forest loss, laid over Britain, would cover many times the area of Greater
+			London, and the map you grew up with makes it look far bigger than it is.
 		</p>
 	</header>
 
@@ -681,7 +681,7 @@
 
 			<section class="step-card" class:is-active={step === 1} data-step="1">
 				<p>
-					Moved onto Britain, the same area stretches from coast to coast. It is
+					Moved onto Britain, the same area spreads across the middle of England. It is
 					{#if londonMultiple}
 						<strong>{londonMultiple}</strong>
 					{:else}
