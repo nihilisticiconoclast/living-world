@@ -150,3 +150,23 @@ Measured from `npm pack @duckdb/duckdb-wasm` (`1.33.1-dev57.0`, not added to `pa
 | `python3 -m http.server` on `static/` (not a SvelteKit build) | FAIL (404), exit 1 |
 
 The live run of checks 2–10 against `https://nihilisticiconoclast.github.io/living-world` happens after merge, once `static/_smoke/` is deployed.
+
+## Live run after merge (29 November 2026, Claude, from a browser)
+
+Run from the browser pane at `https://nihilisticiconoclast.github.io/living-world/` (the workspace can't reach `github.io`):
+
+| # | Check | Live result |
+|---|---|---|
+| 1 | GET base | PASS 200 |
+| 2 | `Range: bytes=0-126` on `tiny.pmtiles` | PASS 206, `bytes 0-126/1572`, 127 B, `PMTiles` magic |
+| 3 | Suffix `bytes=-16` | PASS 206, `bytes 1556-1571/1572`, 16 B |
+| 4 | Parquet tail | PASS 206, 8 B, ends `PAR1` |
+| 5 | HEAD lengths | *Browser artefact:* 589 / 6015 B. Browsers always send `Accept-Encoding` (a page script can't remove it), so Pages compressed the full responses. The Node script, which sends no encoding, is the canonical check 5 |
+| 6 | `.wasm` MIME | PASS `application/wasm` |
+| 7 | Range + gzip | Covered by 2–3: the browser *did* send `Accept-Encoding`, and ranges still came back as raw bytes |
+| 8 | Wrong case | PASS 404 |
+| 9 | No base path | PASS 404 |
+| 10 | `_app/version.json` | PASS 200, version present |
+
+**Conclusion:** on the live site, byte ranges (explicit and suffix) are served as raw bytes even to browsers that accept compression, while full downloads are compressed. That's the ideal behaviour for PMTiles and DuckDB over HTTP. **P0-12 done.**
+

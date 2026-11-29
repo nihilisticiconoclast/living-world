@@ -52,7 +52,9 @@ Every Act renders inside `Neatline.svelte` (from P0-10) with a title cartouche (
 
 ## 1. Act III: Drag the footprint across home
 
-**The sentence:** *A year of tropical forest loss would cover Britain from coast to coast, and the map you grew up with makes it look far bigger than it is.*
+**The sentence:** *A year of tropical forest loss, laid over Britain, would cover many times the area of Greater London, and the map you grew up with makes it look far bigger than it is.*
+
+(Corrected after review of #27. The first version said "from coast to coast", but a 43,000 km² disc is about 234 km across, and the step-2 screenshot showed it over the middle of England. Lesson LW-8.)
 
 (The design sentence uses no numbers on purpose. Every figure on the plate comes through `<Fig>` or a computed value; see hard rule 12.)
 
@@ -85,7 +87,7 @@ Geometry helpers (`src/lib/geo/footprints.ts`, P2-05):
 | Step | Visual | Text (≤ 60 words; figures via `<Fig>`) | Comparator (one per step) |
 |---|---|---|---|
 | 1 | Equal Earth world. `loss-2025` disc at its Amazon origin, `--accent-sienna` fill at 35% plus a 1 px sienna outline | In 2025 the tropics lost `<Fig tropical-primary-loss-2025>` of primary forest. Here it is gathered into a single shape of the same area. | (none: introduces the shape) |
-| 2 | The disc travels to Britain (centred on 52.5° N, 1.5° W) along a great-circle animation; a dashed ghost stays at the origin; the view zooms to Britain | Moved onto Britain, the same area stretches from coast to coast. It is **N** times the size of Greater London. | Greater London: N = area / `num('greater-london-area')`, computed |
+| 2 | The disc travels to Britain (centred on 52.5° N, 1.5° W) along a great-circle animation; a dashed ghost stays at the origin; the view zooms to Britain | Moved onto Britain, the same area spreads across the middle of England. It is **N** times the size of Greater London. | Greater London: N = area / `num('greater-london-area')`, computed |
 | 3 | Same position; the projection switches to **Mercator**; the disc visibly swells | On the Mercator map most of us grew up with, Britain sits where the map inflates area by about **k** times. The shape hasn't grown: its true area is unchanged. | k from `localAreaScale` at the disc's centroid |
 | 4 | Back to Equal Earth; the `biomass-scene` rectangle moves from Brazil onto Gloucestershire (51.8° N, 2.2° W); the loss disc fades to 15% | The radar that weighs forests sees in strips. Its first image covered `<Fig biomass-scene-dimensions>`, about **M** times the area of ceremonial Gloucestershire. | Gloucestershire: M = area / `num('gloucestershire-area')`, computed |
 

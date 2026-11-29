@@ -217,3 +217,4 @@ Typeface, style and colour separate the classes of feature. Never rely on size a
 - [ ] Scroll animation touches only transform/opacity; reduced-motion version complete
 - [ ] Focus rings visible; keyboard path works; SVG labels state findings
 - [ ] No horizontal scrolling at 320 px
+- [ ] Every sentence describes what the plate actually shows (lesson LW-8: qualitative claims such as "coast to coast" are quantitative claims in disguise)
