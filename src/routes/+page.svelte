@@ -249,7 +249,7 @@
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
-		padding: clamp(2rem, 5vw, 5rem) clamp(1.25rem, 3vw, 3.5rem);
+		padding: clamp(1.5rem, min(5vw, 7svh), 5rem) clamp(1.25rem, 3vw, 3.5rem);
 	}
 	.eyebrow {
 		margin: 0 0 1.2rem;

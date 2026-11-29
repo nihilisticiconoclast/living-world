@@ -271,7 +271,7 @@
 	.plate-art {
 		position: relative;
 		/* Fit the whole plate, its stories and caption on one screen when the hero is pinned. */
-		width: min(100%, calc((100svh - 19rem) * 1.9));
+		width: min(100%, calc((100svh - 23rem) * 1.9));
 		margin-inline: auto;
 		aspect-ratio: 2392 / 1258;
 	}
