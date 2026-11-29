@@ -103,3 +103,11 @@ Either way the site looks built and the fonts are gone. What goes red (exit 1) i
 
 The P0-09 done-when ("the placeholder loads") passed honestly three times while the setup was broken, because a race looks fine until it doesn't. The cause was a setting, not code: Pages **Source** was still "Deploy from a branch" rather than "GitHub Actions". Taken forward: P0-12 (hosting smoke test) asserts that `/living-world/_app/version.json` is served on the live site after each run, and P0-11's Phase 0 gate requires that exactly **one** deployment ran for the gating commit (`gh api repos/{owner}/{repo}/actions/runs?head_sha=<sha>` lists no `pages-build-deployment`).
 
+### LW-8. The picture disproved the sentence
+
+29 November 2026. Act III's design (written by Claude) said a year of tropical forest loss laid over Britain "would cover Britain from coast to coast". It contained no number, so hard rule 12 (prose follows data) didn't catch it. The numbers were all right (43,000 km², 27.4× Greater London). But a 43,000 km² disc is about 234 km across, and Gemini's step-2 screenshot showed it sitting over the middle of England. Gemini implemented the sentence faithfully; the reviewer caught it by **looking at the plate and reading the words next to it**. CR 32's lesson again, in a form with no number at all: a qualitative claim (*coast to coast*, *most of*, *dwarfs*) is a quantitative claim in disguise. Taken forward: the visual review (DESIGN.md §11) now includes "does every sentence describe what the plate shows?", and design sentences prefer a verified comparator ("many times the area of Greater London") to a vivid phrase.
+
+### LW-9. A browser can't run a no-compression test
+
+29 November 2026. Re-running the P0-12 hosting checks from a browser (the workspace can't reach `github.io`), the HEAD-length check "failed": 589 B instead of 1,572 B. Browsers always send `Accept-Encoding` and scripts can't remove it, so Pages compressed the response. It wasn't a hosting fault; the test harness had changed. The useful result hiding inside it: the range requests in the same run, sent with `Accept-Encoding`, came back as raw bytes. Taken forward: record *which client* ran a check, alongside its result.
+
