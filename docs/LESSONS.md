@@ -60,3 +60,11 @@ Lessons that were specific to SQL, libSQL or Turso (CR 9's driver mismatch, 10's
 ## This project
 
 *Lessons from living-world go here as they are learned, with the numbers in them.*
+
+### LW-1. A parser of human-edited docs breaks on the first edit, and says so only if you re-run it
+
+29 November 2026. `pipeline/qa/ramp_cvd.py` reads the ramps from DESIGN.md §2.2. Adopting its suggested biomass ramp meant adding one explanatory sentence under the "Ten-year change" heading. The parser takes the first non-empty line after that heading as the colour line, found 0 of 5 stops, and exited 1. The committed report stayed byte-identical to the old one (SHA-256 `8a41c705…`), so it looked current while describing ramps that no longer existed.
+
+It was caught only because the report was regenerated **and its exit code and hash checked** after the edit. Moving the sentence below the colour line fixed it (new SHA-256 `0211f400…`, zero `LOW` pairs).
+
+Taken forward: any PR that edits a section of DESIGN.md that a script reads must re-run that script and show its exit code. The CR 23 rule (check the product against its source) applies to docs as sources too. P0-13's D2 rule parses DESIGN.md as well, and its fixtures should include a DESIGN.md with prose between a heading and its data.
