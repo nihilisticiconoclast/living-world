@@ -1,0 +1,30 @@
+# Node
+node_modules/
+npm-debug.log*
+
+# SvelteKit / Vite
+.svelte-kit/
+build/
+.vite/
+vite.config.*.timestamp-*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+
+# Pipeline raw downloads (never commit)
+pipeline/raw/
+pipeline/cache/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
