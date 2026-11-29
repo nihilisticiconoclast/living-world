@@ -68,3 +68,14 @@ Lessons that were specific to SQL, libSQL or Turso (CR 9's driver mismatch, 10's
 It was caught only because the report was regenerated **and its exit code and hash checked** after the edit. Moving the sentence below the colour line fixed it (new SHA-256 `0211f400…`, zero `LOW` pairs).
 
 Taken forward: any PR that edits a section of DESIGN.md that a script reads must re-run that script and show its exit code. The CR 23 rule (check the product against its source) applies to docs as sources too. P0-13's D2 rule parses DESIGN.md as well, and its fixtures should include a DESIGN.md with prose between a heading and its data.
+
+### LW-2. A brief written from memory pins yesterday's defaults
+
+29 November 2026. `tasks/P0-06.md` specified "SvelteKit 2" and a `svelte.config.js`, written from Claude's knowledge. By the time Gemini ran it, `npx sv create` defaulted to **SvelteKit 3**, which drops `svelte.config.js`. Gemini followed the brief (correctly) and flagged the divergence (also correctly). The cost: we start on a superseded major version, whose **1 high, 1 moderate and 3 low** `npm audit` advisories are fixed only in Kit ≥ 3.0–3.1. None of them can be exploited on a static Pages site, because all are in the server runtime.
+
+Two things kept this cheap: the brief asked for exact versions in the PR, and the agent reported a divergence rather than silently picking one. Taken forward: when a brief names a tool version, Claude checks the current release before handing it over (CLAUDE.md rule 10, applied to tooling), and any brief that pins a version says why. The Kit 2 vs 3 decision is P0-15.
+
+### LW-3. Reproducible is a property of the thing you commit, not of everything
+
+29 November 2026. Two builds of identical source produced different `build/` trees (tree hashes `6d68f78c…` and `29314f55…`). The only cause is `_app/version.json`, which defaults to `Date.now()` and changes the hashes of the bundles that import it. Following CR 29 blindly would say "fix it". But `build/` is git-ignored and built fresh by CI, so nothing anyone reviews in a diff depends on it. Recorded and left alone. The determinism rule stays binding for anything committed: pipeline outputs, `static/data/`, generated docs and reports.
+
