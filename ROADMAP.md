@@ -29,6 +29,8 @@ Status key: ☐ to do · ◐ in progress · ☑ done · ⏸ blocked
 
 *Gate: an empty warm-manilla page deploys to GitHub Pages from `main`.*
 
+**Gate passed 29 November 2026 (P0-11, Claude)** on commit `845eb9f`: `Verify` and `Deploy to GitHub Pages` both succeeded on the push, with **no** `pages-build-deployment` run for that commit or in the 15 most recent runs (LW-7 fixed). The live site serves the SvelteKit build (`_app/version.json` 200), and the hosting smoke test passed live (`docs/hosting_smoke_test.md`). It shows the styled page and Act III. All 13 other Phase 0 tasks are done or folded.
+
 | ID | Task | Owner | Depends on | Done when |
 |---|---|---|---|---|
 | ☑ P0-01 | Write `DESIGN.md` (tokens, ramps, type rules, banned list) and `CLAUDE.md` (agent rules, link to DESIGN.md, branch/PR workflow) | Claude | — | Both files merged; every token in README matches DESIGN.md |
@@ -40,12 +42,12 @@ Status key: ☐ to do · ◐ in progress · ☑ done · ⏸ blocked
 | ☑ P0-07 | Write `src/lib/styles/tokens.css`, copying every colour token from DESIGN.md into CSS custom properties exactly | Mistral | P0-01, P0-06 | Script diff of hexes against DESIGN.md shows zero mismatches |
 | ☑ P0-08 | Self-host Newsreader (opsz), Jost and IBM Plex Mono WOFF2 in `static/fonts/` and write the `@font-face` rules (*reassigned from Mistral*) | Gemini | P0-06, P0-07 | Five font URLs correct under both base paths; total ≤ 320 KB; no external font requests |
 | ☑ P0-09 | Write `.github/workflows/deploy.yml` (build → upload-pages-artifact → deploy-pages) | Gemini | P0-06 | Push to `main` publishes the site |
-| P0-10 | Add the paper grain (pre-baked SVG noise data URI at 3.5% multiply) and the double-line neatline frame utility | Gemini | P0-07 | Screenshot passes Claude's visual check |
+| ☑ P0-10 | Add the paper grain (pre-baked SVG noise data URI at 3.5% multiply) and the double-line neatline frame utility | Gemini | P0-07 | Screenshot passes Claude's visual check |
 | ☑ P0-12 | Hosting smoke test: confirm on the live site that Pages serves HTTP 206 range requests, `application/wasm` and base-path assets; record local vs live differences and whether DuckDB-Wasm fits the file limit | Gemini | P0-09 | Both result tables in `docs/hosting_smoke_test.md`; negative check against a server without range support |
 | ☑ P0-13 | Verification suite: `npm run verify`, source-level design lint (D1–D11), repo hygiene checks (R1–R6), each with a failing fixture; CI on PRs **and** pushes to `main` | Gemini | P0-06, P0-07, P0-08 | Every rule has a passing and a failing fixture test; CI green on the PR |
 | ☑ P0-14 | Adopt lessons from change-ringing: `docs/LESSONS.md`, `HYPOTHESES.md`, `GLOSSARY.md`, decisions template and D-001, CLAUDE.md standards, brief template, P0-12/P0-13 briefs | Claude | P0-03 | Merged |
 | ☑ P0-15 | Decide SvelteKit 2 vs 3 (decision D-002). `sv create` now defaults to Kit 3, which moves config into `vite.config.ts`; all of P0-06's audit advisories are fixed only in Kit ≥ 3.1. Measure what a migration touches, decide before P0-13 and Phase 2 add more config | Claude | P0-06 | D-002 adopted, with the measured migration diff; if migrating, a brief for it |
-| P0-11 | Review the Phase 0 gate | Claude | all P0 | Live URL shows the styled empty page; `npm run verify` green in CI; smoke test says range requests work (or a decision record says what changes if not); exactly one deployment (no `pages-build-deployment` run) for the gating commit |
+| ☑ P0-11 | Review the Phase 0 gate | Claude | all P0 | Live URL shows the styled empty page; `npm run verify` green in CI; smoke test says range requests work (or a decision record says what changes if not); exactly one deployment (no `pages-build-deployment` run) for the gating commit |
 
 ---
 
@@ -78,9 +80,9 @@ These two Acts need the least data and are the most original, so they come first
 | ID | Task | Owner | Depends on | Done when |
 |---|---|---|---|---|
 | ☑ P2-01 | Layout brief and component contracts for Acts II and III: `docs/design/acts-II-III.md` (steps, comparators, the `claims.ts`/`<Fig>` contract, `TODO(source)` rule) | Claude | P1-01 | James signs off (merging the doc) |
-| P2-02 | Fetch the Wytham Woods summary tree table from Zenodo and write `pipeline/wytham.py` to produce `static/data/wytham_trees.json` (diameter, biomass, live/dead) and the size-class summary | Gemini | P1-03 | Script reproduces the verified per-hectare totals |
-| P2-03 | Build `Act2BusScale.svelte`: bus outlines (formula prediction) → solid buses (laser-scanned), large-tree highlight, Scrollama steps | Gemini | P2-01, P2-02 | Matches the brief; bus counts come from the data, not hard-coded |
-| P2-04 | Draw a single bus silhouette SVG (side elevation, single colour, to the dimensions in the brief) | Gemini | P2-01 | One clean SVG file with no embedded raster images |
+| P2-02 | Extract a tree table (position, DBH, volume, live) from the Wytham TLS dataset (Zenodo 7307956, TreeQSM models) into `static/data/wytham_trees.json`, with MANIFEST and `verify_manifest.py` (D-001) | Gemini | P1-03 batch 2 | 835 trees / 815 live exactly; live volume within 1% of the paper's 1,039.6 m³; deterministic |
+| P2-03 | Build `Act2BusScale.svelte` + `BusGlyph.svelte`: a true-scale hectare with ghost buses (old formulas) becoming solid buses (laser scan), the fractional bus cropped, zoom with a live scale bar, then the giant trees from P2-02 | Gemini | P2-02 (step 4) | Bus count and scale checks pass; screenshots with step text quoted; `verify` green |
+| ~~P2-04~~ | *Folded into P2-03 (`BusGlyph.svelte`): the plate needs a plan view, not a side elevation* | — | — | — |
 | ☑ P2-05 | `claims.ts` + `<Fig>` (verified value or `TODO(source)`) and `geo/footprints.ts` (area-preserving disc, rectangle, sphere rotation, *k*), with tests. Natural Earth comes from `world-atlas`, so no pipeline is needed | Gemini | P2-01 | `npm test` covers every hazard in the brief; negative check shows a planar move failing area preservation |
 | ☑ P2-06 | Build `Act3TrueSizeDrag.svelte`: four scroll steps, then an open plate with draggable true-size footprints, a projection toggle (Equal Earth / Winkel Tripel / Mercator) and a live cartouche | Gemini | P2-05 | Area constant while dragging; Mercator *k* over Britain ≈ 2.70; `TODO(source)` and no footprint when unverified; DESIGN §11 screenshots |
 | ~~P2-07~~ | *Folded into P2-05, whose brief requires a test for every geometry hazard* | — | — | — |
@@ -143,5 +145,5 @@ This is the riskiest phase because the data export is heavy. If it slips, Acts I
 | Agent | Tasks |
 |---|---|
 | Claude | 18: briefs, design system, lessons and standards, decisions, reviews, fact sign-off, captions |
-| Gemini | 24: pipelines, components, illustration, research, fonts, hosting smoke test, verification suite, fixes |
+| Gemini | 23: pipelines, components, illustration, research, fonts, hosting smoke test, verification suite, fixes |
 | Mistral | 7: config files, token copying, labels, attribution, spelling |
