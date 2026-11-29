@@ -118,7 +118,7 @@ Geometry helpers (`src/lib/geo/footprints.ts`, P2-05):
 ### 2.1 The plate
 
 - One 100 m × 100 m square in plan view (1 px = *s* m, shared scale; scale bar "0 · 10 · 20 m"), with a faint 10 m grid in `--rule-engraved`.
-- Buses in plan view (rounded rectangles at the real footprint), in rows. **Bus length, width and weight must be verified claims.** P1-02 found the brief's 12.65 t "kerb weight" contradicted by TfL's 12,000 kg *unladen*, and length and width aren't in `claims.csv` yet (P1-03 adds them). The count is `num('wytham-agb-…') / num(bus weight)`. A fractional bus is drawn cropped, never rounded away.
+- Buses in plan view (rounded rectangles at the real footprint), in rows. **At true scale they're small:** one bus is about 28 m², so 34 buses cover about 1,000 m², roughly 1% of the hectare. Park them as a block near the centre, and in steps 2–3 zoom the stage onto the block with the scale bar updating. The smallness is part of the story (all that wood, the weight of a small car park of buses), so don't enlarge the buses. **Bus length, width and weight must be verified claims.** P1-02 found the brief's 12.65 t "kerb weight" contradicted by TfL's 12,000 kg *unladen*, and length and width aren't in `claims.csv` yet (P1-03 adds them). The count is `num('wytham-agb-…') / num(bus weight)`. A fractional bus is drawn cropped, never rounded away.
 
 ### 2.2 Steps
 
