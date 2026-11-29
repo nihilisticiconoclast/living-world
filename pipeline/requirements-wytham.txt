@@ -1,0 +1,6 @@
+# Standard library only (Python 3.10+).
+# Per CLAUDE.md Rule 10, pipeline/wytham_trees.py reads the authors' published
+# tree-level tables (trees_summary.csv, tls_summary.csv, LINKED_tls_census.csv)
+# from analysis_and_figures.zip in Zenodo record 10.5281/zenodo.7307956 rather
+# than downloading the 39.47 GB DATA_QSM_opt.zip archive of .mat files, so
+# scipy is not required.
