@@ -30,10 +30,10 @@ Only Claude edits `DESIGN.md`, `CLAUDE.md`, `ROADMAP.md` and `tasks/`. Other age
 ## Hard rules
 
 1. **No unverified numbers.** Every statistic shown on the page comes from a verified row in `data/claims.csv` via `src/lib/data/sources.json`. Never type a statistic into a component. Never "fill in" a figure from memory: if it isn't in the sources data, leave a visible `TODO(source)` and flag it.
-2. **No blue.** See `DESIGN.md` §2.3. This includes library defaults and focus rings.
+2. **No blue.** See `DESIGN.md` §2.3. This includes library defaults and focus rings. The one exception is the house teal (`--incident`) from cuddly-lamp.
 3. **Tokens only.** Use colours from `tokens.css` custom properties, never raw hex in components.
 4. **File sizes.** Every file in `static/` is under 25 MB (hard ceiling 50 MiB). Raw downloads go in `pipeline/raw/`, which is git-ignored and never committed.
-5. **Static only.** No server code, no API keys, no runtime calls to third-party CDNs. Self-host fonts and wasm.
+5. **Static only.** No server code, no API keys, no runtime calls to third-party CDNs. Self-host fonts and wasm. **Exception (James, 29 Nov 2026):** the house style, James's own `nihilisticiconoclast/cuddly-lamp`, is linked from jsDelivr in `src/app.html`, as that repo's own rules require, along with the fonts its `tokens.css` loads. Never copy it into this repo.
 6. **Attribution.** Any new dataset gets an entry in `ATTRIBUTION.md` in the same PR.
 7. **British English** in all on-page text and docs.
 8. **Stay in scope.** Don't refactor, rename or "tidy" files outside your brief. Don't take on another agent's task, even a related one.

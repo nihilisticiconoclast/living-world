@@ -1,0 +1,24 @@
+/* House style: maps DESIGN.md's token names onto cuddly-lamp's locked layer
+   (tokens.css, linked in app.html), so every component follows the house
+   paper, ink, type and accents without being rewritten. The data ramps keep
+   their own values. Edit cuddly-lamp, not this file, to change the look. */
+:root {
+  /* type: Fraunces / Public Sans / IBM Plex Mono */
+  --font-serif: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-data);
+
+  /* paper and ink */
+  --paper-manilla: var(--paper);
+  --map-land-warm: var(--paper);
+  --ink-sepia: var(--ink);
+  --ink-umber: var(--ink);
+  --ink-walnut: var(--contour);
+  --border-control: var(--index);
+  --rule-engraved: color-mix(in srgb, var(--contour) 38%, transparent);
+
+  /* accents */
+  --accent-moss: var(--incident);
+  --accent-sienna: var(--route);
+  --accent-radar: var(--amber);
+}

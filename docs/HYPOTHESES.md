@@ -73,6 +73,19 @@ Written 29 November 2026, before running live range/MIME/case probes for P0-12.
 
 ---
 
+## Phase 2: Act II Wytham Woods tree dataset (P2-02)
+
+### H8. Wytham Woods live woody volume and large-tree count (P2-02, Gemini)
+Written 29 November 2026, before downloading `analysis_and_figures.zip` or running any extraction on Zenodo `10.5281/zenodo.7307956`.
+**Expected:**
+- **Live-tree woody volume sum (n = 815 live trees):** **1,039.6 m³** (within ±1.0 m³, accounting for rounding to 3 decimals or TreeQSM run-mean precision — well within the ±1% oracle band of 1,029.2–1,050.0 m³).
+- **Live trees with DBH > 53.1 cm:** **55 trees** (expected range 49–57, i.e. 6.0%–7.0% of 815, since the paper reports `< 7%` of trees rather than `< 6%`), holding roughly **46%–52%** of live woody volume (close to the ~50% AGB share, with a slight offset possible from species wood-density differences).
+**Why:** Calders et al. (2022) §3.1 reports leaf-off QSM woody volume as 1,039.6 ± 5.4 m³ across all 815 live standing trees, and the Zenodo record description indicates `analysis_and_figures.zip` ships the paper's own `trees_summary.csv` (#835 trees) produced by `TLS_Inventory.ipynb`, so summing its mean volume column over the 815 live trees should match the paper's published total closely.
+**Observed (P2-02, 29 November 2026, `python3 -I pipeline/wytham_trees.py`):** 835 total trees, **815 live**, 20 dead. Live woody volume summed to **1,039.574 m³** from the 3-decimal JSON values (**1,039.580 m³** unrounded), differing by **−0.0025%** (−0.026 m³) from 1,039.6 m³. Live trees with `dbh_cm > 53.1` numbered **54** (**6.63%** of 815 live stems; one tree, `tree_id = "838"`, sits at exactly 53.10 cm and is excluded by strict `>`), holding **513.571 m³** (**49.40%** of live woody volume).
+**✅ Held** — live woody volume fell within 0.03 m³ of 1,039.6 m³, the large-tree count (54) fell inside the 49–57 range (one below the 55 point estimate), and the 49.40% live volume share landed inside 46%–52%.
+
+---
+
 ## Tally
 
-Counted from H1–H7 above (7 entries): **3 ✅ Held · 2 ❌ Wrong · 0 🟡 Wrong in size · 2 🔵 Open**.
+Counted from H1–H8 above (8 entries): **4 ✅ Held · 2 ❌ Wrong · 0 🟡 Wrong in size · 2 🔵 Open**.

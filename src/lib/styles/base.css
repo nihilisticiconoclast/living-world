@@ -4,16 +4,16 @@
   box-sizing: border-box;
 }
 
+/* The paper sits on body (from the house tokens.css), not html, so it propagates
+   to the canvas and the house doodle can sit behind the content. */
 html {
-  background: var(--paper-manilla);
-  color: var(--ink-sepia);
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(1.0625rem, 1.002rem + 0.254vw, 1.125rem);
   font-weight: 400;
   line-height: 1.55;
