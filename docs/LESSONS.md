@@ -91,5 +91,8 @@ Two days of lessons in one: CR 27 (judge the merge, not the branch) and CR 9 (th
 
 ### LW-6. A negative check written from belief, not trial, would have passed on broken output
 
-29 November 2026. The first revision of the P0-08 brief said "rename a font file and show `npm run build` failing". Tried before handing it over: the build **exits 0**, Vite prints `didn't resolve at build time, it will remain unchanged to be resolved at runtime`, and the emitted CSS keeps a broken `url(../fonts/missing.woff2)`. The check was replaced with one on the emitted CSS (exactly 5 font URLs, each under the base path and present in `build/`), which goes red on the same input (exit 1) and is now rule R7 in P0-13. This is CR 25 applied to my own briefs: a negative check goes into a brief only after it has been seen failing.
+29 November 2026. The first revision of the P0-08 brief said "rename a font file and show `npm run build` failing". Tried before handing it over, the build **exits 0** in both URL styles:
+- With `url('../fonts/x.woff2')` (module-relative), Vite warns `didn't resolve at build time` and leaves a broken relative URL.
+- With `url('/fonts/x.woff2')` into `static/` (the style P0-08 merged in #17), Vite emits the URL **without the base path** (`/fonts/…` in a `/living-world` build), which 404s on Pages.
 
+Either way the site looks built and the fonts are gone. What goes red (exit 1) is a check on the emitted CSS: exactly 5 font URLs, each under the base path and present in `build/`. That is now rule R7 in P0-13. This is CR 25 applied to my own briefs: a negative check goes into a brief only after it has been seen failing.

@@ -85,7 +85,7 @@ Banned hue range for any colour: HSL hue 180°–260° at saturation > 12%. Ever
 
 ### 3.1 Families
 
-All fonts are self-hosted WOFF2 in `src/lib/fonts/` (Vite fingerprints and emits them), use `font-display: swap`, and total ≤ 320 KB. Measured in P0-08: the optical-size axis costs about 156 KB over weight-only, and it's kept on purpose.
+All fonts are self-hosted WOFF2 in `static/fonts/`, referenced from `src/lib/styles/fonts.css` as root-absolute `url('/fonts/…')` (Vite adds the base path). They use `font-display: swap` and total ≤ 320 KB. Measured in P0-08: the optical-size axis costs about 156 KB over weight-only, and it's kept on purpose.
 
 | Family | Weights/styles to ship | Role |
 |---|---|---|
