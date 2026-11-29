@@ -1,4 +1,100 @@
 {
+  "africa-plots-mean-agb": {
+    "act": "II",
+    "measure": "AGB density",
+    "source": {
+      "locator": "Abstract; Section 3(a) (Results: General patterns)",
+      "title": "Above-ground biomass and structure of 260 African tropical forests",
+      "url": "https://doi.org/10.1098/rstb.2012.0295"
+    },
+    "text": "Across 260 intact closed-canopy African tropical plots, mean AGB density is 395.7 t/ha",
+    "unit": "t/ha",
+    "value": "395.7; 260 plots"
+  },
+  "africa-stem-density": {
+    "act": "II",
+    "measure": "stem density",
+    "source": {
+      "locator": "Abstract; Section 3(a) (General patterns); Section 4 (Discussion); Table 3",
+      "title": "Above-ground biomass and structure of 260 African tropical forests",
+      "url": "https://doi.org/10.1098/rstb.2012.0295"
+    },
+    "text": "African plots average about 426 stems/ha (≥10 cm), against about 600 in Amazonian and Bornean plots",
+    "unit": "stems/ha",
+    "value": "~426; ~600"
+  },
+  "alphaearth-embedding-dims": {
+    "act": "IV",
+    "measure": "embedding",
+    "source": {
+      "locator": "Description, para. 1 & para. 4; Bands table",
+      "title": "Satellite Embedding V1 | Earth Engine Data Catalog",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_SATELLITE_EMBEDDING_V1_ANNUAL"
+    },
+    "text": "AlphaEarth gives each 10 m pixel a 64-dimensional unit-length embedding",
+    "unit": "dimensions; m",
+    "value": "64; 10"
+  },
+  "alphaearth-introduced": {
+    "act": "global",
+    "measure": "event date",
+    "source": {
+      "locator": "Abstract; arXiv submission history [v1]",
+      "title": "AlphaEarth Foundations: An embedding field model for accurate and efficient global mapping from sparse label data",
+      "url": "https://doi.org/10.48550/arXiv.2507.22291"
+    },
+    "text": "Google DeepMind introduced AlphaEarth Foundations in July 2025",
+    "unit": "date",
+    "value": "July 2025"
+  },
+  "alphaearth-licence": {
+    "act": "IV",
+    "measure": "licence",
+    "source": {
+      "locator": "Terms of Use",
+      "title": "Satellite Embedding V1 | Earth Engine Data Catalog",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_SATELLITE_EMBEDDING_V1_ANNUAL"
+    },
+    "text": "The AlphaEarth Satellite Embedding dataset is licensed CC BY 4.0",
+    "unit": "licence",
+    "value": "CC BY 4.0"
+  },
+  "alphaearth-quantisation": {
+    "act": "IV",
+    "measure": "embedding",
+    "source": {
+      "locator": "Section 9 'Global embeddings dataset'; Section 3 'AlphaEarth Foundations'; Section S22.1 'Quantization'",
+      "title": "AlphaEarth Foundations: An embedding field model for accurate and efficient global mapping from sparse label data",
+      "url": "https://doi.org/10.48550/arXiv.2507.22291"
+    },
+    "text": "AlphaEarth embeddings are distributed quantised to 8 bits, 64 bytes per pixel",
+    "unit": "text",
+    "value": "8-bit; 64 bytes"
+  },
+  "alphaearth-years": {
+    "act": "IV",
+    "measure": "embedding",
+    "source": {
+      "locator": "Overview, para. 1",
+      "title": "AlphaEarth Foundations GCS data | Google for Developers",
+      "url": "https://developers.google.com/earth-engine/guides/aef_on_gcs_readme"
+    },
+    "text": "AlphaEarth annual embeddings cover 2017–2024",
+    "unit": "years",
+    "value": "2017–2025"
+  },
+  "biomass-anniversary-gallery": {
+    "act": "IV",
+    "measure": "event date",
+    "source": {
+      "locator": "Publication date header (29 APR. 2026), paragraph 1, and image carousel (Of 12)",
+      "title": "Stunning images from Biomass mark its one year in orbit",
+      "url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/futureeo/biomass/stunning-images-from-biomass-mark-its-one-year-in-orbit"
+    },
+    "text": "ESA marked Biomass's first year in orbit on 29 April 2026 with a 12-scene gallery",
+    "unit": "date",
+    "value": "29 April 2026; 12 scenes"
+  },
   "biomass-builder": {
     "act": "I",
     "measure": "event detail",
@@ -46,6 +142,18 @@
     "text": "Biomass carries a P-band synthetic aperture radar operating at 435 MHz",
     "unit": "MHz",
     "value": 435
+  },
+  "biomass-gallery-scenes": {
+    "act": "IV",
+    "measure": "scene list",
+    "source": {
+      "locator": "Image carousel captions (slides 3, 7, and 11 of 12)",
+      "title": "Stunning images from Biomass mark its one year in orbit",
+      "url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/futureeo/biomass/stunning-images-from-biomass-mark-its-one-year-in-orbit"
+    },
+    "text": "The anniversary gallery includes Bolivia's Beni River, Angola–DRC gallery forests and Indonesia's Berau River delta",
+    "unit": "text",
+    "value": "Beni River; Angola–DRC; Berau delta"
   },
   "biomass-l2a-release": {
     "act": "I",
@@ -263,6 +371,54 @@
     "unit": "m",
     "value": "~1"
   },
+  "cci-biomass-coverage": {
+    "act": "IV",
+    "measure": "AGB density",
+    "source": {
+      "locator": "Section 2.3 (p. 15); Section 3.1 (pp. 16, 21, 26)",
+      "title": "CCI BIOMASS Product User Guide, Version 7.0",
+      "url": "https://climate.esa.int/documents/3352/Product_User_Guide_PUG_V7.0.pdf"
+    },
+    "text": "CCI Biomass v7.0 covers 2005–2012 and 2015–2024 at 100 m",
+    "unit": "years; m",
+    "value": "2005–2012, 2015–2024; 100 m"
+  },
+  "cci-biomass-version": {
+    "act": "IV",
+    "measure": "AGB density",
+    "source": {
+      "locator": "CEDA Data Catalogue metadata header & Citation",
+      "title": "ESA Biomass Climate Change Initiative (Biomass_cci): Global datasets of forest above-ground biomass for the years 2005-2012 and 2015-2024, v7.0",
+      "url": "https://dx.doi.org/10.5285/6429d1aafe1e43b9b414e4a5a7f8b903"
+    },
+    "text": "ESA CCI Biomass v7.0 was released on 21 May 2026",
+    "unit": "version; date",
+    "value": "v7.0; 21 May 2026"
+  },
+  "congo-basin-mean-agb": {
+    "act": "II",
+    "measure": "AGB density",
+    "source": {
+      "locator": "Abstract; Table 2 (Central Africa row); Section 4 (Discussion)",
+      "title": "Above-ground biomass and structure of 260 African tropical forests",
+      "url": "https://doi.org/10.1098/rstb.2012.0295"
+    },
+    "text": "Mean AGB density across the Congo Basin and contiguous forest region is 429 t/ha",
+    "unit": "t/ha",
+    "value": 429
+  },
+  "cotswolds-nl-area": {
+    "act": "III",
+    "measure": "area",
+    "source": {
+      "locator": "Notes to editors, bullet 5",
+      "title": "The Cotswolds AONB gets a new look and a new name (Cotswolds Conservation Board)",
+      "url": "https://www.cotswolds-nl.org.uk/news/the-cotswolds-aonb-gets-a-new-look-and-a-new-name/"
+    },
+    "text": "The Cotswolds National Landscape covers 2,038 km²",
+    "unit": "km²",
+    "value": 2038
+  },
   "earth-mean-radius": {
     "act": "III",
     "measure": "constant",
@@ -287,6 +443,114 @@
     "unit": "m",
     "value": 96
   },
+  "eu-harvest-cut-needed": {
+    "act": "II",
+    "measure": "harvest rate change",
+    "source": {
+      "locator": "Abstract; Results and Discussion, 'Future scenarios from 2025 to 2030', para 1; Table 1",
+      "title": "Alarming decline in the carbon sink of European forests driven by disturbances",
+      "url": "https://doi.org/10.1093/nsr/nwag354"
+    },
+    "text": "Closing the gap would need a 28% cut in harvest rates from 2025 to 2030, alongside planting the 3 billion trees",
+    "unit": "%",
+    "value": 28
+  },
+  "eu-sink-2010": {
+    "act": "II",
+    "measure": "carbon sink",
+    "source": {
+      "locator": "Results and Discussion, 'Decline in the forest carbon sink', para 1, Fig. 3a",
+      "title": "Alarming decline in the carbon sink of European forests driven by disturbances",
+      "url": "https://doi.org/10.1093/nsr/nwag354"
+    },
+    "text": "The EU-27 forest carbon sink was 467 Mt CO₂e/yr in 2010",
+    "unit": "Mt CO₂e/yr",
+    "value": 467
+  },
+  "eu-sink-2030-projected": {
+    "act": "II",
+    "measure": "carbon sink",
+    "source": {
+      "locator": "Results and Discussion, 'Decline in the forest carbon sink', para 1, Fig. 3a",
+      "title": "Alarming decline in the carbon sink of European forests driven by disturbances",
+      "url": "https://doi.org/10.1093/nsr/nwag354"
+    },
+    "text": "Under business as usual, the EU-27 forest sink is projected to fall to 287 Mt CO₂e/yr by 2030",
+    "unit": "Mt CO₂e/yr",
+    "value": 287
+  },
+  "eu-sink-2030-target": {
+    "act": "II",
+    "measure": "carbon sink",
+    "source": {
+      "locator": "Introduction, para 1; Methods, 'Forest carbon sink target'; Table 1",
+      "title": "Alarming decline in the carbon sink of European forests driven by disturbances",
+      "url": "https://doi.org/10.1093/nsr/nwag354"
+    },
+    "text": "The study estimates the EU-27's 2030 forest sink target at 392 Mt CO₂e/yr",
+    "unit": "Mt CO₂e/yr",
+    "value": 392
+  },
+  "eu-trees-planted": {
+    "act": "II",
+    "measure": "count",
+    "source": {
+      "locator": "Introduction, para 2 (citing EEA FISE 3 Billion Trees / MapMyTree, accessed 9 June 2026)",
+      "title": "Alarming decline in the carbon sink of European forests driven by disturbances",
+      "url": "https://doi.org/10.1093/nsr/nwag354"
+    },
+    "text": "When the study was published, only 38 million of the EU's 3-billion-tree pledge had been planted",
+    "unit": "trees",
+    "value": "38 million of 3 billion"
+  },
+  "eudr-application-large": {
+    "act": "global",
+    "measure": "regulatory date",
+    "source": {
+      "locator": "Application dates section; Timeline (Key dates related to the EUDR)",
+      "title": "EU Deforestation Regulation (EUDR) - Environment - European Commission",
+      "url": "https://environment.ec.europa.eu/topics/forests/eu-deforestation-regulation-eudr_en"
+    },
+    "text": "The EU Deforestation Regulation applies to large and medium operators from 30 December 2026",
+    "unit": "date",
+    "value": "30 December 2026"
+  },
+  "eudr-application-small": {
+    "act": "global",
+    "measure": "regulatory date",
+    "source": {
+      "locator": "Application dates section; Timeline (Key dates related to the EUDR)",
+      "title": "EU Deforestation Regulation (EUDR) - Environment - European Commission",
+      "url": "https://environment.ec.europa.eu/topics/forests/eu-deforestation-regulation-eudr_en"
+    },
+    "text": "The EUDR applies to most micro and small enterprises from 30 June 2027",
+    "unit": "date",
+    "value": "30 June 2027"
+  },
+  "europe-harvest-share-of-losses": {
+    "act": "II",
+    "measure": "share of biomass loss",
+    "source": {
+      "locator": "Abstract (p. 1132) and Results, 'Unprecedented AGB losses from natural disturbances' (p. 1134, Fig. 2b)",
+      "title": "Accelerating biomass loss from forest disturbances across Europe",
+      "url": "https://doi.org/10.1038/s41561-026-02032-y"
+    },
+    "text": "Timber harvesting caused about 82% of European forest above-ground biomass losses between 1985 and 2023",
+    "unit": "%; years",
+    "value": "82; 1985–2023"
+  },
+  "europe-spruce-disturbance-fivefold": {
+    "act": "II",
+    "measure": "biomass loss (disturbance)",
+    "source": {
+      "locator": "Abstract and Section 3.2 (Results), Fig. 3c",
+      "title": "Natural disturbances from bark beetle outbreaks and windthrow increasingly affect Europe's most mature and carbon-rich forests",
+      "url": "https://doi.org/10.5194/bg-23-5983-2026"
+    },
+    "text": "Spruce disturbance biomass losses rose fivefold between 2011–2016 and 2017–2023",
+    "unit": "ratio",
+    "value": "5×"
+  },
   "football-pitch-dimensions": {
     "act": "II",
     "measure": "pitch dimensions",
@@ -298,6 +562,42 @@
     "text": "A standard football pitch is 105 m × 68 m",
     "unit": "m",
     "value": "105 × 68"
+  },
+  "forest-carbon-stock-2020": {
+    "act": "global",
+    "measure": "carbon stock (all forest pools)",
+    "source": {
+      "locator": "p. 564, 'Global forest areas, carbon stocks and sinks', para. 2; Extended Data Table 2",
+      "title": "The enduring world forest carbon sink",
+      "url": "https://doi.org/10.1038/s41586-024-07602-x"
+    },
+    "text": "Earth's forests stored an estimated 870 ± 61 Pg of carbon as of 2020",
+    "unit": "Pg C",
+    "value": "870 ± 61"
+  },
+  "gedi-l4b-coverage": {
+    "act": "IV",
+    "measure": "AGB density",
+    "source": {
+      "locator": "ORNL DAAC User Guide PDF (GEDI_L4B_Gridded_Biomass_V2_1.pdf), Summary (p. 1), Section 2 (p. 3), User Notes (p. 5)",
+      "title": "GEDI L4B Gridded Aboveground Biomass Density, Version 2.1",
+      "url": "https://doi.org/10.3334/ORNLDAAC/2299"
+    },
+    "text": "NASA GEDI L4B gives gridded 1 km mean AGB density between 51.6°N and 51.6°S",
+    "unit": "km; degrees",
+    "value": "1 km; 51.6°N–51.6°S"
+  },
+  "gilbertiodendron-agb": {
+    "act": "II",
+    "measure": "AGB density",
+    "source": {
+      "locator": "Section 3(a) (Results: General patterns), paragraph 2",
+      "title": "Above-ground biomass and structure of 260 African tropical forests",
+      "url": "https://doi.org/10.1098/rstb.2012.0295"
+    },
+    "text": "Monodominant Gilbertiodendron dewevrei stands reach 514.9 t/ha",
+    "unit": "t/ha",
+    "value": 514.9
   },
   "gloucestershire-area": {
     "act": "III",
@@ -346,6 +646,18 @@
     "text": "Menara is the world's tallest known tropical tree",
     "unit": "rank",
     "value": "tallest known tropical tree"
+  },
+  "natgeo-winkel-tripel-adoption": {
+    "act": "III",
+    "measure": "event date",
+    "source": {
+      "locator": "Abstract, p. 177",
+      "title": "A Visual Basic Algorithm for the Winkel Tripel Projection (Kessler, 2000, Cartography and Geographic Information Science 27(2): 177–183)",
+      "url": "https://doi.org/10.1559/152304000783547939"
+    },
+    "text": "National Geographic adopted Winkel Tripel in 1998, after a decade (1988–1998) using Robinson",
+    "unit": "years",
+    "value": "1998; 1988–1998"
   },
   "st-pauls-height": {
     "act": "I",
