@@ -10,9 +10,84 @@
 		placeDoodle: (el: HTMLElement) => void;
 	};
 
+	type SpotId = 'height' | 'light' | 'radar' | 'soil';
+	const STORIES: SpotId[] = ['height', 'light', 'radar', 'soil'];
+
+	let heroActive = $state<SpotId>('height');
+	let heroPinned = $state(false);
+	let heroTrack = $state<HTMLElement>();
+	let reducedMotion = $state(false);
+
 	let mark = $state<HTMLElement>();
 	let markFoot = $state<HTMLElement>();
 	let doodle = $state<HTMLElement>();
+
+	// The opening plate is pinned while the reader scrolls through its four stories; each
+	// story gets an equal share of the track's extra height. Only on screens big enough to
+	// hold the whole hero, and never with reduced motion (then the plate tours itself).
+	function trackSpan() {
+		if (!heroTrack) return null;
+		const top = heroTrack.getBoundingClientRect().top + window.scrollY;
+		return { top, span: heroTrack.offsetHeight - window.innerHeight };
+	}
+
+	function onScroll() {
+		if (!heroPinned) return;
+		const t = trackSpan();
+		if (!t || t.span <= 0) return;
+		const p = Math.min(0.9999, Math.max(0, (window.scrollY - t.top) / t.span));
+		heroActive = STORIES[Math.floor(p * STORIES.length)];
+	}
+
+	function goToStory(id: SpotId) {
+		const t = trackSpan();
+		if (!heroPinned || !t) {
+			heroActive = id;
+			return;
+		}
+		const i = STORIES.indexOf(id);
+		window.scrollTo({ top: t.top + ((i + 0.5) / STORIES.length) * t.span, behavior: 'smooth' });
+	}
+
+	function skipAhead(ev: MouseEvent) {
+		ev.preventDefault();
+		document
+			.getElementById('act2-heading')
+			?.closest('section')
+			?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+	}
+
+	onMount(() => {
+		const pinQuery = window.matchMedia(
+			'(min-width: 961px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)'
+		);
+		const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+		const sync = () => {
+			heroPinned = pinQuery.matches;
+			reducedMotion = motionQuery.matches;
+			onScroll();
+		};
+		sync();
+		let frame = 0;
+		const schedule = () => {
+			if (frame) return;
+			frame = requestAnimationFrame(() => {
+				frame = 0;
+				onScroll();
+			});
+		};
+		pinQuery.addEventListener('change', sync);
+		motionQuery.addEventListener('change', sync);
+		window.addEventListener('scroll', schedule, { passive: true });
+		window.addEventListener('resize', schedule);
+		return () => {
+			pinQuery.removeEventListener('change', sync);
+			motionQuery.removeEventListener('change', sync);
+			window.removeEventListener('scroll', schedule);
+			window.removeEventListener('resize', schedule);
+			if (frame) cancelAnimationFrame(frame);
+		};
+	});
 
 	// The house signature: the fixed mark in masthead and footer, and this page's
 	// own seeded doodle in the margin. tunnel-figure.js is linked (deferred) in app.html.
@@ -50,6 +125,7 @@
 	<span class="masthead-meta">An atlas of forest weight · working draft</span>
 </header>
 
+<div class="hero-track" class:is-pinned={heroPinned} bind:this={heroTrack}>
 <section class="hero" aria-labelledby="title">
 	<div class="hero-text">
 		<p class="eyebrow">Weighing the world's forests from space</p>
@@ -62,13 +138,17 @@
 			This atlas is about that measurement: how much the world's forests weigh, why we have been getting it
 			wrong, and what changes once we can see through the leaves.
 		</p>
-		<a class="begin" href="#act2-heading">Begin</a>
+		{#if heroPinned}
+			<p class="hero-hint">Scroll to read the plate, one story at a time</p>
+		{/if}
+		<a class="begin" href="#act2-heading" onclick={skipAhead}>Skip to the atlas</a>
 	</div>
 
 	<div class="hero-plate">
-		<OpeningPlate />
+		<OpeningPlate bind:active={heroActive} onselect={goToStory} autoTour={!heroPinned} />
 	</div>
 </section>
+</div>
 
 <div class="doodle" bind:this={doodle}></div>
 
@@ -120,6 +200,42 @@
 		font-family: var(--font-mono);
 		font-size: 0.78rem;
 		color: var(--ink-walnut);
+	}
+
+	/* Pinned hero: the track is taller than the screen; the hero sticks while the reader
+	   scrolls through it, and the scroll position chooses the plate's story. */
+	.hero-track.is-pinned {
+		height: calc(100svh + 4 * 55svh);
+	}
+
+	.hero-track.is-pinned .hero {
+		position: sticky;
+		top: 0;
+		height: 100svh;
+		min-height: 0;
+	}
+
+	.hero-hint {
+		margin: 0.5rem 0 0;
+		font-family: var(--font-mono);
+		font-size: 0.85rem;
+		color: var(--ink-walnut);
+	}
+
+	.hero-hint::after {
+		content: ' ↓';
+		display: inline-block;
+		animation: hero-nudge 1.6s ease-in-out infinite;
+	}
+
+	@keyframes hero-nudge {
+		0%,
+		100% {
+			transform: translateY(0);
+		}
+		50% {
+			transform: translateY(5px);
+		}
 	}
 
 	.hero {
