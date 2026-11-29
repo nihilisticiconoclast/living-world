@@ -246,6 +246,26 @@ function record(num, check, expected, observed, status) {
 	}
 }
 
+// 10. The SvelteKit build (not a Jekyll rendering of the branch) is what's served.
+//     Added in review: lesson LW-7, when two deployments raced and Jekyll won.
+{
+	const res = await rawRequest(`${baseUrl.replace(/\/$/, '')}/_app/version.json`);
+	let hasVersion = false;
+	try {
+		hasVersion = typeof JSON.parse(res.body.toString('utf8')).version === 'string';
+	} catch {
+		hasVersion = false;
+	}
+	const pass = res.status === 200 && hasVersion;
+	record(
+		10,
+		'SvelteKit build is live (<base>/_app/version.json)',
+		'200, JSON with "version"',
+		`${res.status}, ${hasVersion ? 'version present' : 'no version JSON'}`,
+		pass ? 'PASS' : 'FAIL'
+	);
+}
+
 console.log(`Target: ${baseUrl}`);
 console.log('');
 console.log('| # | Check | Expected | Observed | Result |');

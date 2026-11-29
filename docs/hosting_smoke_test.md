@@ -137,3 +137,16 @@ Measured from `npm pack @duckdb/duckdb-wasm` (`1.33.1-dev57.0`, not added to `pa
 | `duckdb-mvp.wasm` | 41,325,187 | 41.33 MB / 39.41 MiB | 9.22 MB / 8.79 MiB | **No** | **Yes** |
 
 **Plain answer:** **No** — none of the DuckDB-Wasm `.wasm` bundles fit under the `CLAUDE.md` 25 MB soft limit in `static/` (though all three fit under the 50 MiB hard ceiling and gzip to 8–9 MB). For **P4-05**, the cleanest path is to install `@duckdb/duckdb-wasm` as a devDependency and copy the required `.wasm` bundle(s) from `node_modules/` into `build/wasm/` during `npm run build` (keeping `static/` and Git history free of 36–41 MB binaries whilst still self-hosting with zero third-party CDNs on GitHub Pages).
+
+---
+
+## Added in review: check 10 (29 November 2026, Claude)
+
+`tasks/P0-12.md` gained check 10 after lesson LW-7: two Pages deployments were racing, and a Jekyll rendering of the branch replaced the SvelteKit build. The script now also asserts that `GET <base>/_app/version.json` returns 200 with JSON containing `version`. Verified both ways in review:
+
+| Target | Check 10 |
+|---|---|
+| `npm run preview` (SvelteKit build) | PASS (200, version present) |
+| `python3 -m http.server` on `static/` (not a SvelteKit build) | FAIL (404), exit 1 |
+
+The live run of checks 2–10 against `https://nihilisticiconoclast.github.io/living-world` happens after merge, once `static/_smoke/` is deployed.
