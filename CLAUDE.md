@@ -108,7 +108,7 @@ docs/GLOSSARY.md                defined measures used on the page
 docs/decisions/                 decision records with numbers and acceptance tests
 data/claims.csv                 every on-page claim and its verification status
 pipeline/                       offline Python; raw/ is git-ignored
-static/data|fonts|wasm/         published assets (fonts referenced as url('/fonts/…'); Vite adds the base path)
+static/data|plates|wasm/        published assets (fonts come from the linked cuddly-lamp house style, not static/)
 src/lib/styles/tokens.css       colour and type tokens (mirrors DESIGN.md)
 src/lib/data/sources.json       citations used by components
 src/lib/components/acts/        one component per Act

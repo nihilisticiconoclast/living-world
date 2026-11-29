@@ -111,3 +111,15 @@ The P0-09 done-when ("the placeholder loads") passed honestly three times while 
 
 29 November 2026. Re-running the P0-12 hosting checks from a browser (the workspace can't reach `github.io`), the HEAD-length check "failed": 589 B instead of 1,572 B. Browsers always send `Accept-Encoding` and scripts can't remove it, so Pages compressed the response. It wasn't a hosting fault; the test harness had changed. The useful result hiding inside it: the range requests in the same run, sent with `Accept-Encoding`, came back as raw bytes. Taken forward: record *which client* ran a check, alongside its result.
 
+
+### LW-10. A PR stacked on a merged branch merges into nowhere
+
+29 November 2026. PR #32 (the opening plate) was opened against the P1-03 batch branch so it could use that batch's figures. #30 had already been merged from that branch 26 minutes earlier, so when James merged #32 it landed on a branch that goes nowhere, and the live site didn't change. Nobody saw an error: GitHub reported "merged". Re-landed as #33. Taken forward: before opening a stacked PR, check the base branch's PR is still open (`gh api …/pulls?head=…&state=all`); if it's merged, rebase onto `main` instead.
+
+### LW-11. A squashed prediction can't prove it came first
+
+29 November 2026. P2-02's PR said hypothesis H8 was committed before the download, in `b39e55e`. That commit isn't in the branch: both remaining commits are timestamped 17:30, 21 seconds apart, so the before/after order of the prediction can't be shown. The prediction happened to be right, which is exactly when it's tempting to believe it. Taken forward: the prediction lands in its own commit and stays there; never squash it into the result.
+
+### LW-12. A house style's accents aren't data colours
+
+29 November 2026. Mapping DESIGN.md's accent tokens onto cuddly-lamp's (moss → teal, sienna → red, radar → amber) made every component "on brand" in one file, and broke contrast in three places: on the house paper #EDE7D3, teal text measured 3.80:1, red 4.16:1, amber marks 2.04:1 (Gemini's audit on #37, recomputed). It also turned Act II's buses and trees steel-blue under a painted green forest. The house layer now carries paper, ink, type, hard edges, the mark and the one red action; data and text keep DESIGN.md's accents (7.42, 6.27, 4.07:1). Taken forward: map identity, not semantics, and run the contrast numbers before adopting another palette's accents.

@@ -61,7 +61,7 @@ This comes before any storytelling code because the story is built around these 
 |---|---|---|---|---|
 | ☑ P1-01 | Extract every figure, date and citation the Acts plan to show into `data/claims.csv` (claim, act, value, unit, **measure** from `docs/GLOSSARY.md`, cited source) | Claude | P0-03, P0-14 | List complete and agreed with James |
 | ☑ P1-02 | For each claim, find the primary source (paper, dataset page, ESA/NASA release), record the URL, the exact quote or table reference, and the value found | Gemini | P1-01 | Every row has a source URL and the value found |
-| P1-03 | Independently spot-check P1-02, **in Act order: Act III's five claims first, then Act II's**, then the rest: every headline figure, every `partial` and rank claim, plus a random 30% of the rest, oversampling `high` confidence. Mark rows verified / corrected / unsupported / dropped; split bundled rows (e.g. `wytham-large-tree-threshold`); add bus length and width. Record results against H1–H6 | Claude | P1-02 | No row left unmarked; unsupported claims removed from the plan; hypothesis verdicts recorded |
+| ◐ P1-03 | Independently spot-check P1-02, **in Act order: Act III's five claims first, then Act II's**, then the rest: every headline figure, every `partial` and rank claim, plus a random 30% of the rest, oversampling `high` confidence. Mark rows verified / corrected / unsupported / dropped; split bundled rows (e.g. `wytham-large-tree-threshold`); add bus length and width. Record results against H1–H6 | Claude | P1-02 | No row left unmarked; unsupported claims removed from the plan; hypothesis verdicts recorded. **Status 29 Nov:** 69 of 72 non-derived rows marked (64 verified, 5 corrected); H1, H3, H4 held, H5 wrong, H2 open. Three open: `biomass-l2b-release` and `bolivia-fires-el-beni` need a direct page check, and `europe-forest-carbon` needs re-sourcing (P2-14) |
 | ☑ P1-04 | Check the colour ramps for colourblind safety: compute CIE L\* and ΔE between adjacent stops under protanopia, deuteranopia and tritanopia simulation (e.g. `colorspacious`) | Gemini | P0-01 | Script and results committed; Claude adjusts the ramps if any adjacent pair is too close |
 | ☑ P1-05 | Reformat `data/claims.csv` into `src/lib/data/sources.json` (id, short citation, URL) using the given schema. **Run once Act III's claims are marked, and again after each P1-03 batch**, so footprints appear as soon as their figures are verified | Mistral | P1-03 (first batch) | Valid JSON, same row count as the verified rows |
 
@@ -80,14 +80,17 @@ These two Acts need the least data and are the most original, so they come first
 | ID | Task | Owner | Depends on | Done when |
 |---|---|---|---|---|
 | ☑ P2-01 | Layout brief and component contracts for Acts II and III: `docs/design/acts-II-III.md` (steps, comparators, the `claims.ts`/`<Fig>` contract, `TODO(source)` rule) | Claude | P1-01 | James signs off (merging the doc) |
-| P2-02 | Extract a tree table (position, DBH, volume, live) from the Wytham TLS dataset (Zenodo 7307956, TreeQSM models) into `static/data/wytham_trees.json`, with MANIFEST and `verify_manifest.py` (D-001) | Gemini | P1-03 batch 2 | 835 trees / 815 live exactly; live volume within 1% of the paper's 1,039.6 m³; deterministic |
-| P2-03 | Build `Act2BusScale.svelte` + `BusGlyph.svelte`: a true-scale hectare with ghost buses (old formulas) becoming solid buses (laser scan), the fractional bus cropped, zoom with a live scale bar, then the giant trees from P2-02 | Gemini | P2-02 (step 4) | Bus count and scale checks pass; screenshots with step text quoted; `verify` green |
+| ☑ P2-02 | Extract a tree table (position, DBH, volume, live) from the Wytham TLS dataset (Zenodo 7307956, TreeQSM models) into `static/data/wytham_trees.json`, with MANIFEST and `verify_manifest.py` (D-001) | Gemini | P1-03 batch 2 | 835 trees / 815 live exactly; live volume within 1% of the paper's 1,039.6 m³; deterministic |
+| ☑ P2-03 | Build `Act2BusScale.svelte` + `BusGlyph.svelte`: a true-scale hectare with ghost buses (old formulas) becoming solid buses (laser scan), the fractional bus cropped, zoom with a live scale bar, then the giant trees from P2-02 | Gemini | P2-02 (step 4) | Bus count and scale checks pass; screenshots with step text quoted; `verify` green |
 | ~~P2-04~~ | *Folded into P2-03 (`BusGlyph.svelte`): the plate needs a plan view, not a side elevation* | — | — | — |
 | ☑ P2-05 | `claims.ts` + `<Fig>` (verified value or `TODO(source)`) and `geo/footprints.ts` (area-preserving disc, rectangle, sphere rotation, *k*), with tests. Natural Earth comes from `world-atlas`, so no pipeline is needed | Gemini | P2-01 | `npm test` covers every hazard in the brief; negative check shows a planar move failing area preservation |
 | ☑ P2-06 | Build `Act3TrueSizeDrag.svelte`: four scroll steps, then an open plate with draggable true-size footprints, a projection toggle (Equal Earth / Winkel Tripel / Mercator) and a live cartouche | Gemini | P2-05 | Area constant while dragging; Mercator *k* over Britain ≈ 2.70; `TODO(source)` and no footprint when unverified; DESIGN §11 screenshots |
 | ~~P2-07~~ | *Folded into P2-05, whose brief requires a test for every geometry hazard* | — | — | — |
-| P2-11 | `<Fig>` unit override (e.g. show `tropical-primary-loss-2025` as "4.3 million hectares", not "4.3 Mha"), and load the Act III world map on demand instead of inlining 264 KB gzipped into the first page load | Gemini | P2-06 | Act III reads "million hectares"; first-load JS for `/` drops by ≥ 200 KB gzipped; `npm run verify` passes |
-| P2-08 | Visual quality check of Acts II and III: desktop and mobile screenshots against DESIGN.md; list violations as surgical edits | Claude | P2-03, P2-06 | Zero banned-list violations |
+| P2-11 | `<Fig>` unit override (e.g. show `tropical-primary-loss-2025` as "4.3 million hectares", not "4.3 Mha"), and load the Act III world map on demand instead of inlining 264 KB gzipped into the first page load. **Brief written (`tasks/P2-11.md`); next for Gemini** | Gemini | P2-06 | Act III reads "million hectares"; first-load JS for `/` drops by ≥ 200 KB gzipped; `npm run verify` passes |
+| ☑ P2-12 | **Added 29 Nov (after James's design feedback).** Opening plate and house style: full-width layout; Gemini's painted cross-section with live overlays and four stories; pinned hero that tours the stories on scroll; cuddly-lamp linked (CLAUDE.md rule 5 exception); per-Act pinned headings (`ActHeader`); shared step typography; Act II woodland rings; Act III fade-swap projections, callouts and a Europe open plate (#33, #35, #36, #37) | Claude | P2-03, P2-06 | James's feedback lists addressed; `verify` green |
+| P2-13 | Mobile pinned stages: at 375 px the pinned plate in Acts II and III covers the start of each step's text. Shorter stages on mobile, or plate-then-text without pinning | Gemini (brief: Claude) | P2-12 | At 375 × 812 every step's first line is visible when its step activates (screenshots for every step) |
+| P2-14 | Re-source `europe-forest-carbon`: "nearly 40 PgC" is in Besnard et al. 2026 (Biogeosciences 23, 5983), not Pan et al. Update the Gemini-owned source columns; Claude then verifies | Gemini | P1-03 | Row's source quotes the figure; Claude marks it |
+| ◐ P2-08 | Visual quality check of Acts II and III: desktop and mobile screenshots against DESIGN.md; list violations as surgical edits. **Gemini's audit on #37 covered most of it; Claude applied the fixes in #37** (contrast: accents unmapped from the house palette, LW-12; mobile biome labels; overlay positions; sunlight from the sun, not the radar satellite; image edge; no timed auto-tour; mobile doodle). Remaining: mobile stages (P2-13) | Claude | P2-03, P2-06 | Zero banned-list violations |
 | P2-09 | Apply the fixes from the P2-08 review | Gemini | P2-08 | Claude re-checks and passes |
 | P2-10 | Accessibility pass: alt text and ARIA labels for every figure, from the wording Claude supplies | Mistral | P2-08 | Every SVG and interactive control has the specified label |
 
@@ -95,14 +98,17 @@ These two Acts need the least data and are the most original, so they come first
 
 ## Phase 3: Act I (the cross-section plate)
 
-*Gate: the radar wave and soil-carbon transitions scrub smoothly where supported and fall back to a readable static plate elsewhere.*
+**Re-scoped 29 November 2026.** Act I now *is* the opening plate (P2-12): Menara beside the Elizabeth Tower, sunlight against P-band radar, and soil against living carbon are its four scroll-driven stories. Building a separate Act I below it would repeat the same facts (Gemini's suggestion on #37, agreed). What's left is the artwork and the motion it allows.
+
+*Gate: the layered plate animates (satellite crossing, radar reaching the trunk, soil peeling back) and falls back to a readable static plate under reduced motion.*
 
 | ID | Task | Owner | Depends on | Done when |
 |---|---|---|---|---|
-| P3-01 | Act I brief: tree architectures and heights, landmark scale, scroll timeline, soil-carbon stages (using verified figures) | Claude | P1-03 | James signs off |
-| P3-02 | Illustrate the engraved cross-section SVG: tropical emergent tree (Menara), British oak woodland, boreal taiga, Elizabeth Tower, St Paul's, root and soil layers. Use layered groups so each can be animated | Gemini | P3-01 | Heights to scale within 2%; Claude's visual check passes |
-| P3-03 | Build `Act1CrossSection.svelte`: CSS `view()` timelines inside `@supports`, radar vs optical beam, soil vault expansion, reduced-motion static version | Gemini | P3-02 | Works in Chrome, Safari and Firefox; static fallback checked |
+| ~~P3-01~~ | *Folded into P2-12 (the opening plate's four stories are Act I)* | — | — | — |
+| P3-02 | Painted cross-section as layers: `tasks/ART-01.md` Plate 1 (replaces the engraved-SVG plan; heights to scale per the brief) | Gemini | ART-01 | ART-01's done-when list |
+| P3-03 | Animate the layers in `OpeningPlate.svelte`: satellite crossing, radar reaching the trunk, soil peeling back; re-pin overlays to the layered canvas | Claude | P3-02 | Works in Chrome, Safari and Firefox; reduced-motion static plate checked |
 | P3-04 | Visual check and fix list | Claude | P3-03 | Passes |
+| P3-05 | Plates 2–4 from `tasks/ART-01.md` (Act II hectare from above, Act III relief base), briefed once Plate 1 lands | Gemini | P3-02 | ART-01 follow-up brief |
 
 ---
 
@@ -137,6 +143,7 @@ This is the riskiest phase because the data export is heavy. If it slips, Acts I
 | P5-04 | Spelling and British English pass over all on-page text (word list in the brief) | Mistral | P5-02 | Diff shows only spelling fixes |
 | P5-05 | Final fact re-check: every figure on the page traces to a verified row in `claims.csv` | Claude | P5-02 | Zero untraced figures |
 | P5-06 | Update the README (live link, screenshots, final data versions) | Claude | P5-05 | Merged |
+| P5-07 | Title: the page says **Heartwood** (working title, 29 Nov); the docs still say *Weighing the Living World*. James chooses; Claude then renames README, DESIGN.md, CLAUDE.md, ROADMAP.md and ATTRIBUTION.md to match | James → Claude | — | One title everywhere |
 
 ---
 
