@@ -1,0 +1,62 @@
+# Lessons
+
+## Inherited from change-ringing
+
+[change-ringing](https://github.com/nihilisticiconoclast/change-ringing) was built by the same three agents (Claude, Gemini, Mistral) on a shared repository. Its [`docs/LESSONS.md`](https://github.com/nihilisticiconoclast/change-ringing/blob/main/docs/LESSONS.md) records 32 lessons, each paid for with a real failure. The ones below carry over to this project. Each row says where the lesson is applied here, so it is enforced rather than just remembered.
+
+Lessons that were specific to SQL, libSQL or Turso (CR 9's driver mismatch, 10's row-read billing, 28's SQL splitter) are left out, except where the general form applies.
+
+### Briefs and handover
+
+| CR # | Lesson | Applied here |
+|---|---|---|
+| 3 | **Give an agent an oracle, not a warning.** A brief that names a hazard without giving the measurement that detects it is close to useless. Mistral's backfill captured 16% of the corpus and reported success. | Template: every hazard has a measurement (`tasks/_TEMPLATE.md` → *Hazards*) |
+| 5 | **State the boundaries.** Two agents' work in one branch defeats the split. | Template: exact file list, file count, "do not take on other tasks" |
+| 6 | **Give each agent a queue, not a single task.** Specify the next task fully and sketch the later ones thinly; three tasks there were rewritten once earlier work changed the picture. | `ROADMAP.md` is the queue; briefs are written one phase ahead |
+| 18 | **Don't put a measurement and an artefact in the same brief.** The attractive artefact arrives and the measurement is quietly dropped. It took a day to notice. | Template rule; Claude's review compares the diff with the brief's file list |
+| 30 | **Make work cheap to check.** Commit the raw evidence, break results down far enough to be recomputed, write predictions down first, lead with the worst number. | `CLAUDE.md` → *What a good submission looks like*; `docs/HYPOTHESES.md` |
+| 2 | **Confirm the gap is real before filling it.** Three tasks there were planned around inference the source already provided. | `CLAUDE.md` standing rule; e.g. check whether CCI already ships change maps before computing them |
+
+### Trusting outputs
+
+| CR # | Lesson | Applied here |
+|---|---|---|
+| 7 | **An agent's data can be right while its prose is invented.** The CSV rows were correct, but the write-up cited towers that don't exist. | Every number in on-page text comes from `sources.json`; Claude checks every identifier in prose |
+| 8 | **Insist on the whole confidence scale.** A run with no `low` band and two wrong `high` rows. | P1-02 must report the distribution of `match`; P1-03 oversamples `yes` |
+| 32 | **The code was right; the sentence over it was wrong.** "Peal" was used where the data meant any performance, overstating the figure 3.7 times. | `docs/GLOSSARY.md`; `claims.csv` gains a `measure` column. Biomass vs carbon, AGB vs total, primary forest vs tree cover are exactly this trap |
+| 14 | **A total is robust; a ranking is not.** "September is busiest" was 49% one event. | Fact-check rule: ranks and "record" claims need direct source support, or a robustness check if we compute them |
+| 17 | **Publish the bound, not the estimate,** when your own pipeline could cause the result. | DESIGN §5 (quote uncertainty); Act IV twin results are reported as depending on the sample |
+| 16 | **Establish what one row is before aggregating.** Counting events as methods was wrong by a factor of eight. | Pipeline standard: every output file states its grain |
+| 11 | **A wrong identifier is worse than a missing one.** | Unsupported claims are dropped or marked `TODO(source)`, never approximated |
+
+### Checks and gates
+
+| CR # | Lesson | Applied here |
+|---|---|---|
+| 23 | **Check the product against its source exactly.** A range on a value that can be known exactly is a weak check disguised as a strong one. | tokens.css ⇔ DESIGN.md, sources.json ⇔ claims.csv, parquet row count ⇔ sampling plan: all equality checks |
+| 25 | **A gate you haven't tried to break is decoration.** For each thing a check protects, delete it and confirm the check goes red. | Template: every check in "done when" comes with a negative demonstration |
+| 31 | **A single source of truth that governs only part of the thing is a liability.** Nav markup was unified while eleven pages kept their own nav CSS. The check compared markup only. | Design lint reads **source** files (P0-13): no hex, font or radius declarations outside the token files |
+| 24 | **A silent step is worse than a missing one.** A pipeline printed its errors, continued, exited 0, and announced success. | Pipeline standard: fail with a non-zero exit; echo the command actually run |
+| 13 | **Third-party APIs lie in ways that look like success.** Truncated bodies came back with HTTP 200. | Pipeline standard: retries, a disk cache, and a completeness check against an independent expected count (STAC item counts, checksums, per-stratum totals) |
+| 29 | **Non-deterministic builds train people to ignore the diff.** | Pipeline and build outputs are deterministic (seeded sampling, sorted output); verified by two runs with identical SHA-256 |
+| 9 | **Local testing is weaker than production testing; find out how.** | Pages-specific risks (base path, HTTP 206 range requests, wasm MIME type, case-sensitive paths) are tested on the live site early (P0-12) |
+| 10 | **Latency and cost are different problems.** A "fix" that was faster read exactly the same 139 million rows. | Performance checks measure **bytes transferred** (the Pages bandwidth budget), not only load time |
+| — | **A gate only on pull requests has a door beside it.** A direct push to main broke the build. | CI runs on pull requests **and** on push to `main` (P0-13) |
+| — | **One command for local and CI.** Two entry points for one suite drift apart. | `npm run verify` is the single entry point |
+
+### Repository hygiene
+
+| CR # | Lesson | Applied here |
+|---|---|---|
+| 19 | **Commit the recipe, not the output.** A 40 MB database committed to git stays in history forever. | Raw data never committed; processed static data is committed only in data-update PRs, with a manifest (decision D-001) |
+| 20 | **Recorded queries must be the queries that run.** | Act IV's twin query lives in one `.sql` file read by both the worker and the Python reference test (P4-05) |
+| 21 | **Write decisions down with the numbers in them.** | `docs/decisions/` |
+| 22 | **License data and code separately.** | MIT for code (pending), dataset licences in `ATTRIBUTION.md` |
+| 26 | **When the window changes, the prose does not.** | Any date range or count in prose is interpolated from data, never typed |
+| 27 | **`git diff main branch` is not what a merge does.** It showed 2.2 million false "deletions". | Claude reviews with three-dot diffs (`main...branch`) and test-merges in a scratch worktree |
+| 28 | **When a bug recurs, ask whether the shape of the fix can be right**, not who forgot. | Review habit |
+| — | **No local filesystem paths or credentials in the repo.** 55 links to one contributor's machine reached main. | CI scan (P0-13) |
+
+## This project
+
+*Lessons from living-world go here as they are learned, with the numbers in them.*

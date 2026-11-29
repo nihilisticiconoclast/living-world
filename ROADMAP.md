@@ -41,7 +41,10 @@ Status key: ☐ to do · ◐ in progress · ☑ done · ⏸ blocked
 | P0-08 | Download Newsreader, Jost and IBM Plex Mono WOFF2 files (weights listed in the brief) into `static/fonts/` and write the `@font-face` rules | Mistral | P0-06 | Fonts load locally with no external requests; total ≤ 200 KB |
 | P0-09 | Write `.github/workflows/deploy.yml` (build → upload-pages-artifact → deploy-pages) | Gemini | P0-06 | Push to `main` publishes the site |
 | P0-10 | Add the paper grain (pre-baked SVG noise data URI at 3.5% multiply) and the double-line neatline frame utility | Gemini | P0-07 | Screenshot passes Claude's visual check |
-| P0-11 | Review the Phase 0 gate | Claude | all P0 | Live URL shows the styled empty page |
+| P0-12 | Hosting smoke test: confirm on the live site that Pages serves HTTP 206 range requests, `application/wasm` and base-path assets; record local vs live differences and whether DuckDB-Wasm fits the file limit | Gemini | P0-09 | Both result tables in `docs/hosting_smoke_test.md`; negative check against a server without range support |
+| P0-13 | Verification suite: `npm run verify`, source-level design lint (D1–D11), repo hygiene checks (R1–R6), each with a failing fixture; CI on PRs **and** pushes to `main` | Gemini | P0-06, P0-07, P0-08 | Every rule has a passing and a failing fixture test; CI green on the PR |
+| ☑ P0-14 | Adopt lessons from change-ringing: `docs/LESSONS.md`, `HYPOTHESES.md`, `GLOSSARY.md`, decisions template and D-001, CLAUDE.md standards, brief template, P0-12/P0-13 briefs | Claude | P0-03 | Merged |
+| P0-11 | Review the Phase 0 gate | Claude | all P0 | Live URL shows the styled empty page; `npm run verify` green in CI; smoke test says range requests work (or a decision record says what changes if not) |
 
 ---
 
@@ -53,9 +56,9 @@ This comes before any storytelling code because the story is built around these 
 
 | ID | Task | Owner | Depends on | Done when |
 |---|---|---|---|---|
-| P1-01 | Extract every figure, date and citation the Acts plan to show into `data/claims.csv` (claim, act, value, cited source) | Claude | P0-03 | List complete and agreed with James |
+| P1-01 | Extract every figure, date and citation the Acts plan to show into `data/claims.csv` (claim, act, value, unit, **measure** from `docs/GLOSSARY.md`, cited source) | Claude | P0-03, P0-14 | List complete and agreed with James |
 | P1-02 | For each claim, find the primary source (paper, dataset page, ESA/NASA release), record the URL, the exact quote or table reference, and the value found | Gemini | P1-01 | Every row has a source URL and the value found |
-| P1-03 | Independently spot-check P1-02: every headline figure plus a random 30% of the rest. Mark rows verified / corrected / unsupported | Claude | P1-02 | No row left unmarked; unsupported claims removed from the plan |
+| P1-03 | Independently spot-check P1-02: every headline figure, every `partial` and rank claim, plus a random 30% of the rest, **oversampling `high` confidence**. Mark rows verified / corrected / unsupported / dropped. Record results against H1–H5 in `docs/HYPOTHESES.md` | Claude | P1-02 | No row left unmarked; unsupported claims removed from the plan; hypothesis verdicts recorded |
 | P1-04 | Check the colour ramps for colourblind safety: compute CIE L\* and ΔE between adjacent stops under protanopia, deuteranopia and tritanopia simulation (e.g. `colorspacious`) | Gemini | P0-01 | Script and results committed; Claude adjusts the ramps if any adjacent pair is too close |
 | P1-05 | Reformat `data/claims.csv` into `src/lib/data/sources.json` (id, short citation, URL) using the given schema | Mistral | P1-03 | Valid JSON, same row count as the verified rows |
 
@@ -106,10 +109,10 @@ This is the riskiest phase because the data export is heavy. If it slips, Acts I
 | ID | Task | Owner | Depends on | Done when |
 |---|---|---|---|---|
 | P4-01 | Act IV brief: sampling design (stratified by biome, roughly 30k × 10 km patches), parquet schema, query contract, drawer copy rules, fallback if the export fails | Claude | P1-03 | James signs off |
-| P4-02 | Earth Engine pipeline: sample AlphaEarth embeddings (2024) for the patches, join CCI biomass (latest year and ten-year change) and canopy height stats, quantise to INT8[64], write ZSTD GeoParquet | Gemini | P4-01 | File ≤ 5 MB; schema matches the brief; row count and biome split reported |
-| P4-03 | Build the global biomass raster PMTiles (z0–z6, WebP) and the gain/loss layer from CCI | Gemini | P1-03 | Each file < 25 MB; renders in MapLibre locally |
+| P4-02 | Earth Engine pipeline: sample AlphaEarth embeddings (2024) for the patches, join CCI biomass (latest year and ten-year change) and canopy height stats, quantise to INT8[64], write ZSTD GeoParquet | Gemini | P4-01 | File ≤ 5 MB; schema matches the brief; row count **exactly** equals the sampling plan, per biome stratum; two runs give identical SHA-256 (seeded sampling); manifest entry per D-001 |
+| P4-03 | Build the global biomass raster PMTiles (z0–z6, WebP) and the gain/loss layer from CCI | Gemini | P1-03 | Each file < 25 MB; renders in MapLibre locally **and** on the live site; tile count matches the expected count for z0–z6; deterministic rebuild |
 | P4-04 | Write `archivalMapFlavor.ts` (Protomaps flavour, colour values from DESIGN.md) and the hillshade layer | Gemini | P0-07 | No blue anywhere in the rendered map |
-| P4-05 | Write `duckdb.worker.ts`: self-hosted wasm, lazy init, memoised promise, cosine query from the brief, error fallback | Gemini | P4-02 | Query returns correct top-25 against a Python reference for 10 test patches |
+| P4-05 | Write `duckdb.worker.ts`: self-hosted wasm, lazy init, memoised promise, cosine query from the brief, error fallback | Gemini | P4-02 | The query lives in one `.sql` file read by **both** the worker and the Python reference; top-25 identical for 10 test patches; wasm vendored per the P0-12 size finding |
 | P4-06 | Build `Act4TwinGlobe.svelte`: globe, click → query → arcs, bottom drawer, three-option layer toggle, lazy-load on entering Act IV | Gemini | P4-03, P4-04, P4-05 | Meets the gate timing |
 | P4-07 | Biomass radar showcase plates: query the MAAP STAC, compute Pauli RGB, tile the six plates | Gemini | P1-03 | Six PMTiles plus captions; total ≤ 25 MB |
 | P4-08 | Write captions for the six plates and the drawer explanation template | Claude | P4-07 | Every caption cites `sources.json` |
@@ -122,9 +125,9 @@ This is the riskiest phase because the data export is heavy. If it slips, Acts I
 
 | ID | Task | Owner | Depends on | Done when |
 |---|---|---|---|---|
-| P5-01 | Full-site visual check (desktop and mobile), Lighthouse report, and WCAG contrast audit of every interactive state | Claude | P2–P4 | Report committed; blocking issues listed |
+| P5-01 | Full-site visual check (desktop and mobile), Lighthouse report, WCAG contrast audit of every interactive state, and **bytes transferred** per Act on the live site (the Pages bandwidth budget, not just load time) | Claude | P2–P4 | Report committed; blocking issues listed |
 | P5-02 | Implement the fixes from P5-01 | Gemini | P5-01 | Claude re-checks |
-| P5-03 | Add a CI check that fails if any file in `static/` exceeds 50 MiB or the site exceeds 200 MB | Mistral | P0-09 | CI fails on an oversized test file |
+| ~~P5-03~~ | *Moved into P0-13 (rules R1 and R2), so the size check exists from the start rather than at launch* | — | — | — |
 | P5-04 | Spelling and British English pass over all on-page text (word list in the brief) | Mistral | P5-02 | Diff shows only spelling fixes |
 | P5-05 | Final fact re-check: every figure on the page traces to a verified row in `claims.csv` | Claude | P5-02 | Zero untraced figures |
 | P5-06 | Update the README (live link, screenshots, final data versions) | Claude | P5-05 | Merged |
@@ -135,6 +138,6 @@ This is the riskiest phase because the data export is heavy. If it slips, Acts I
 
 | Agent | Tasks |
 |---|---|
-| Claude | 16: briefs, design system, reviews, fact sign-off, captions |
-| Gemini | 20: pipelines, components, illustration, research, fixes |
-| Mistral | 10: config files, token copying, fonts, tests, labels, attribution, CI size check, spelling |
+| Claude | 17: briefs, design system, lessons and standards, reviews, fact sign-off, captions |
+| Gemini | 22: pipelines, components, illustration, research, hosting smoke test, verification suite, fixes |
+| Mistral | 9: config files, token copying, fonts, tests, labels, attribution, spelling |
