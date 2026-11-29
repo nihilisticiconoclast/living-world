@@ -29,20 +29,17 @@
 		active?: SpotId;
 		/** If set, a click on a story asks the page to go there (e.g. scroll) instead of switching directly. */
 		onselect?: (id: SpotId) => void;
-		/** Tour the stories on a timer until the reader picks one (used when the page isn't scroll-driven). */
-		autoTour?: boolean;
 	}
 
-	let { active = $bindable('height'), onselect, autoTour = true }: Props = $props();
+	let { active = $bindable('height'), onselect }: Props = $props();
 
 	const spots: Spot[] = [
-		{ id: 'height', n: 1, x: 96, y: 660, title: 'Taller than the tower' },
-		{ id: 'light', n: 2, x: 1010, y: 200, title: 'What sunlight sees' },
+		{ id: 'height', n: 1, x: 96, y: 730, title: 'Taller than the tower' },
+		{ id: 'light', n: 2, x: 420, y: 170, title: 'What sunlight sees' },
 		{ id: 'radar', n: 3, x: 1340, y: 420, title: 'What radar sees' },
 		{ id: 'soil', n: 4, x: 2160, y: 1070, title: 'What neither sees' }
 	];
 
-	let touched = $state(false);
 	let reducedMotion = $state(false);
 
 	// Height overlay, computed from verified figures (rule 12: prose and marks follow data).
@@ -75,12 +72,14 @@
 		{ x: 760, y: 352 },
 		{ x: 830, y: 420 }
 	];
-	const RAY_FROM = { x: 1160, y: 92 };
+	// Sunlight comes from the sun (upper left, off the plate), not from the radar satellite:
+	// it bounces off the canopy and back up to an optical sensor, off the top of the plate.
+	const SUN = { x: 60, y: -80 };
+	const REFLECT_DX = 260;
 
 	const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(3)}%`;
 
 	function select(id: SpotId) {
-		touched = true;
 		if (onselect) onselect(id);
 		else active = id;
 	}
@@ -90,18 +89,9 @@
 		reducedMotion = mq.matches;
 		const onChange = () => (reducedMotion = mq.matches);
 		mq.addEventListener('change', onChange);
-
-		// Gently tour the four stories until the reader picks one.
-		const order: SpotId[] = ['height', 'light', 'radar', 'soil'];
-		const timer = window.setInterval(() => {
-			if (!autoTour || touched || reducedMotion) return;
-			active = order[(order.indexOf(active) + 1) % order.length];
-		}, 7000);
-
-		return () => {
-			mq.removeEventListener('change', onChange);
-			window.clearInterval(timer);
-		};
+		// No timed auto-tour: text that changes on its own under a reader needs a pause control
+		// (WCAG 2.2.2). The stories change only by scrolling (pinned hero) or by choosing one.
+		return () => mq.removeEventListener('change', onChange);
 	});
 </script>
 
@@ -140,7 +130,8 @@
 			<!-- 2 · light: sunlight stops at the canopy -->
 			<g class="layer layer-light">
 				{#each RAYS as r, i (i)}
-					<line class="ray" x1={RAY_FROM.x} y1={RAY_FROM.y} x2={r.x} y2={r.y} />
+					<line class="ray" x1={SUN.x + i * 70} y1={SUN.y} x2={r.x} y2={r.y} />
+					<line class="ray ray-out" x1={r.x} y1={r.y} x2={r.x + REFLECT_DX} y2={-40} />
 					<circle class="bounce" cx={r.x} cy={r.y} r="6">
 						{#if !reducedMotion}
 							<animate attributeName="r" values="3;30" dur="2.4s" begin={`${i * 0.5}s`} repeatCount="indefinite" />
@@ -186,12 +177,12 @@
 			<span class="label biome" style:left={pct(1310, VIEW_W)} style:top={pct(1205, VIEW_H)}>Temperate woodland</span>
 			<span class="label biome" style:left={pct(2110, VIEW_W)} style:top={pct(1205, VIEW_H)}>Boreal forest</span>
 
-			<span class="label for-height" style:left={pct(640, VIEW_W)} style:top={pct(262, VIEW_H)}>Menara</span>
+			<span class="label for-height left" style:left={pct(690, VIEW_W)} style:top={pct(290, VIEW_H)}>Menara</span>
 			<span class="label for-height" style:left={pct(185, VIEW_W)} style:top={pct(262, VIEW_H)}>Elizabeth Tower</span>
-			<span class="label for-light" style:left={pct(1080, VIEW_W)} style:top={pct(300, VIEW_H)}>Sunlight</span>
+			<span class="label for-light" style:left={pct(260, VIEW_W)} style:top={pct(120, VIEW_H)}>Sunlight</span>
 			<span class="label for-radar left" style:left={pct(1560, VIEW_W)} style:top={pct(300, VIEW_H)}>P-band radar</span>
 			<span class="label for-radar left" style:left={pct(1650, VIEW_W)} style:top={pct(905, VIEW_H)}>Live wood</span>
-			<span class="label for-soil left" style:left={pct(1720, VIEW_W)} style:top={pct(1130, VIEW_H)}>Soil carbon</span>
+			<span class="label for-soil left" style:left={pct(1690, VIEW_W)} style:top={pct(1150, VIEW_H)}>Soil carbon</span>
 		</div>
 
 		<div class="hotspots">
@@ -276,6 +267,14 @@
 		aspect-ratio: 2392 / 1258;
 	}
 
+	.plate-art img {
+		/* Feather the painting's paper edge into the plate, so no rectangle shows. */
+		mask-image:
+			linear-gradient(to right, transparent, black 1.2%, black 98.8%, transparent),
+			linear-gradient(to bottom, transparent, black 2.5%, black 97.5%, transparent);
+		mask-composite: intersect;
+	}
+
 	.plate-art img,
 	.overlay {
 		position: absolute;
@@ -333,6 +332,10 @@
 		stroke: var(--incident);
 		stroke-width: 1.25;
 		vector-effect: non-scaling-stroke;
+	}
+	.ray-out {
+		stroke-opacity: 0.55;
+		animation-direction: reverse;
 	}
 	@keyframes march {
 		to {
@@ -545,6 +548,13 @@
 		.plate {
 			border-left: 0;
 			padding-inline: 0.75rem;
+		}
+		.label.biome {
+			width: 24%;
+			white-space: normal;
+			text-align: center;
+			font-size: 0.68rem;
+			line-height: 1.15;
 		}
 		.label:not(.biome),
 		.scale-text {

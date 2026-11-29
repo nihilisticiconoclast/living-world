@@ -2,7 +2,7 @@
 
 This file is the single source of truth for how the site looks, moves and reads. **Every UI task must follow it exactly.** Only Claude edits this file. If you think a rule is wrong, say so in your PR description and do not work around it.
 
-**House style first (29 November 2026).** The page uses James's cuddly-lamp house style ("Tunnel"): its `tokens.css` and `tunnel-figure.js` are linked from jsDelivr in `src/app.html` and are the locked layer: paper, ink, Fraunces / Public Sans / IBM Plex Mono, hard edges, one red route element, the house mark in the masthead and a seeded doodle. `src/lib/styles/house.css` maps this file's token names onto the house tokens, so existing components follow it. Where this file and the house style disagree on paper, ink, type or accents, the house style wins. The data ramps (§2.2) stay as they are. Painted plates come from Gemini as layered artwork (`tasks/ART-01.md`), and pages use the full width of the screen.
+**House style first (29 November 2026).** The page uses James's cuddly-lamp house style ("Tunnel"): its `tokens.css` and `tunnel-figure.js` are linked from jsDelivr in `src/app.html` and are the locked layer: paper, ink, Fraunces / Public Sans / IBM Plex Mono, hard edges, one red route element, the house mark in the masthead and a seeded doodle. `src/lib/styles/house.css` maps this file's paper, ink and type token names onto the house tokens, so existing components follow it. Where this file and the house style disagree on paper, ink or type, the house style wins, including the house eyebrow (small spaced capitals, from cuddly-lamp's own `.eyebrow`). **Accents are not mapped** (LW-12): the house teal, red and amber fail contrast on the house paper as text or data marks, so text, links, data and active controls keep this file's moss, sienna and radar ochre. The house red is used only for the one primary action. The data ramps (§2.2) stay as they are. Painted plates come from Gemini as layered artwork (`tasks/ART-01.md`), and pages use the full width of the screen.
 
 Reference style: National Geographic's *Executive Antique* map style, the engraved cross-sections of Humboldt's *Tableau Physique*, and print-era scale illustration. The site should feel like a fold-out map on warm paper, not a web app.
 
@@ -87,7 +87,7 @@ Banned hue range for any colour: HSL hue 180°–260° at saturation > 12%. Ever
 
 ### 3.1 Families
 
-All fonts are self-hosted WOFF2 in `static/fonts/`, referenced from `src/lib/styles/fonts.css` as root-absolute `url('/fonts/…')` (Vite adds the base path). They use `font-display: swap` and total ≤ 320 KB. Measured in P0-08: the optical-size axis costs about 156 KB over weight-only, and it's kept on purpose.
+**Superseded 29 November 2026 by the house style:** the page's fonts are cuddly-lamp's Fraunces / Public Sans / IBM Plex Mono, loaded by its linked `tokens.css` (CLAUDE.md rule 5 exception). The self-hosted Newsreader / Jost / Plex Mono files from P0-08 (316 KB) were unused after that and were removed. The table below is kept as the record of the original choice; the `--font-serif`, `--font-sans` and `--font-mono` names now resolve to the house families through `house.css`.
 
 | Family | Weights/styles to ship | Role |
 |---|---|---|

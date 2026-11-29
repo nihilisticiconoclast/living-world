@@ -17,8 +17,10 @@
   --border-control: var(--index);
   --rule-engraved: color-mix(in srgb, var(--contour) 38%, transparent);
 
-  /* accents */
-  --accent-moss: var(--incident);
-  --accent-sienna: var(--route);
-  --accent-radar: var(--amber);
+  /* Accents are deliberately NOT mapped. The house teal, red and amber fail contrast on
+     the house paper when used as text or data marks (teal 3.80:1, red 4.16:1, amber
+     2.04:1 against the house paper; Gemini's audit on PR #37, recomputed by Claude), and moss is
+     the colour of living wood in the plates. DESIGN.md's moss (7.42:1), sienna (6.27:1)
+     and radar ochre (4.07:1) stay for text, links, data and active controls. The house
+     red is used where the house uses it: the one primary action (the hero button). */
 }

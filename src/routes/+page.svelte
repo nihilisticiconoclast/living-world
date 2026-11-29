@@ -145,7 +145,7 @@
 	</div>
 
 	<div class="hero-plate">
-		<OpeningPlate bind:active={heroActive} onselect={goToStory} autoTour={!heroPinned} />
+		<OpeningPlate bind:active={heroActive} onselect={goToStory} />
 	</div>
 </section>
 </div>
@@ -287,11 +287,14 @@
 		margin-top: 1rem;
 		padding: 0.75rem 1.4rem;
 		font-family: var(--font-sans);
-		font-size: 1rem;
+		/* The house red (--route) with paper text is 4.16:1, so the label is large and bold:
+		   at >= 18.66 px bold it counts as large text, where WCAG AA needs 3:1. */
+		font-size: 1.2rem;
+		font-weight: 700;
 		text-decoration: none;
 		color: var(--paper-vellum);
-		background: var(--accent-sienna);
-		border: 1px solid var(--accent-sienna);
+		background: var(--route, var(--accent-sienna));
+		border: 1px solid var(--route, var(--accent-sienna));
 		border-radius: 0;
 	}
 	.begin::after {
@@ -338,6 +341,14 @@
 
 	@media (max-width: 600px) {
 		.masthead-meta {
+			display: none;
+		}
+	}
+
+	/* The house doodle lives in the page margins; below this width there are none, and it
+	   would sit behind the headline. */
+	@media (max-width: 960px) {
+		:global(.doodle) {
 			display: none;
 		}
 	}
