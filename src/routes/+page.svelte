@@ -2,6 +2,37 @@
 	import OpeningPlate from '#lib/components/OpeningPlate.svelte';
 	import Act3TrueSizeDrag from '#lib/components/acts/Act3TrueSizeDrag.svelte';
 	import Fig from '#lib/components/Fig.svelte';
+	import { onMount } from 'svelte';
+
+	type TunnelFigureApi = {
+		tunnelFigureSVG: (seed: string | null, opts?: { variant?: string }) => string;
+		placeDoodle: (el: HTMLElement) => void;
+	};
+
+	let mark = $state<HTMLElement>();
+	let markFoot = $state<HTMLElement>();
+	let doodle = $state<HTMLElement>();
+
+	// The house signature: the fixed mark in masthead and footer, and this page's
+	// own seeded doodle in the margin. tunnel-figure.js is linked (deferred) in app.html.
+	onMount(() => {
+		let tries = 0;
+		const mount = () => {
+			const tf = (window as unknown as { TunnelFigure?: TunnelFigureApi }).TunnelFigure;
+			if (!tf) {
+				if (++tries < 40) window.setTimeout(mount, 100);
+				return;
+			}
+			const logo = tf.tunnelFigureSVG(null, { variant: 'mark' });
+			if (mark) mark.innerHTML = logo;
+			if (markFoot) markFoot.innerHTML = logo;
+			if (doodle) {
+				doodle.innerHTML = tf.tunnelFigureSVG('living-world/heartwood', { variant: 'doodle' });
+				tf.placeDoodle(doodle);
+			}
+		};
+		mount();
+	});
 </script>
 
 <svelte:head>
@@ -13,6 +44,7 @@
 </svelte:head>
 
 <header class="masthead">
+	<span class="sig" bind:this={mark}></span>
 	<span class="masthead-name">Heartwood</span>
 	<span class="masthead-meta">An atlas of forest weight · working draft</span>
 </header>
@@ -37,11 +69,14 @@
 	</div>
 </section>
 
+<div class="doodle" bind:this={doodle}></div>
+
 <section class="act-wrap">
 	<Act3TrueSizeDrag />
 </section>
 
 <footer class="colophon">
+	<span class="sig sig-foot" bind:this={markFoot}></span>
 	<p>
 		Heartwood is a working draft. Every figure on the page comes from a checked source, linked from its †. The
 		opening plate is concept art and will be replaced by final layered artwork.
@@ -55,6 +90,20 @@
 		gap: 1rem;
 		padding: 0.9rem clamp(1rem, 3vw, 3rem);
 		border-bottom: 1px solid var(--rule-engraved);
+	}
+	.sig {
+		display: block;
+		width: 3.25rem;
+		line-height: 0;
+	}
+	.sig :global(svg) {
+		width: 100%;
+		height: auto;
+		display: block;
+	}
+	.sig-foot {
+		flex: none;
+		width: 2.5rem;
 	}
 	.masthead-name {
 		font-family: var(--font-serif);
@@ -82,10 +131,9 @@
 	}
 	.eyebrow {
 		margin: 0 0 1.2rem;
-		font-family: var(--font-sans);
-		font-size: 0.9rem;
-		letter-spacing: 0.12em;
-		font-variant-caps: all-small-caps;
+		font-family: var(--font-mono);
+		font-size: 0.85rem;
+		letter-spacing: 0.04em;
 		color: var(--ink-walnut);
 	}
 	h1 {

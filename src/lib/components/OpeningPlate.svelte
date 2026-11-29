@@ -308,7 +308,7 @@
 	}
 
 	.ray {
-		stroke: var(--accent-sage);
+		stroke: var(--incident);
 		stroke-width: 1.5;
 		stroke-dasharray: 5 5;
 		vector-effect: non-scaling-stroke;
@@ -316,7 +316,7 @@
 	}
 	.bounce {
 		fill: none;
-		stroke: var(--accent-sage);
+		stroke: var(--incident);
 		stroke-width: 1.25;
 		vector-effect: non-scaling-stroke;
 	}

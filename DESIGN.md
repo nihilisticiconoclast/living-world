@@ -2,6 +2,8 @@
 
 This file is the single source of truth for how the site looks, moves and reads. **Every UI task must follow it exactly.** Only Claude edits this file. If you think a rule is wrong, say so in your PR description and do not work around it.
 
+**House style first (29 November 2026).** The page uses James's cuddly-lamp house style ("Tunnel"): its `tokens.css` and `tunnel-figure.js` are linked from jsDelivr in `src/app.html` and are the locked layer: paper, ink, Fraunces / Public Sans / IBM Plex Mono, hard edges, one red route element, the house mark in the masthead and a seeded doodle. `src/lib/styles/house.css` maps this file's token names onto the house tokens, so existing components follow it. Where this file and the house style disagree on paper, ink, type or accents, the house style wins. The data ramps (§2.2) stay as they are. Painted plates come from Gemini as layered artwork (`tasks/ART-01.md`), and pages use the full width of the screen.
+
 Reference style: National Geographic's *Executive Antique* map style, the engraved cross-sections of Humboldt's *Tableau Physique*, and print-era scale illustration. The site should feel like a fold-out map on warm paper, not a web app.
 
 ---
@@ -75,7 +77,7 @@ Ramp rules:
 
 ### 2.3 Banned colours
 
-No blue, indigo, slate-blue, navy, teal-blue or cyan anywhere: not oceans, not focus rings, not link colours, not library defaults. Check third-party CSS (MapLibre controls, browser focus outlines) and override it.
+No blue, indigo, slate-blue, navy, teal-blue or cyan anywhere: not oceans, not focus rings, not link colours, not library defaults. **Exception:** the house teal `--incident` from cuddly-lamp, used as the house uses it (links, focus, one data line). Check third-party CSS (MapLibre controls, browser focus outlines) and override it.
 
 Banned hue range for any colour: HSL hue 180°–260° at saturation > 12%. Every token in this file falls outside it; the greenest-blue ones are the gain stops `#6E9E8C` (158°) and `#2B6659` (167°).
 
@@ -134,7 +136,7 @@ Typeface, style and colour separate the classes of feature. Never rely on size a
 - **Corners:** `border-radius` at most 2 px everywhere.
 - **Shadows:** only on floating tooltips and popovers: `0 1px 2px color-mix(in oklab, var(--ink-sepia) 18%, transparent)`. Nothing else casts a shadow.
 - **Dividers:** 1 px `--rule-engraved` hairlines. Separate sections with rules and whitespace, never with boxes.
-- **No** `backdrop-filter`, gradients on UI chrome, or photographic background images.
+- **No** `backdrop-filter` or gradients on UI chrome. Painted plates (layered artwork, `tasks/ART-01.md`) are the illustrations; there are no photographic backgrounds.
 
 ---
 
