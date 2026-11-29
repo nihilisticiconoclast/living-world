@@ -37,9 +37,9 @@ Status key: ☐ to do · ◐ in progress · ☑ done · ⏸ blocked
 | ☑ P0-04 | Add `.gitignore` (Node, Python, `.svelte-kit/`, `build/`, `pipeline/raw/`, `.env`) | Mistral | P0-03 | File matches the brief's list exactly |
 | ☑ P0-05 | Add an empty `static/.nojekyll` and an MIT `LICENSE` file | Mistral | P0-03 | Both files present |
 | ☑ P0-06 | Scaffold SvelteKit + TypeScript + adapter-static, `prerender = true`, `paths.base = '/living-world'` in production | Gemini | P0-03 | `npm run build` produces `build/index.html`; dev server runs |
-| P0-07 | Write `src/lib/styles/tokens.css`, copying every colour token from DESIGN.md into CSS custom properties exactly | Mistral | P0-01, P0-06 | Script diff of hexes against DESIGN.md shows zero mismatches |
-| P0-08 | Download Newsreader, Jost and IBM Plex Mono WOFF2 files (weights listed in the brief) into `static/fonts/` and write the `@font-face` rules | Mistral | P0-06 | Fonts load locally with no external requests; total ≤ 200 KB |
-| P0-09 | Write `.github/workflows/deploy.yml` (build → upload-pages-artifact → deploy-pages) | Gemini | P0-06 | Push to `main` publishes the site |
+| ☑ P0-07 | Write `src/lib/styles/tokens.css`, copying every colour token from DESIGN.md into CSS custom properties exactly | Mistral | P0-01, P0-06 | Script diff of hexes against DESIGN.md shows zero mismatches |
+| P0-08 | Self-host Newsreader (opsz), Jost and IBM Plex Mono WOFF2 in `src/lib/fonts/` and write the `@font-face` rules (*reassigned from Mistral*) | Gemini | P0-06, P0-07 | Five fingerprinted font URLs correct under both base paths; total ≤ 320 KB; no external font requests |
+| ☑ P0-09 | Write `.github/workflows/deploy.yml` (build → upload-pages-artifact → deploy-pages) | Gemini | P0-06 | Push to `main` publishes the site |
 | P0-10 | Add the paper grain (pre-baked SVG noise data URI at 3.5% multiply) and the double-line neatline frame utility | Gemini | P0-07 | Screenshot passes Claude's visual check |
 | P0-12 | Hosting smoke test: confirm on the live site that Pages serves HTTP 206 range requests, `application/wasm` and base-path assets; record local vs live differences and whether DuckDB-Wasm fits the file limit | Gemini | P0-09 | Both result tables in `docs/hosting_smoke_test.md`; negative check against a server without range support |
 | P0-13 | Verification suite: `npm run verify`, source-level design lint (D1–D11), repo hygiene checks (R1–R6), each with a failing fixture; CI on PRs **and** pushes to `main` | Gemini | P0-06, P0-07, P0-08 | Every rule has a passing and a failing fixture test; CI green on the PR |
@@ -58,7 +58,7 @@ This comes before any storytelling code because the story is built around these 
 | ID | Task | Owner | Depends on | Done when |
 |---|---|---|---|---|
 | ☑ P1-01 | Extract every figure, date and citation the Acts plan to show into `data/claims.csv` (claim, act, value, unit, **measure** from `docs/GLOSSARY.md`, cited source) | Claude | P0-03, P0-14 | List complete and agreed with James |
-| P1-02 | For each claim, find the primary source (paper, dataset page, ESA/NASA release), record the URL, the exact quote or table reference, and the value found | Gemini | P1-01 | Every row has a source URL and the value found |
+| ☑ P1-02 | For each claim, find the primary source (paper, dataset page, ESA/NASA release), record the URL, the exact quote or table reference, and the value found | Gemini | P1-01 | Every row has a source URL and the value found |
 | P1-03 | Independently spot-check P1-02: every headline figure, every `partial` and rank claim, plus a random 30% of the rest, **oversampling `high` confidence**. Mark rows verified / corrected / unsupported / dropped. Record results against H1–H5 in `docs/HYPOTHESES.md` | Claude | P1-02 | No row left unmarked; unsupported claims removed from the plan; hypothesis verdicts recorded |
 | ☑ P1-04 | Check the colour ramps for colourblind safety: compute CIE L\* and ΔE between adjacent stops under protanopia, deuteranopia and tritanopia simulation (e.g. `colorspacious`) | Gemini | P0-01 | Script and results committed; Claude adjusts the ramps if any adjacent pair is too close |
 | P1-05 | Reformat `data/claims.csv` into `src/lib/data/sources.json` (id, short citation, URL) using the given schema | Mistral | P1-03 | Valid JSON, same row count as the verified rows |
@@ -140,5 +140,5 @@ This is the riskiest phase because the data export is heavy. If it slips, Acts I
 | Agent | Tasks |
 |---|---|
 | Claude | 18: briefs, design system, lessons and standards, decisions, reviews, fact sign-off, captions |
-| Gemini | 22: pipelines, components, illustration, research, hosting smoke test, verification suite, fixes |
-| Mistral | 9: config files, token copying, fonts, tests, labels, attribution, spelling |
+| Gemini | 23: pipelines, components, illustration, research, fonts, hosting smoke test, verification suite, fixes |
+| Mistral | 8: config files, token copying, tests, labels, attribution, spelling |

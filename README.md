@@ -56,7 +56,8 @@ CLAUDE.md, DESIGN.md        agent rules, locked design tokens, banned styles
 .claude/skills/             archival-cartography skill
 pipeline/                   offline Python data preparation (rasterio, pystac-client, duckdb, pmtiles)
 static/data/                GeoParquet + PMTiles + JSON (every file < 50 MiB)
-static/wasm/, static/fonts/ self-hosted DuckDB-Wasm and WOFF2 fonts
+static/wasm/                self-hosted DuckDB-Wasm
+src/lib/fonts/              self-hosted WOFF2 fonts (fingerprinted by Vite)
 src/lib/styles/             Protomaps flavour, CSS tokens
 src/lib/components/acts/    Act1CrossSection, Act2BusScale, Act3TrueSizeDrag, Act4TwinGlobe
 src/lib/workers/            duckdb.worker.ts

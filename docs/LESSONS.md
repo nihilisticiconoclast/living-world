@@ -79,3 +79,17 @@ Two things kept this cheap: the brief asked for exact versions in the PR, and th
 
 29 November 2026. Two builds of identical source produced different `build/` trees (tree hashes `6d68f78c…` and `29314f55…`). The only cause is `_app/version.json`, which defaults to `Date.now()` and changes the hashes of the bundles that import it. Following CR 29 blindly would say "fix it". But `build/` is git-ignored and built fresh by CI, so nothing anyone reviews in a diff depends on it. Recorded and left alone. The determinism rule stays binding for anything committed: pipeline outputs, `static/data/`, generated docs and reports.
 
+### LW-4. The type check passed and the build failed; only one of them was being trusted
+
+29 November 2026. Mistral's P0-07 branch was cut from `f3e8590`, one commit before the SvelteKit 3 migration (#14). Its `import '$lib/styles/tokens.css'` passed `npm run check` (0 errors) and built on its own base. Merged onto `main`, `npm run build` failed with `module_removed_lib`. Had it merged unreviewed, the next push would have failed the deploy job. Caught by test-merging into a scratch worktree (CLAUDE.md review step 2), which is exactly what that step is for.
+
+Two days of lessons in one: CR 27 (judge the merge, not the branch) and CR 9 (the check you run isn't the check that matters). Taken forward: P0-13's `npm run verify` runs the build, not just the type check, and CI runs it on pull requests. When work is reassigned (P0-08, Mistral → Gemini), the new branch starts from `main`, never from the previous agent's branch.
+
+### LW-5. A size budget written before measuring was wrong by 57%
+
+29 November 2026. P0-08 set fonts at "≤ 200 KB" without measuring. The Latin files come to 313,460 B, of which Newsreader's optical-size axis is about 156 KB, and subsetting to the characters we use saves only ~8 KB. Gemini stopped and reported it, as the brief said. The budget is now 320 KB, set from the measured files. Taken forward: a numeric limit in a brief comes from a measurement or is labelled as a guess, matching the CR 23 rule for checks.
+
+### LW-6. A negative check written from belief, not trial, would have passed on broken output
+
+29 November 2026. The first revision of the P0-08 brief said "rename a font file and show `npm run build` failing". Tried before handing it over: the build **exits 0**, Vite prints `didn't resolve at build time, it will remain unchanged to be resolved at runtime`, and the emitted CSS keeps a broken `url(../fonts/missing.woff2)`. The check was replaced with one on the emitted CSS (exactly 5 font URLs, each under the base path and present in `build/`), which goes red on the same input (exit 1) and is now rule R7 in P0-13. This is CR 25 applied to my own briefs: a negative check goes into a brief only after it has been seen failing.
+
