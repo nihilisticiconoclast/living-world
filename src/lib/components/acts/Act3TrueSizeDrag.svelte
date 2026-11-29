@@ -6,10 +6,8 @@
 		geoInterpolate,
 		geoMercator,
 		geoPath,
-		geoProjection,
 		type GeoPermissibleObjects,
-		type GeoProjection,
-		type GeoRawProjection
+		type GeoProjection
 	} from 'd3-geo';
 	// @ts-expect-error d3-geo-projection does not publish TypeScript definitions
 	import { geoWinkel3 } from 'd3-geo-projection';
@@ -17,8 +15,8 @@
 	import type { Topology, GeometryCollection } from 'topojson-specification';
 	import type { Feature, FeatureCollection, Geometry, MultiPoint } from 'geojson';
 	import worldAtlas from 'world-atlas/countries-50m.json';
-	import worldAtlasCoarse from 'world-atlas/countries-110m.json';
 	import Neatline from '../Neatline.svelte';
+	import ActHeader from '../ActHeader.svelte';
 	import Fig from '../Fig.svelte';
 	import { claim, num } from '../../data/claims.ts';
 	import {
@@ -34,10 +32,9 @@
 	type ProjectionId = 'equal-earth' | 'winkel3' | 'mercator';
 	type FootprintId = 'loss-2025' | 'biomass-scene';
 	type ViewMode = 'world' | 'britain' | 'europe';
-	type Projector = (ll: [number, number]) => [number, number];
 
 	const STEP_COUNT = 5;
-	const BLEND_MS = 1100;
+	const SWAP_FADE_MS = 180;
 
 	const VIEW_W = 960;
 	const VIEW_H = 560;
@@ -122,11 +119,6 @@
 	) as unknown as GeoPermissibleObjects;
 	const ukFeature: Feature<Geometry> | null =
 		countriesFc.features.find((f) => String(f.id) === '826') ?? null;
-
-	// Coarse (1:110m) geography, drawn only while one projection morphs into another.
-	const coarse = worldAtlasCoarse as unknown as Topology<WorldObjects>;
-	const landCoarse = feature(coarse, coarse.objects.land) as unknown as GeoPermissibleObjects;
-	const bordersCoarse = mesh(coarse, coarse.objects.countries, (a, b) => a !== b) as unknown as GeoPermissibleObjects;
 
 	const graticule30 = geoGraticule().step([30, 30])();
 
@@ -348,72 +340,41 @@
 		return proj;
 	}
 
-	// The projection each step asks for, and the one on screen. When the target changes the
-	// screen projection morphs into it (every point slides from where the old projection put it
-	// to where the new one does), so Equal Earth -> Mercator reads as the map swelling, not a cut.
+	// The projection each step asks for, and the one on screen. A change fades the map down,
+	// swaps in the exact new projection at full detail, and fades it back. (A point-by-point
+	// morph looked good but ran at about 12 frames a second with full-detail coastlines, and the
+	// coarse-coastline version visibly changed shape when it settled.)
 	const activeProjection = $derived(makeProjection(projectionId, viewMode));
 	let shownProjection = $state<GeoProjection | null>(null);
-	let blending = $state(false);
-	let blendFrame: number | null = null;
+	let mapFading = $state(false);
+	let swapTimer: ReturnType<typeof setTimeout> | null = null;
 
-	function blendProjection(a: Projector, b: Projector, t: number): GeoProjection {
-		const screen = (ll: [number, number]): [number, number] => {
-			const pa = a(ll);
-			const pb = b(ll);
-			return [pa[0] + (pb[0] - pa[0]) * t, pa[1] + (pb[1] - pa[1]) * t];
-		};
-		const raw = ((lambda: number, phi: number) => {
-			const [x, y] = screen([(lambda * 180) / Math.PI, (phi * 180) / Math.PI]);
-			return [x, -y];
-		}) as unknown as GeoRawProjection;
-		// d3 places the projected centre (0°, 0°) at translate(); put it where the blend does.
-		return geoProjection(raw)
-			.scale(1)
-			.translate(screen([0, 0]))
-			.clipExtent([
-				[-40, -40],
-				[VIEW_W + 40, VIEW_H + 40]
-			]);
-	}
-
-	function morphTo(next: GeoProjection) {
-		if (blendFrame !== null) cancelAnimationFrame(blendFrame);
-		const from = shownProjection;
-		if (!from || reducedMotion || typeof requestAnimationFrame !== 'function') {
+	function swapTo(next: GeoProjection) {
+		if (swapTimer !== null) clearTimeout(swapTimer);
+		if (!shownProjection || reducedMotion) {
 			shownProjection = next;
-			blending = false;
+			mapFading = false;
 			return;
 		}
-		const a: Projector = (ll) => from(ll) ?? [NaN, NaN];
-		const b: Projector = (ll) => next(ll) ?? [NaN, NaN];
-		const t0 = performance.now();
-		blending = true;
-		const tick = (now: number) => {
-			const raw = Math.min(1, (now - t0) / BLEND_MS);
-			const eased = raw < 0.5 ? 4 * raw ** 3 : 1 - (-2 * raw + 2) ** 3 / 2;
-			if (raw < 1) {
-				shownProjection = blendProjection(a, b, eased);
-				blendFrame = requestAnimationFrame(tick);
-			} else {
-				shownProjection = next;
-				blending = false;
-				blendFrame = null;
-			}
-		};
-		blendFrame = requestAnimationFrame(tick);
+		mapFading = true;
+		swapTimer = setTimeout(() => {
+			shownProjection = next;
+			mapFading = false;
+			swapTimer = null;
+		}, SWAP_FADE_MS);
 	}
 
 	$effect(() => {
 		const next = activeProjection;
-		untrack(() => morphTo(next));
+		untrack(() => swapTo(next));
 	});
 
 	const pathGen = $derived(geoPath(shownProjection ?? activeProjection));
 
-	// Dynamic SVG paths for base geography (coarse geography while morphing)
+	// Dynamic SVG paths for base geography
 	const spherePath = $derived(pathGen({ type: 'Sphere' }) ?? '');
-	const landPath = $derived(pathGen(blending ? landCoarse : landGeom) ?? '');
-	const bordersPath = $derived(pathGen(blending ? bordersCoarse : countryBorders) ?? '');
+	const landPath = $derived(pathGen(landGeom) ?? '');
+	const bordersPath = $derived(pathGen(countryBorders) ?? '');
 	const graticulePath = $derived(pathGen(graticule30) ?? '');
 	const ukPath = $derived(ukFeature ? (pathGen(ukFeature) ?? '') : '');
 
@@ -478,7 +439,7 @@
 
 	// --- Pointer dragging on the sphere ---
 	function clientToLonLat(clientX: number, clientY: number): LonLat | null {
-		if (!svgEl || blending || !activeProjection.invert) return null;
+		if (!svgEl || mapFading || !activeProjection.invert) return null;
 		const ctm = svgEl.getScreenCTM();
 		if (!ctm) return null;
 		const pt = svgEl.createSVGPoint();
@@ -610,7 +571,7 @@
 		return () => {
 			active = false;
 			cancelAnim();
-			if (blendFrame !== null) cancelAnimationFrame(blendFrame);
+			if (swapTimer !== null) clearTimeout(swapTimer);
 			mq.removeEventListener('change', syncMotion);
 			window.removeEventListener('resize', onResize);
 			scroller?.destroy();
@@ -626,37 +587,20 @@
 	aria-labelledby="act3-heading"
 	style:--act3-head={`${headHeight}px`}
 >
-	<header class="act3-header" bind:clientHeight={headHeight}>
-		<div class="act3-head-text">
-			<h2 id="act3-heading">Act III: Drag the footprint across home</h2>
-			<p class="act3-lead">
-				A year of tropical forest loss, laid over Britain, would cover many times the area of Greater
-				London, and the map you grew up with makes it look far bigger than it is.
-			</p>
-		</div>
-		{#if !reducedMotion}
-			<nav class="progress" aria-label="Act III steps">
-				<ol>
-					{#each Array.from({ length: STEP_COUNT }, (_, i) => i) as i (i)}
-						<li>
-							<button
-								type="button"
-								class="progress-dot"
-								class:is-active={step === i}
-								class:is-done={step > i}
-								aria-current={step === i ? 'step' : undefined}
-								aria-label={`Go to step ${i + 1} of ${STEP_COUNT}`}
-								onclick={() => goToStep(i)}
-							></button>
-						</li>
-					{/each}
-				</ol>
-				<span class="progress-text">
-					{#if step < STEP_COUNT - 1}{step + 1} of {STEP_COUNT} · scroll on{:else}Your turn{/if}
-				</span>
-			</nav>
-		{/if}
-	</header>
+	<ActHeader
+		id="act3-heading"
+		title="Act III: Drag the footprint across home"
+		{step}
+		count={STEP_COUNT}
+		{reducedMotion}
+		onGo={goToStep}
+		bind:height={headHeight}
+	>
+		<p>
+			A year of tropical forest loss, laid over Britain, would cover many times the area of Greater
+			London, and the map you grew up with makes it look far bigger than it is.
+		</p>
+	</ActHeader>
 
 	<div class="act3-layout">
 		<div class="act3-stage">
@@ -670,6 +614,7 @@
 						bind:this={svgEl}
 						class="map-svg"
 						class:is-dragging={draggingId !== null}
+						class:is-fading={mapFading}
 						viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
 						role="img"
 						aria-labelledby="act3-svg-title act3-svg-desc"
@@ -855,6 +800,7 @@
 
 		<div class="act3-steps" bind:this={stepsContainer}>
 			<section class="step-card" class:is-active={step === 0} data-step="0">
+				<p class="step-kicker"><b>01</b> · A year of loss</p>
 				<p>
 					In 2025 the tropics lost <Fig id="tropical-primary-loss-2025" /> of primary forest. Here
 					it is gathered into a single shape of the same area, set down in the Amazon.
@@ -868,6 +814,7 @@
 			</section>
 
 			<section class="step-card" class:is-active={step === 1} data-step="1">
+				<p class="step-kicker"><b>02</b> · Carried home</p>
 				<p>
 					Moved onto Britain, the same area spreads across the middle of England. It is
 					{#if londonMultiple}
@@ -880,6 +827,7 @@
 			</section>
 
 			<section class="step-card" class:is-active={step === 2} data-step="2">
+				<p class="step-kicker"><b>03</b> · The map you grew up with</p>
 				<p>
 					On the Mercator map most of us grew up with, Britain sits where the map inflates area by
 					about
@@ -893,6 +841,7 @@
 			</section>
 
 			<section class="step-card" class:is-active={step === 3} data-step="3">
+				<p class="step-kicker"><b>04</b> · True size again</p>
 				<p>
 					Back on a true-area map, Britain shrinks to its real size. The radar that weighs forests
 					sees in strips. Its first image covered
@@ -910,6 +859,7 @@
 			</section>
 
 			<section class="step-card" class:is-active={step === 4} data-step="4">
+				<p class="step-kicker"><b>05</b> · Your turn</p>
 				<p>
 					Your turn. Grab the red shape and drag it south towards the Mediterranean or north
 					towards Scandinavia, then switch the map to Mercator and watch the same area swell as it
@@ -930,76 +880,6 @@
 		border-top: 1px solid var(--rule-engraved);
 	}
 
-	/* The heading pins with the plate, so the two arrive together and stay in shot. */
-	.act3-header {
-		position: sticky;
-		top: 0;
-		z-index: 3;
-		display: flex;
-		align-items: flex-end;
-		justify-content: space-between;
-		gap: 1.5rem;
-		padding: 1rem 0 0.9rem;
-		background: var(--paper-manilla);
-		border-bottom: 1px solid var(--rule-engraved);
-		margin-bottom: 1rem;
-	}
-
-	.act3-header h2 {
-		margin-bottom: 0.25em;
-	}
-
-	.act3-lead {
-		margin-bottom: 0;
-		max-width: 62ch;
-	}
-
-	.progress {
-		flex: none;
-		display: flex;
-		flex-direction: column;
-		align-items: flex-end;
-		gap: 0.4rem;
-	}
-
-	.progress ol {
-		display: flex;
-		gap: 0.35rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.progress-dot {
-		width: 1.5rem;
-		height: 0.4rem;
-		padding: 0;
-		background: transparent;
-		border: 1px solid var(--border-control);
-		border-radius: 0;
-		cursor: pointer;
-		transition: background-color 300ms ease;
-	}
-
-	.progress-dot.is-done {
-		background: color-mix(in srgb, var(--border-control) 45%, transparent);
-	}
-
-	.progress-dot.is-active {
-		background: var(--ink-sepia);
-		border-color: var(--ink-sepia);
-	}
-
-	.progress-dot:focus-visible {
-		outline: 2px solid var(--accent-moss);
-		outline-offset: 2px;
-	}
-
-	.progress-text {
-		font-family: var(--font-mono);
-		font-size: 0.78rem;
-		color: var(--ink-walnut);
-	}
 
 	.act3-layout {
 		display: grid;
@@ -1032,6 +912,15 @@
 
 	.map-svg.is-dragging {
 		cursor: grabbing;
+	}
+
+	.map-svg > :global(*) {
+		transition: opacity 260ms cubic-bezier(0.2, 0, 0, 1);
+	}
+
+	.map-svg.is-fading > :global(*) {
+		opacity: 0.15;
+		transition-duration: 160ms;
 	}
 
 	.map-sea {
@@ -1305,20 +1194,14 @@
 	}
 
 	.step-card {
-		max-width: 36ch;
+		max-width: 40ch;
 		min-height: 72vh;
 		padding: 1.5rem 0;
 		border-top: 1px solid var(--rule-engraved);
-		opacity: 0.55;
-		transition: opacity 300ms cubic-bezier(0.2, 0, 0, 1);
 	}
 
 	.step-card:first-child {
 		border-top: none;
-	}
-
-	.step-card.is-active {
-		opacity: 1;
 	}
 
 	.step-note {
@@ -1335,12 +1218,6 @@
 
 	/* Mobile: sticky visual stage above steps, solid backdrop so step text never covers it */
 	@media (max-width: 767px) {
-		.act3-header {
-			position: static;
-			flex-direction: column;
-			align-items: flex-start;
-		}
-
 		.act3-stage {
 			top: 0;
 		}
@@ -1380,10 +1257,6 @@
 		gap: 1.5rem;
 	}
 
-	.act3.reduced-motion .act3-header {
-		position: static;
-	}
-
 	.act3.reduced-motion .act3-steps {
 		order: 1;
 		padding: 0;
@@ -1406,10 +1279,6 @@
 		.act3-layout {
 			grid-template-columns: minmax(0, 1fr);
 			gap: 1.5rem;
-		}
-
-		.act3-header {
-			position: static;
 		}
 
 		.act3-steps {

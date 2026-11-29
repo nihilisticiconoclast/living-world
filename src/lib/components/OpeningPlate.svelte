@@ -24,6 +24,17 @@
 	type SpotId = 'height' | 'light' | 'radar' | 'soil';
 	type Spot = { id: SpotId; n: number; x: number; y: number; title: string };
 
+	interface Props {
+		/** The story on show. Bindable so the page can drive it from scroll position. */
+		active?: SpotId;
+		/** If set, a click on a story asks the page to go there (e.g. scroll) instead of switching directly. */
+		onselect?: (id: SpotId) => void;
+		/** Tour the stories on a timer until the reader picks one (used when the page isn't scroll-driven). */
+		autoTour?: boolean;
+	}
+
+	let { active = $bindable('height'), onselect, autoTour = true }: Props = $props();
+
 	const spots: Spot[] = [
 		{ id: 'height', n: 1, x: 96, y: 660, title: 'Taller than the tower' },
 		{ id: 'light', n: 2, x: 1010, y: 200, title: 'What sunlight sees' },
@@ -31,7 +42,6 @@
 		{ id: 'soil', n: 4, x: 2160, y: 1070, title: 'What neither sees' }
 	];
 
-	let active = $state<SpotId>('radar');
 	let touched = $state(false);
 	let reducedMotion = $state(false);
 
@@ -70,8 +80,9 @@
 	const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(3)}%`;
 
 	function select(id: SpotId) {
-		active = id;
 		touched = true;
+		if (onselect) onselect(id);
+		else active = id;
 	}
 
 	onMount(() => {
@@ -81,9 +92,9 @@
 		mq.addEventListener('change', onChange);
 
 		// Gently tour the four stories until the reader picks one.
-		const order: SpotId[] = ['radar', 'light', 'height', 'soil'];
+		const order: SpotId[] = ['height', 'light', 'radar', 'soil'];
 		const timer = window.setInterval(() => {
-			if (touched || reducedMotion) return;
+			if (!autoTour || touched || reducedMotion) return;
 			active = order[(order.indexOf(active) + 1) % order.length];
 		}, 7000);
 
@@ -259,8 +270,10 @@
 
 	.plate-art {
 		position: relative;
-		width: 100%;
-		aspect-ratio: 739 / 389;
+		/* Fit the whole plate, its stories and caption on one screen when the hero is pinned. */
+		width: min(100%, calc((100svh - 19rem) * 1.9));
+		margin-inline: auto;
+		aspect-ratio: 2392 / 1258;
 	}
 
 	.plate-art img,

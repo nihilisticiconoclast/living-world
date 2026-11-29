@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { asset } from '$app/paths';
 	import Neatline from '../Neatline.svelte';
+	import ActHeader from '../ActHeader.svelte';
 	import Fig from '../Fig.svelte';
 	import BusGlyph from '../BusGlyph.svelte';
 	import { claim, num } from '../../data/claims.ts';
@@ -54,6 +55,9 @@
 
 	// Pure proportional radius factor: r_m = (dbh_cm / 100) * TREE_RADIUS_SCALE => area = pi * r^2 proportional to DBH^2
 	const TREE_RADIUS_SCALE = 2.4;
+	// Uniform map symbol for a tree in steps 1–3 (OS-style woodland ring). Illustrative size,
+	// not a crown measurement: only the positions are data.
+	const WOODLAND_SYMBOL_R = 1.7;
 
 	const fmtOne = new Intl.NumberFormat('en-GB', {
 		minimumFractionDigits: 1,
@@ -175,7 +179,14 @@
 	const gridTicks = [10, 20, 30, 40, 50, 60, 70, 80, 90];
 
 	// --- Reactive state (Svelte 5 runes) ---
+	const STEP_COUNT = 4;
 	let step = $state(0);
+	let headHeight = $state(0);
+
+	function goToStep(i: number) {
+		const card = stepsContainer?.querySelectorAll<HTMLElement>('[data-step]')[i];
+		card?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+	}
 	let reducedMotion = $state(false);
 	let showBusesOnFinal = $state(false);
 	let trees = $state<WythamTree[]>([]);
@@ -255,6 +266,8 @@
 		(!reducedMotion && step === 2) || ((reducedMotion || step === 3) && showBusesOnFinal)
 	);
 	const showTreesLayer = $derived(reducedMotion || step >= 3);
+	const showWoodland = $derived(!reducedMotion && step <= 2);
+	const woodlandTrees = $derived(liveTrees.filter((t) => t.x >= 0 && t.x <= HECTARE_SIDE_M));
 	const showPlotExtension = $derived(reducedMotion || step >= 3);
 	const showOverlayToggle = $derived(reducedMotion || step >= 3);
 
@@ -390,14 +403,23 @@
 	aria-labelledby="act2-heading"
 	data-act2-step={step}
 	data-act2-zoom={camera.zoom}
+	style:--act2-head={`${headHeight}px`}
 >
-	<header class="act2-header">
-		<h2 id="act2-heading">Act II: The hidden weight of a hectare</h2>
-		<p class="act2-lead">
+	<ActHeader
+		id="act2-heading"
+		title="Act II: The hidden weight of a hectare"
+		{step}
+		count={STEP_COUNT}
+		{reducedMotion}
+		onGo={goToStep}
+		lastLabel="4 of 4"
+		bind:height={headHeight}
+	>
+		<p>
 			The old formulas missed almost half the wood in Wytham Woods, and it was hiding in a few giant
 			trees.
 		</p>
-	</header>
+	</ActHeader>
 
 	<div class="act2-layout">
 		<div class="act2-stage">
@@ -474,6 +496,13 @@
 									<line class="hectare-grid" x1="0" y1={t} x2={HECTARE_SIDE_M} y2={t} />
 								{/each}
 
+								<!-- Steps 1–3: the hectare's real trees as faint woodland rings, so the square reads as a wood -->
+								<g class="layer-fade woodland-layer" class:is-visible={showWoodland} data-layer="woodland">
+									{#each woodlandTrees as tree (tree.tree_id)}
+										<circle class="woodland-ring" cx={tree.x} cy={plotHeightM - tree.y} r={WOODLAND_SYMBOL_R} />
+									{/each}
+								</g>
+
 								<!-- Hectare outer boundary (remains visible as reference when zoomed 2x) -->
 								<rect
 									class="hectare-border"
@@ -485,7 +514,7 @@
 
 								<!-- Hectare dimension labels along north & west margins -->
 								<text class="hectare-label" x="0" y="-2.2" text-anchor="start">
-									1 ha · 100 × 100 m
+									One hectare of Wytham Woods · 100 × 100 m
 								</text>
 								<text class="axis-tick" x="50" y="104.2" text-anchor="middle">100 m</text>
 
@@ -755,8 +784,10 @@
 
 		<div class="act2-steps" bind:this={stepsContainer}>
 			<section class="step-card" class:is-active={step === 0} data-step="0">
+				<p class="step-kicker"><b>01</b> · One hectare</p>
 				<p>
-					This square is one hectare of Wytham Woods, Oxfordshire: 100 metres a side, about
+					This square is one hectare of Wytham Woods, Oxfordshire. Each faint ring is one of its
+					trees, where the laser found it. It is 100 metres a side, about
 					{#if pitchMultipleText}
 						<strong>{pitchMultipleText}</strong>
 					{:else}
@@ -767,8 +798,9 @@
 			</section>
 
 			<section class="step-card" class:is-active={step === 1} data-step="1">
+				<p class="step-kicker"><b>02</b> · The old formulas</p>
 				<p>
-					Weighed with the formulas foresters have used since 1968, its trees come to
+					Weighed with Bunce's 1968 formulas, its trees come to
 					<Fig id="wytham-agb-allometric" />: the weight of
 					{#if busesAllometricText}
 						<strong>{busesAllometricText}</strong>
@@ -780,6 +812,7 @@
 			</section>
 
 			<section class="step-card" class:is-active={step === 2} data-step="2">
+				<p class="step-kicker"><b>03</b> · The laser count</p>
 				<p>
 					Laser scanning of every tree found <Fig id="wytham-agb-tls" />:
 					{#if busesTlsText}
@@ -798,6 +831,7 @@
 			</section>
 
 			<section class="step-card" class:is-active={step === 3} data-step="3">
+				<p class="step-kicker"><b>04</b> · The giants</p>
 				<p>
 					<Fig id="wytham-large-tree-biomass-share" /> of that weight stands in the trees wider than
 					<Fig id="wytham-large-tree-diameter" />, which make up
@@ -823,14 +857,6 @@
 		border-top: 1px solid var(--rule-engraved);
 	}
 
-	.act2-header {
-		margin-bottom: clamp(1.25rem, 3vw, 2rem);
-	}
-
-	.act2-lead {
-		margin-bottom: 0;
-	}
-
 	.act2-layout {
 		display: grid;
 		grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
@@ -840,7 +866,7 @@
 
 	.act2-stage {
 		position: sticky;
-		top: 1rem;
+		top: var(--act2-head, 1rem);
 		z-index: 2;
 		background: var(--paper-manilla);
 	}
@@ -853,6 +879,8 @@
 		display: block;
 		width: 100%;
 		height: auto;
+		/* Keep the whole plate, legend and source on screen under the pinned heading. */
+		max-height: calc(100svh - var(--act2-head, 0px) - 13rem);
 		background: var(--paper-vellum);
 		border-radius: 1px;
 		user-select: none;
@@ -913,8 +941,8 @@
 
 	.hectare-label {
 		font-family: var(--font-sans);
-		font-size: calc(2.35px / var(--stage-zoom, 1));
-		font-weight: 500;
+		font-size: calc(3.2px / var(--stage-zoom, 1));
+		font-weight: 600;
 		fill: var(--ink-sepia);
 	}
 
@@ -950,9 +978,20 @@
 
 	.pitch-label {
 		font-family: var(--font-sans);
-		font-size: 2.35px;
-		font-weight: 500;
-		fill: var(--ink-walnut);
+		font-size: 3.4px;
+		font-weight: 600;
+		fill: var(--ink-sepia);
+		paint-order: stroke;
+		stroke: var(--map-land-warm);
+		stroke-width: 1px;
+	}
+
+	.woodland-ring {
+		fill: color-mix(in srgb, var(--accent-sage) 14%, transparent);
+		stroke: var(--accent-sage);
+		stroke-width: 0.6;
+		stroke-opacity: 0.55;
+		vector-effect: non-scaling-stroke;
 	}
 
 	.tree-regular {
@@ -1113,23 +1152,19 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0;
+		padding-top: 18vh;
+		padding-bottom: 30vh;
 	}
 
 	.step-card {
-		max-width: 36ch;
-		min-height: 58vh;
+		max-width: 40ch;
+		min-height: 72vh;
 		padding: 1.5rem 0;
 		border-top: 1px solid var(--rule-engraved);
-		opacity: 0.55;
-		transition: opacity 300ms cubic-bezier(0.2, 0, 0, 1);
 	}
 
 	.step-card:first-child {
 		border-top: none;
-	}
-
-	.step-card.is-active {
-		opacity: 1;
 	}
 
 	.step-note {
@@ -1170,11 +1205,14 @@
 			gap: 0.35rem 0.75rem;
 		}
 
+		.act2-steps {
+			padding-top: 4vh;
+		}
+
 		.step-card {
 			max-width: 66ch;
 			min-height: 48vh;
 			padding: 1rem 0;
-			opacity: 1;
 		}
 	}
 
@@ -1186,6 +1224,7 @@
 
 	.act2.reduced-motion .act2-steps {
 		order: 1;
+		padding: 0;
 	}
 
 	.act2.reduced-motion .act2-stage {
@@ -1197,8 +1236,6 @@
 		max-width: 66ch;
 		min-height: auto;
 		padding: 0.75rem 0;
-		opacity: 1;
-		transition: none;
 	}
 
 	.act2.reduced-motion .stage-camera,
@@ -1215,6 +1252,7 @@
 
 		.act2-steps {
 			order: 1;
+			padding: 0;
 		}
 
 		.act2-stage {
@@ -1226,8 +1264,6 @@
 			max-width: 66ch;
 			min-height: auto;
 			padding: 0.75rem 0;
-			opacity: 1;
-			transition: none;
 		}
 
 		.stage-camera,

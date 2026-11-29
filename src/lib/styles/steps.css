@@ -1,0 +1,64 @@
+/* Step text in the scrollytelling Acts. Shared so every Act reads the same way:
+   the active step is large, dark and settled; the others recede and wait below. */
+.step-card {
+  opacity: 0.3;
+  transform: translateY(14px);
+  transition:
+    opacity 450ms cubic-bezier(0.2, 0, 0, 1),
+    transform 450ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.step-card.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+.step-kicker {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-walnut);
+}
+
+.step-kicker b {
+  font-weight: 600;
+  color: var(--accent-sienna);
+}
+
+.step-card > p:not(.step-note):not(.scroll-hint):not(.step-kicker) {
+  max-width: none;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 0.95rem + 0.75vw, 1.7rem);
+  line-height: 1.35;
+  color: var(--ink-sepia);
+}
+
+.step-card strong {
+  font-weight: 650;
+  text-decoration-line: underline;
+  text-decoration-color: var(--accent-radar);
+  text-decoration-thickness: 0.14em;
+  text-underline-offset: 0.14em;
+}
+
+.reduced-motion .step-card {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+@media (max-width: 767px) {
+  .step-card {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
