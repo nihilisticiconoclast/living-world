@@ -96,3 +96,10 @@ Two days of lessons in one: CR 27 (judge the merge, not the branch) and CR 9 (th
 - With `url('/fonts/x.woff2')` into `static/` (the style P0-08 merged in #17), Vite emits the URL **without the base path** (`/fonts/…` in a `/living-world` build), which 404s on Pages.
 
 Either way the site looks built and the fonts are gone. What goes red (exit 1) is a check on the emitted CSS: exactly 5 font URLs, each under the base path and present in `build/`. That is now rule R7 in P0-13. This is CR 25 applied to my own briefs: a negative check goes into a brief only after it has been seen failing.
+
+### LW-7. Two green deploys racing for one site
+
+29 November 2026. After #17 merged, the live site served a Jekyll rendering of the repository (`/living-world/assets/css/style.css?v=62e7f38…`) instead of the SvelteKit build, and `/living-world/_app/version.json` returned 404. Nothing was wrong with #17. Since P0-09, **every push to `main` had triggered two deployments**: our `Deploy to GitHub Pages` workflow, and GitHub's built-in `pages build and deployment` (Jekyll, from the branch). Both concluded `success` on all four pushes (`e59efdc`, `0bc8979`, `e8f7150`, `62e7f38`). The site showed whichever finished last: ours on the first three, Jekyll on the fourth.
+
+The P0-09 done-when ("the placeholder loads") passed honestly three times while the setup was broken, because a race looks fine until it doesn't. The cause was a setting, not code: Pages **Source** was still "Deploy from a branch" rather than "GitHub Actions". Taken forward: P0-12 (hosting smoke test) asserts that `/living-world/_app/version.json` is served on the live site after each run, and P0-11's Phase 0 gate requires that exactly **one** deployment ran for the gating commit (`gh api repos/{owner}/{repo}/actions/runs?head_sha=<sha>` lists no `pages-build-deployment`).
+

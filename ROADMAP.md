@@ -45,7 +45,7 @@ Status key: ☐ to do · ◐ in progress · ☑ done · ⏸ blocked
 | P0-13 | Verification suite: `npm run verify`, source-level design lint (D1–D11), repo hygiene checks (R1–R6), each with a failing fixture; CI on PRs **and** pushes to `main` | Gemini | P0-06, P0-07, P0-08 | Every rule has a passing and a failing fixture test; CI green on the PR |
 | ☑ P0-14 | Adopt lessons from change-ringing: `docs/LESSONS.md`, `HYPOTHESES.md`, `GLOSSARY.md`, decisions template and D-001, CLAUDE.md standards, brief template, P0-12/P0-13 briefs | Claude | P0-03 | Merged |
 | ☑ P0-15 | Decide SvelteKit 2 vs 3 (decision D-002). `sv create` now defaults to Kit 3, which moves config into `vite.config.ts`; all of P0-06's audit advisories are fixed only in Kit ≥ 3.1. Measure what a migration touches, decide before P0-13 and Phase 2 add more config | Claude | P0-06 | D-002 adopted, with the measured migration diff; if migrating, a brief for it |
-| P0-11 | Review the Phase 0 gate | Claude | all P0 | Live URL shows the styled empty page; `npm run verify` green in CI; smoke test says range requests work (or a decision record says what changes if not) |
+| P0-11 | Review the Phase 0 gate | Claude | all P0 | Live URL shows the styled empty page; `npm run verify` green in CI; smoke test says range requests work (or a decision record says what changes if not); exactly one deployment (no `pages-build-deployment` run) for the gating commit |
 
 ---
 
