@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "file": "wytham_trees.json",
+      "sha256": "bfb948694d8f0120c8be4fcc9d2a8e467fd49e7d9dee143d72c2cb645a880269",
+      "bytes": 118628,
+      "script": "pipeline/wytham_trees.py",
+      "commit": "1fafacfed108df0aac500a5eadd38f39b8aaf1c7",
+      "source": {
+        "title": "Terrestrial laser scanning data Wytham Woods: individual trees and quantitative structure models (QSMs)",
+        "doi": "10.5281/zenodo.7307956",
+        "version": "Version 1.0",
+        "archive": "analysis_and_figures.zip",
+        "archive_md5": "74ea459ec8588c3aa361cebb02517047",
+        "license": "CC-BY-4.0"
+      },
+      "grain": "one row = one tree as segmented in Calders et al. 2022; multi-stem bases split below 1.3 m count as separate trees"
+    }
+  ]
+}
