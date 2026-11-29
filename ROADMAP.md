@@ -35,8 +35,8 @@ Status key: ☐ to do · ◐ in progress · ☑ done · ⏸ blocked
 | ☑ P0-02 | Write `.claude/skills/archival-cartography/SKILL.md` (scale metaphors, Martini Glass pacing, label typography, ramp rules) | Claude | P0-01 | Skill merged |
 | ☑ P0-03 | Write the task brief template `tasks/_TEMPLATE.md` and briefs for all Phase 0–1 tasks | Claude | P0-01 | Briefs exist for every P0/P1 task |
 | ☑ P0-04 | Add `.gitignore` (Node, Python, `.svelte-kit/`, `build/`, `pipeline/raw/`, `.env`) | Mistral | P0-03 | File matches the brief's list exactly |
-| P0-05 | Add an empty `static/.nojekyll` and an MIT `LICENSE` file | Mistral | P0-03 | Both files present |
-| P0-06 | Scaffold SvelteKit + TypeScript + adapter-static, `prerender = true`, `paths.base = '/living-world'` in production | Gemini | P0-03 | `npm run build` produces `build/index.html`; dev server runs |
+| ☑ P0-05 | Add an empty `static/.nojekyll` and an MIT `LICENSE` file | Mistral | P0-03 | Both files present |
+| ☑ P0-06 | Scaffold SvelteKit + TypeScript + adapter-static, `prerender = true`, `paths.base = '/living-world'` in production | Gemini | P0-03 | `npm run build` produces `build/index.html`; dev server runs |
 | P0-07 | Write `src/lib/styles/tokens.css`, copying every colour token from DESIGN.md into CSS custom properties exactly | Mistral | P0-01, P0-06 | Script diff of hexes against DESIGN.md shows zero mismatches |
 | P0-08 | Download Newsreader, Jost and IBM Plex Mono WOFF2 files (weights listed in the brief) into `static/fonts/` and write the `@font-face` rules | Mistral | P0-06 | Fonts load locally with no external requests; total ≤ 200 KB |
 | P0-09 | Write `.github/workflows/deploy.yml` (build → upload-pages-artifact → deploy-pages) | Gemini | P0-06 | Push to `main` publishes the site |
@@ -44,6 +44,7 @@ Status key: ☐ to do · ◐ in progress · ☑ done · ⏸ blocked
 | P0-12 | Hosting smoke test: confirm on the live site that Pages serves HTTP 206 range requests, `application/wasm` and base-path assets; record local vs live differences and whether DuckDB-Wasm fits the file limit | Gemini | P0-09 | Both result tables in `docs/hosting_smoke_test.md`; negative check against a server without range support |
 | P0-13 | Verification suite: `npm run verify`, source-level design lint (D1–D11), repo hygiene checks (R1–R6), each with a failing fixture; CI on PRs **and** pushes to `main` | Gemini | P0-06, P0-07, P0-08 | Every rule has a passing and a failing fixture test; CI green on the PR |
 | ☑ P0-14 | Adopt lessons from change-ringing: `docs/LESSONS.md`, `HYPOTHESES.md`, `GLOSSARY.md`, decisions template and D-001, CLAUDE.md standards, brief template, P0-12/P0-13 briefs | Claude | P0-03 | Merged |
+| P0-15 | Decide SvelteKit 2 vs 3 (decision D-002). `sv create` now defaults to Kit 3, which moves config into `vite.config.ts`; all of P0-06's audit advisories are fixed only in Kit ≥ 3.1. Measure what a migration touches, decide before P0-13 and Phase 2 add more config | Claude | P0-06 | D-002 adopted, with the measured migration diff; if migrating, a brief for it |
 | P0-11 | Review the Phase 0 gate | Claude | all P0 | Live URL shows the styled empty page; `npm run verify` green in CI; smoke test says range requests work (or a decision record says what changes if not) |
 
 ---
@@ -138,6 +139,6 @@ This is the riskiest phase because the data export is heavy. If it slips, Acts I
 
 | Agent | Tasks |
 |---|---|
-| Claude | 17: briefs, design system, lessons and standards, reviews, fact sign-off, captions |
+| Claude | 18: briefs, design system, lessons and standards, decisions, reviews, fact sign-off, captions |
 | Gemini | 22: pipelines, components, illustration, research, hosting smoke test, verification suite, fixes |
 | Mistral | 9: config files, token copying, fonts, tests, labels, attribution, spelling |

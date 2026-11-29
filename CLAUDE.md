@@ -82,15 +82,19 @@ Use Svelte 5 runes (`$state`, `$derived`, `$effect`, `$props`), not legacy `expo
 
 ## Commands
 
-*To be filled in by P0-06 (scaffold) and P0-09 (deploy).*
+Node 22 (`.nvmrc`). SvelteKit 2, Svelte 5, Vite 8, TypeScript 6 (versions pinned in `package-lock.json`).
 
 ```
-npm install
-npm run dev        # local dev server
-npm run build      # static build to build/
-npm run check      # svelte-check + types
+npm ci             # install exactly what package-lock.json pins
+npm run dev        # local dev server at http://localhost:5173/ (base path '')
+npm run build      # static build to build/, assets under /living-world/_app/
+BASE_PATH='' npm run build   # build for serving from a domain root
+npm run preview    # serve the production build locally
+npm run check      # svelte-kit sync + svelte-check (types)
 npm run verify     # every check CI runs, in one command (added by P0-13)
 ```
+
+Deploys to GitHub Pages on every push to `main` (added by P0-09). The build is not byte-deterministic, because SvelteKit's default `kit.version.name` is a timestamp. That's harmless while `build/` is never committed.
 
 CI and local runs use the same command. Two entry points for one suite drift apart.
 
