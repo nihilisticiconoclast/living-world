@@ -22,12 +22,13 @@ Written 29 November 2026, before P1-01 (listing the claims) and P1-02 (finding s
 
 ### H1. Arithmetic in the brief is reliable
 **Expected:** every derived figure (bus counts, pitch multiples, Mercator factor, contrast ratios) recomputes exactly from its stated inputs.
-**Partial evidence so far:** contrast ratios (15 tokens × 3 grounds), bus counts and *k*(φ) all recomputed exactly.
+**Partial evidence so far:** contrast ratios (15 tokens × 3 grounds), bus counts and *k*(φ) all recomputed exactly. In P1-01, all 5 `derived` rows in `data/claims.csv` recompute from their inputs at the brief's stated precision (`pipeline/qa/check_claims.py`). The inputs themselves are not yet verified.
 **🔵 Open** until every derived figure has been recomputed in P1-03.
 
 ### H2. At least a fifth of the 2026-dated claims will be corrected or unsupported
 **Expected:** ≥ 20% of claims about events after June 2026 (dataset versions, release dates, papers, browser versions) end up `corrected`, `unsupported` or `dropped`.
 **Why:** one is already doubtful. "Firefox 159 by October 2026" doesn't fit a four-week release cycle.
+**Note added in P1-01 (before any sourcing):** classified strictly, only **3** page claims are dated after June 2026, plus **6** `unknown`. The Firefox claim was left out as engineering, not page content. With n = 3–9, this prediction can only be scored coarsely; most of the brief's "2026" material falls in January–June 2026.
 **🔵 Open.**
 
 ### H3. Older peer-reviewed figures will mostly hold
