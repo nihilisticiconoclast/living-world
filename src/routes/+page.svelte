@@ -1,5 +1,6 @@
 <script lang="ts">
 	import OpeningPlate from '#lib/components/OpeningPlate.svelte';
+	import Act2BusScale from '#lib/components/acts/Act2BusScale.svelte';
 	import Act3TrueSizeDrag from '#lib/components/acts/Act3TrueSizeDrag.svelte';
 	import Fig from '#lib/components/Fig.svelte';
 	import { onMount } from 'svelte';
@@ -61,7 +62,7 @@
 			This atlas is about that measurement: how much the world's forests weigh, why we have been getting it
 			wrong, and what changes once we can see through the leaves.
 		</p>
-		<a class="begin" href="#act3-heading">Begin</a>
+		<a class="begin" href="#act2-heading">Begin</a>
 	</div>
 
 	<div class="hero-plate">
@@ -70,6 +71,10 @@
 </section>
 
 <div class="doodle" bind:this={doodle}></div>
+
+<section class="act-wrap">
+	<Act2BusScale />
+</section>
 
 <section class="act-wrap">
 	<Act3TrueSizeDrag />
