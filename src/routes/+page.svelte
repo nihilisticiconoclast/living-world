@@ -127,6 +127,7 @@
 		grid-template-columns: minmax(19rem, 0.85fr) minmax(0, 1.75fr);
 		align-items: stretch;
 		min-height: calc(100svh - 4rem);
+		border-bottom: 1px solid var(--rule-engraved);
 	}
 	.hero-text {
 		display: flex;

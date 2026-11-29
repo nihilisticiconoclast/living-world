@@ -11,24 +11,24 @@
 	 * overlay stays pinned to the painting at any width. Labels are HTML (so they
 	 * keep a readable size); marks are SVG.
 	 *
-	 * The painting is a placeholder (Gemini concept art, labels removed). Final
-	 * artwork arrives as separate layers per tasks/ART-01.md; the overlay
-	 * coordinates below are the only thing that will need re-pinning.
+	 * The painting is Gemini's full-resolution plate (no baked-in text or marks),
+	 * cropped inside its drawn frame. When layered artwork arrives
+	 * (tasks/ART-01.md) the overlay coordinates below are what needs re-pinning.
 	 */
 
-	const VIEW_W = 739;
-	const VIEW_H = 389;
-	const GROUND_Y = 300; // ground line in the painting
-	const MENARA_TOP_Y = 97; // top of the painted emergent crown
+	const VIEW_W = 2392;
+	const VIEW_H = 1258;
+	const GROUND_Y = 970; // ground line in the painting
+	const MENARA_TOP_Y = 310; // top of the painted emergent crown
 
 	type SpotId = 'height' | 'light' | 'radar' | 'soil';
 	type Spot = { id: SpotId; n: number; x: number; y: number; title: string };
 
 	const spots: Spot[] = [
-		{ id: 'height', n: 1, x: 112, y: 168, title: 'Taller than the tower' },
-		{ id: 'light', n: 2, x: 300, y: 66, title: 'What sunlight sees' },
-		{ id: 'radar', n: 3, x: 452, y: 112, title: 'What radar sees' },
-		{ id: 'soil', n: 4, x: 668, y: 328, title: 'What neither sees' }
+		{ id: 'height', n: 1, x: 96, y: 660, title: 'Taller than the tower' },
+		{ id: 'light', n: 2, x: 1010, y: 200, title: 'What sunlight sees' },
+		{ id: 'radar', n: 3, x: 1340, y: 420, title: 'What radar sees' },
+		{ id: 'soil', n: 4, x: 2160, y: 1070, title: 'What neither sees' }
 	];
 
 	let active = $state<SpotId>('radar');
@@ -46,9 +46,9 @@
 		: [];
 
 	// Radar: a wedge from 30° to 100° below the emitter (SVG angles, y down).
-	const EMITTER = { x: 367, y: 35 };
+	const EMITTER = { x: 1180, y: 96 };
 	const wedge = (() => {
-		const r = 400;
+		const r = 1400;
 		const a0 = (28 * Math.PI) / 180;
 		const a1 = (102 * Math.PI) / 180;
 		return [
@@ -60,11 +60,12 @@
 	})();
 
 	const RAYS = [
-		{ x: 200, y: 98 },
-		{ x: 226, y: 108 },
-		{ x: 250, y: 121 }
+		{ x: 520, y: 335 },
+		{ x: 640, y: 318 },
+		{ x: 760, y: 352 },
+		{ x: 830, y: 420 }
 	];
-	const RAY_FROM = { x: 355, y: 37 };
+	const RAY_FROM = { x: 1160, y: 92 };
 
 	const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(3)}%`;
 
@@ -96,7 +97,7 @@
 <figure class="plate" class:still={reducedMotion} data-active={active}>
 	<div class="plate-art">
 		<img
-			src={asset('/plates/cross-section-concept.webp')}
+			src={asset('/plates/cross-section.webp')}
 			width={VIEW_W}
 			height={VIEW_H}
 			alt="A painted cross-section of three forests on one ground line: tropical rainforest beside the Elizabeth Tower, temperate oaks, and boreal spruce over dark soil. A satellite overhead sends light and radar down into the trees."
@@ -105,22 +106,22 @@
 		<svg class="overlay" viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} aria-hidden="true">
 			<defs>
 				<clipPath id="radar-wedge"><polygon points={wedge} /></clipPath>
-				<pattern id="soil-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-					<line x1="0" y1="0" x2="0" y2="6" class="hatch-line" />
+				<pattern id="soil-hatch" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+					<line x1="0" y1="0" x2="0" y2="18" class="hatch-line" />
 				</pattern>
 			</defs>
 
 			<!-- 1 · height: scale rule and comparison lines, computed from the verified heights -->
 			<g class="layer layer-height">
 				{#if pxPerMetre}
-					<line class="scale-rule" x1="8" y1={GROUND_Y} x2="8" y2={GROUND_Y - 110 * pxPerMetre} />
+					<line class="scale-rule" x1="18" y1={GROUND_Y} x2="18" y2={GROUND_Y - 110 * pxPerMetre} />
 					{#each ticks as t (t.m)}
-						<line class="scale-tick" x1="8" y1={t.y} x2={t.m % 50 === 0 ? 15 : 12} y2={t.y} />
-						<text class="scale-text" x="17" y={t.y + 3}>{t.m === 75 ? '75 m' : t.m}</text>
+						<line class="scale-tick" x1="18" y1={t.y} x2={t.m % 50 === 0 ? 40 : 30} y2={t.y} />
+						<text class="scale-text" x="46" y={t.y + 9}>{t.m === 75 ? '75 m' : t.m}</text>
 					{/each}
-					<line class="compare-line menara" x1="8" y1={MENARA_TOP_Y} x2="196" y2={MENARA_TOP_Y} pathLength="1" />
+					<line class="compare-line menara" x1="18" y1={MENARA_TOP_Y} x2="640" y2={MENARA_TOP_Y} pathLength="1" />
 					{#if towerTopY}
-						<line class="compare-line tower" x1="8" y1={towerTopY} x2="44" y2={towerTopY} pathLength="1" />
+						<line class="compare-line tower" x1="18" y1={towerTopY} x2="160" y2={towerTopY} pathLength="1" />
 					{/if}
 				{/if}
 			</g>
@@ -129,9 +130,9 @@
 			<g class="layer layer-light">
 				{#each RAYS as r, i (i)}
 					<line class="ray" x1={RAY_FROM.x} y1={RAY_FROM.y} x2={r.x} y2={r.y} />
-					<circle class="bounce" cx={r.x} cy={r.y} r="2">
+					<circle class="bounce" cx={r.x} cy={r.y} r="6">
 						{#if !reducedMotion}
-							<animate attributeName="r" values="1;9" dur="2.4s" begin={`${i * 0.5}s`} repeatCount="indefinite" />
+							<animate attributeName="r" values="3;30" dur="2.4s" begin={`${i * 0.5}s`} repeatCount="indefinite" />
 							<animate attributeName="opacity" values="0.9;0" dur="2.4s" begin={`${i * 0.5}s`} repeatCount="indefinite" />
 						{/if}
 					</circle>
@@ -142,44 +143,44 @@
 			<g class="layer layer-radar">
 				<g clip-path="url(#radar-wedge)">
 					{#if reducedMotion}
-						{#each [60, 110, 160] as r (r)}
+						{#each [260, 520, 780] as r (r)}
 							<circle class="pulse" cx={EMITTER.x} cy={EMITTER.y} {r} />
 						{/each}
 					{:else}
 						{#each [0, 1, 2, 3] as i (i)}
-							<circle class="pulse" cx={EMITTER.x} cy={EMITTER.y} r="10">
-								<animate attributeName="r" values="10;200" dur="3.6s" begin={`${i * 0.9}s`} repeatCount="indefinite" />
+							<circle class="pulse" cx={EMITTER.x} cy={EMITTER.y} r="30">
+								<animate attributeName="r" values="30;950" dur="3.6s" begin={`${i * 0.9}s`} repeatCount="indefinite" />
 								<animate attributeName="opacity" values="0;0.95;0.8;0" keyTimes="0;0.15;0.75;1" dur="3.6s" begin={`${i * 0.9}s`} repeatCount="indefinite" />
 							</circle>
 						{/each}
 					{/if}
 				</g>
-				<path class="wood" d="M 486 300 L 487 228 Q 484 200 468 176" pathLength="1" />
-				<path class="wood" d="M 487 226 Q 496 196 512 172" pathLength="1" />
-				<path class="wood" d="M 486 252 Q 470 236 452 228" pathLength="1" />
+				<path class="wood" d="M 1552 962 L 1552 770 Q 1530 700 1460 640" pathLength="1" />
+				<path class="wood" d="M 1554 765 Q 1590 690 1660 625" pathLength="1" />
+				<path class="wood" d="M 1550 830 Q 1500 800 1440 790" pathLength="1" />
 			</g>
 
 			<!-- 4 · soil: the carbon no satellite reaches -->
 			<g class="layer layer-soil">
 				<polygon
 					class="soil"
-					points="532,301 739,301 739,358 694,357 642,349 600,333 562,313"
+					points="1700,976 2392,976 2392,1162 2250,1152 2100,1132 1950,1096 1820,1042"
 				/>
 			</g>
 		</svg>
 
 		<!-- Labels: HTML so they stay legible at every width -->
 		<div class="labels" aria-hidden="true">
-			<span class="label biome" style:left={pct(145, VIEW_W)} style:top={pct(372, VIEW_H)}>Tropical rainforest</span>
-			<span class="label biome" style:left={pct(414, VIEW_W)} style:top={pct(372, VIEW_H)}>Temperate woodland</span>
-			<span class="label biome" style:left={pct(660, VIEW_W)} style:top={pct(372, VIEW_H)}>Boreal forest</span>
+			<span class="label biome" style:left={pct(470, VIEW_W)} style:top={pct(1205, VIEW_H)}>Tropical rainforest</span>
+			<span class="label biome" style:left={pct(1310, VIEW_W)} style:top={pct(1205, VIEW_H)}>Temperate woodland</span>
+			<span class="label biome" style:left={pct(2110, VIEW_W)} style:top={pct(1205, VIEW_H)}>Boreal forest</span>
 
-			<span class="label for-height" style:left={pct(196, VIEW_W)} style:top={pct(80, VIEW_H)}>Menara</span>
-			<span class="label for-height left" style:left={pct(48, VIEW_W)} style:top={pct(124, VIEW_H)}>Elizabeth Tower</span>
-			<span class="label for-light" style:left={pct(171, VIEW_W)} style:top={pct(56, VIEW_H)}>Sunlight</span>
-			<span class="label for-radar left" style:left={pct(566, VIEW_W)} style:top={pct(150, VIEW_H)}>P-band radar</span>
-			<span class="label for-radar left" style:left={pct(519, VIEW_W)} style:top={pct(275, VIEW_H)}>Live wood</span>
-			<span class="label for-soil left" style:left={pct(520, VIEW_W)} style:top={pct(356, VIEW_H)}>Soil carbon</span>
+			<span class="label for-height" style:left={pct(640, VIEW_W)} style:top={pct(262, VIEW_H)}>Menara</span>
+			<span class="label for-height" style:left={pct(185, VIEW_W)} style:top={pct(262, VIEW_H)}>Elizabeth Tower</span>
+			<span class="label for-light" style:left={pct(1080, VIEW_W)} style:top={pct(300, VIEW_H)}>Sunlight</span>
+			<span class="label for-radar left" style:left={pct(1560, VIEW_W)} style:top={pct(300, VIEW_H)}>P-band radar</span>
+			<span class="label for-radar left" style:left={pct(1650, VIEW_W)} style:top={pct(905, VIEW_H)}>Live wood</span>
+			<span class="label for-soil left" style:left={pct(1720, VIEW_W)} style:top={pct(1130, VIEW_H)}>Soil carbon</span>
 		</div>
 
 		<div class="hotspots">
@@ -243,8 +244,8 @@
 	</div>
 
 	<figcaption class="caption">
-		Concept plate, awaiting final artwork. The painting is roughly to scale; the scale rule and height lines
-		are drawn exactly from the cited heights. † marks link to sources.
+		Painted plate. The painting is roughly to scale; the scale rule and height lines are drawn exactly from the
+		cited heights. † marks link to sources.
 	</figcaption>
 </figure>
 
@@ -294,7 +295,7 @@
 	}
 	.scale-text {
 		font-family: var(--font-mono);
-		font-size: 8px;
+		font-size: 24px;
 		fill: var(--ink-walnut);
 	}
 	.compare-line {
@@ -371,7 +372,7 @@
 	}
 	:global(.hatch-line) {
 		stroke: var(--paper-manilla);
-		stroke-width: 1.2;
+		stroke-width: 3.5;
 	}
 	@keyframes breathe {
 		0%,
@@ -394,7 +395,7 @@
 		transform: translate(-50%, -50%);
 		white-space: nowrap;
 		font-family: var(--font-mono);
-		font-size: clamp(0.62rem, 0.42rem + 0.42vw, 0.82rem);
+		font-size: clamp(0.72rem, 0.5rem + 0.5vw, 1rem);
 		letter-spacing: 0.06em;
 		font-variant-caps: all-small-caps;
 		color: var(--ink-umber);
@@ -407,7 +408,7 @@
 		font-family: var(--font-serif);
 		font-variant-caps: normal;
 		letter-spacing: 0.01em;
-		font-size: clamp(0.72rem, 0.5rem + 0.5vw, 1rem);
+		font-size: clamp(0.85rem, 0.6rem + 0.62vw, 1.2rem);
 		color: var(--ink-walnut);
 	}
 	.label.for-height,
