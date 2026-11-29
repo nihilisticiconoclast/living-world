@@ -25,7 +25,9 @@ One row is **one checkable claim**. Where the brief bundles several facts into o
 
 **Gemini (P1-02):** `source_url`, `source_title`, `source_type`, `locator`, `quote`, `value_found`, `source_measure`, `match`, `confidence`, `notes`. See `tasks/P1-02.md`. `derived` rows are left blank; their inputs are what get sourced.
 
-**Claude (P1-03):**
+**Claude (P1-03).** `derived` rows never carry a `status`: they're checked by recomputation, and a status would leak them into `sources.json` without a source (`check_claims.py` enforces this). Rows Claude adds during P1-03 (e.g. `bus-length`) have their source columns filled by Claude.
+
+Columns:
 
 | Column | Values |
 |---|---|
