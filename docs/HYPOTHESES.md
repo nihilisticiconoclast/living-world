@@ -53,6 +53,20 @@ Written 29 November 2026, before running any primary-source searches for P1-02.
 
 ---
 
+## Phase 0: GitHub Pages hosting assumptions
+
+### H7. GitHub Pages range requests, MIME types, compression, and path case (P0-12, Gemini)
+Written 29 November 2026, before running live range/MIME/case probes for P0-12.
+**Expected on GitHub Pages (`https://nihilisticiconoclast.github.io/living-world`):**
+- **Check 2 (`Range: bytes=0-126` on `.pmtiles`):** returns HTTP **206** with `Content-Range: bytes 0-126/<size>` and exactly 127 raw bytes starting with `PMTiles`.
+- **Check 6 (`Content-Type` of `.wasm`):** returns **`application/wasm`**.
+- **Check 7 (`Range: bytes=0-126` with `Accept-Encoding: gzip`):** returns HTTP **206** with **no `Content-Encoding`** (uncompressed 127 bytes), because `.pmtiles` is not in Fastly's auto-gzip MIME list.
+- **Check 8 (`_smoke/case.txt` wrong case):** returns HTTP **404** on GitHub Pages, whereas local `npm run preview` on Windows returns HTTP **200** (case-insensitive NTFS).
+**Partial observation (P0-12, 29 November 2026, pre-merge):** live probe against an existing deployed binary (`fonts/jost-latin-400-normal.woff2`) returned `206` (`bytes 0-126/9404`, `127 B`), `206` on suffix range `bytes=-16` (`16 B`), `206` with `Content-Encoding: none` under `Accept-Encoding: gzip`, and `404` on wrong case. However, local `npm run preview` on Windows returned **`404`** on Check 8 (contradicting the Windows-local part of the prediction — Vite preview's route table is case-sensitive, whereas `python -m http.server` returned `200`), and unexpectedly failed Check 3 (`bytes=-16` misparsed as `bytes=0-16`, `17 B`). Checks 2, 6, and 7 on `/_smoke/tiny.{pmtiles,parquet,wasm}` remain to be re-run live after PR merge deploys `static/_smoke/`.
+**🔵 Open** (partial contradiction on local Check 8; final verdict after post-merge live `_smoke/` run).
+
+---
+
 ## Tally
 
-Counted from H1–H6 above (6 entries): **0 ✅ Held · 1 ❌ Wrong · 0 🟡 Wrong in size · 5 🔵 Open**.
+Counted from H1–H7 above (7 entries): **0 ✅ Held · 1 ❌ Wrong · 0 🟡 Wrong in size · 6 🔵 Open**.
