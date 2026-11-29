@@ -38,7 +38,7 @@ ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 # The derived rows and how to recompute them. Each returns the list of values
 # the row should state, in order. Inputs are read from claims.csv, never typed
 # here, except physical constants of the formula itself (minutes in a year,
-# square metres in a hectare). The bus weight comes from `bus-kerb-weight`.
+# square metres in a hectare). The bus weight comes from `bus-unladen-weight`.
 MINUTES_PER_YEAR = 365 * 24 * 60
 M2_PER_HA = 10_000
 
@@ -58,9 +58,9 @@ DERIVED = {
     "wytham-tls-to-allometric-ratio": (
         lambda v: [v("wytham-agb-tls") / v("wytham-agb-allometric")], 2),
     "wytham-buses-tls": (
-        lambda v: [v("wytham-agb-tls") / v("bus-kerb-weight")], 1),
+        lambda v: [v("wytham-agb-tls") / v("bus-unladen-weight")], 1),
     "wytham-buses-allometric": (
-        lambda v: [v("wytham-agb-allometric") / v("bus-kerb-weight")], 1),
+        lambda v: [v("wytham-agb-allometric") / v("bus-unladen-weight")], 1),
     "eu-sink-decline-pct": (
         lambda v: [100 * (v("eu-sink-2010") - v("eu-sink-2030-projected")) / v("eu-sink-2010"),
                    100 * (v("eu-sink-2030-target") - v("eu-sink-2030-projected")) / v("eu-sink-2030-target")], 0),
@@ -97,6 +97,8 @@ def check(path: Path) -> list[str]:
                 problems.append(f"line {i} {cid}: {col}={r[col]!r} not in {sorted(allowed)}")
         if r["status"] == "corrected" and not r["corrected_value"].strip():
             problems.append(f"line {i} {cid}: status corrected but corrected_value empty")
+        if r["claim_type"] == "derived" and r["status"]:
+            problems.append(f"line {i} {cid}: derived rows carry no status (they're checked by recomputation, and a status would leak them into sources.json)")
         if r["claim_type"] == "derived" and not r["measure"].startswith("derived:"):
             problems.append(f"line {i} {cid}: derived row's measure must start 'derived:'")
         if len(r["quote"].split()) > 15:

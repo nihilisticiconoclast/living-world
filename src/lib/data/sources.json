@@ -35,6 +35,54 @@
     "unit": "rank",
     "value": "second-highest on record"
   },
+  "bus-height": {
+    "act": "II",
+    "measure": "vehicle height",
+    "source": {
+      "locator": "Section 1.1 (Vehicle Dimensions), p. 2",
+      "title": "Schedule 22: Final Vehicle Designs — NBfL Build Specification (Revision D, Wrightbus / Transport for London)",
+      "url": "https://foi.tfl.gov.uk/FOI-2180-2021/NRM%20-%20Redacted%20Specification.pdf"
+    },
+    "text": "A New Routemaster bus is 4.39 m tall",
+    "unit": "m",
+    "value": 4.42
+  },
+  "bus-length": {
+    "act": "II",
+    "measure": "vehicle dimension",
+    "source": {
+      "locator": "Section 1.1 (Vehicle Dimensions), p. 2",
+      "title": "Schedule 22: Final Vehicle Designs — NBfL Build Specification (Wrightbus / TfL)",
+      "url": "https://foi.tfl.gov.uk/FOI-2180-2021/NRM%20-%20Redacted%20Specification.pdf"
+    },
+    "text": "A New Routemaster bus is 11.23 m long",
+    "unit": "m",
+    "value": 11.232
+  },
+  "bus-unladen-weight": {
+    "act": "II",
+    "measure": "vehicle unladen weight",
+    "source": {
+      "locator": "Section 1.1 (Vehicle Dimensions), p. 2",
+      "title": "Schedule 22: Final Vehicle Designs — NBfL Build Specification (Revision D, Wrightbus / Transport for London)",
+      "url": "https://foi.tfl.gov.uk/FOI-2180-2021/NRM%20-%20Redacted%20Specification.pdf"
+    },
+    "text": "A New Routemaster bus has an unladen weight of 12.0 tonnes",
+    "unit": "t",
+    "value": 12.0
+  },
+  "bus-width": {
+    "act": "II",
+    "measure": "vehicle dimension",
+    "source": {
+      "locator": "Section 1.1 (Vehicle Dimensions), p. 2",
+      "title": "Schedule 22: Final Vehicle Designs — NBfL Build Specification (Wrightbus / TfL)",
+      "url": "https://foi.tfl.gov.uk/FOI-2180-2021/NRM%20-%20Redacted%20Specification.pdf"
+    },
+    "text": "A New Routemaster bus is 2.52 m wide",
+    "unit": "m",
+    "value": 2.52
+  },
   "earth-mean-radius": {
     "act": "III",
     "measure": "constant",
@@ -46,6 +94,18 @@
     "text": "Earth's mean radius is 6,371 km",
     "unit": "km",
     "value": 6371
+  },
+  "football-pitch-dimensions": {
+    "act": "II",
+    "measure": "pitch dimensions",
+    "source": {
+      "locator": "Section 5.3.1 (Field of Play)",
+      "title": "FIFA Football Stadiums Guidelines — Section 5.3 Pitch Dimensions and Surrounding Areas",
+      "url": "https://publications.fifa.com/de/football-stadiums-guidelines/technical-guideline/stadium-guidelines/pitch-dimensions-and-surrounding-areas/"
+    },
+    "text": "A standard football pitch is 105 m × 68 m",
+    "unit": "m",
+    "value": "105 × 68"
   },
   "gloucestershire-area": {
     "act": "III",
@@ -95,16 +155,100 @@
     "unit": "%",
     "value": "−36"
   },
-  "tropical-primary-loss-pitches-per-minute": {
-    "act": "III",
-    "measure": "derived: tropical-primary-loss-2025 / football-pitch-dimensions / minutes in a year",
+  "wytham-agb-allometric": {
+    "act": "II",
+    "measure": "AGB density (allometric estimate)",
     "source": {
-      "locator": "",
-      "title": "",
-      "url": ""
+      "locator": "Section 3.1 (TLS-derived carbon stocks), p. 5",
+      "title": "Laser scanning reveals potential underestimation of biomass carbon in temperate forest",
+      "url": "https://doi.org/10.1002/2688-8319.12197"
     },
-    "text": "2025's loss is equivalent to more than 11 football pitches every minute",
-    "unit": "pitches/min",
-    "value": 11
+    "text": "Bunce (1968) allometric equations predicted 231.9 t/ha for the same plot",
+    "unit": "t/ha",
+    "value": 231.9
+  },
+  "wytham-agb-tls": {
+    "act": "II",
+    "measure": "AGB density (TLS estimate)",
+    "source": {
+      "locator": "Section 3.1 (TLS-derived carbon stocks), p. 5; Abstract point 2, p. 1",
+      "title": "Laser scanning reveals potential underestimation of biomass carbon in temperate forest",
+      "url": "https://doi.org/10.1002/2688-8319.12197"
+    },
+    "text": "Laser scanning measured 409.9 t/ha of aboveground woody biomass in a Wytham Woods plot",
+    "unit": "t/ha",
+    "value": 409.9
+  },
+  "wytham-large-tree-biomass-share": {
+    "act": "II",
+    "measure": "share of AGB",
+    "source": {
+      "locator": "Abstract point 2, p. 1; Section 4.1.2, p. 9; Figure 6, p. 10",
+      "title": "Laser scanning reveals potential underestimation of biomass carbon in temperate forest",
+      "url": "https://doi.org/10.1002/2688-8319.12197"
+    },
+    "text": "Those largest trees hold 50% of the plot's aboveground biomass",
+    "unit": "%",
+    "value": 50
+  },
+  "wytham-large-tree-diameter": {
+    "act": "II",
+    "measure": "stem diameter",
+    "source": {
+      "locator": "Abstract point 2, p. 1; Section 4.1.2, p. 9; Figure 6, p. 10",
+      "title": "Laser scanning reveals potential underestimation of biomass carbon in temperate forest",
+      "url": "https://doi.org/10.1002/2688-8319.12197"
+    },
+    "text": "The largest trees have stem diameters above 53.1 cm",
+    "unit": "cm",
+    "value": 53.1
+  },
+  "wytham-large-tree-stem-share": {
+    "act": "II",
+    "measure": "share of stems",
+    "source": {
+      "locator": "Abstract point 2, p. 1; Section 4.1.2, p. 9; Figure 6, p. 10",
+      "title": "Laser scanning reveals potential underestimation of biomass carbon in temperate forest",
+      "url": "https://doi.org/10.1002/2688-8319.12197"
+    },
+    "text": "Those largest trees are less than 7% of all trees",
+    "unit": "%",
+    "value": "less than 7"
+  },
+  "wytham-large-trees-exceed-calibration": {
+    "act": "II",
+    "measure": "model calibration range",
+    "source": {
+      "locator": "Section 4.1.2 (Increased frequency of large trees), p. 9; Abstract point 2, p. 1",
+      "title": "Laser scanning reveals potential underestimation of biomass carbon in temperate forest",
+      "url": "https://doi.org/10.1002/2688-8319.12197"
+    },
+    "text": "The largest trees are bigger than any tree used to calibrate the Bunce equations",
+    "unit": "text",
+    "value": "larger than calibration trees"
+  },
+  "wytham-plot-area": {
+    "act": "II",
+    "measure": "plot area",
+    "source": {
+      "locator": "Section 2.1 (Study area and data collection), p. 3",
+      "title": "Laser scanning reveals potential underestimation of biomass carbon in temperate forest",
+      "url": "https://doi.org/10.1002/2688-8319.12197"
+    },
+    "text": "The Wytham Woods plot covers 1.4 ha",
+    "unit": "ha",
+    "value": 1.4
+  },
+  "wytham-trees-scanned": {
+    "act": "II",
+    "measure": "tree count",
+    "source": {
+      "locator": "Figure 2 caption, p. 6 (835 trees); Section 3.1, p. 5 (815 live standing trees)",
+      "title": "Laser scanning reveals potential underestimation of biomass carbon in temperate forest",
+      "url": "https://doi.org/10.1002/2688-8319.12197"
+    },
+    "text": "835 trees were scanned in the plot, 815 of them live and standing",
+    "unit": "trees",
+    "value": "835; 815"
   }
 }
