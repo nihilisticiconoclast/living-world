@@ -36,7 +36,43 @@ Only Claude edits `DESIGN.md`, `CLAUDE.md`, `ROADMAP.md` and `tasks/`. Other age
 5. **Static only.** No server code, no API keys, no runtime calls to third-party CDNs. Self-host fonts and wasm.
 6. **Attribution.** Any new dataset gets an entry in `ATTRIBUTION.md` in the same PR.
 7. **British English** in all on-page text and docs.
-8. **Stay in scope.** Don't refactor, rename or "tidy" files outside your brief.
+8. **Stay in scope.** Don't refactor, rename or "tidy" files outside your brief. Don't take on another agent's task, even a related one.
+9. **Exact file list.** A PR changes exactly the files the brief lists, no more. Check with `git diff --name-status main...HEAD` before opening it.
+10. **Confirm the gap is real.** Before building or inferring something, check whether the source already provides it (a dataset may already ship the change map, the height or the identifier). If it does, stop and say so in the PR.
+11. **Defined terms.** Any measure named in on-page text uses a term from `docs/GLOSSARY.md` with exactly that meaning. Biomass is not carbon; tree cover loss is not primary forest loss.
+12. **Prose follows data.** Any count, date range or figure in on-page text is interpolated from data, never typed. When the data changes, the sentence changes with it.
+13. **Fresh branches.** Branch from current `main`, and rebase on `main` before opening a PR.
+
+## What a good submission looks like
+
+Taken from change-ringing, where one PR took twenty minutes to accept and comparable work took hours (`docs/LESSONS.md`, CR 30). **Make your work cheap to check.**
+
+1. **Lead the PR description with the headline result**, then your **worst** number, then where the work should not be trusted.
+2. **Commit the raw evidence**, not just the conclusion: the sample, the labels, the reference outputs. A claim that depends on a file not in the repo will be rejected.
+3. **Break results down far enough that a reviewer can recompute them**: per class, per stratum, per file, not a single aggregate.
+4. **Write predictions in `docs/HYPOTHESES.md` before measuring**, and say afterwards whether they held. Being wrong is normal; not recording the guess wastes the information.
+5. **Every figure in your PR description comes from a committed script's output.** Re-run and paste. Never quote numbers from memory or an earlier session.
+6. **Show each check failing as well as passing.** For every check in "done when", show that it goes red on the bad input it exists to catch.
+
+## Pipeline standards (Python in `pipeline/`)
+
+- **Fail loudly.** Any error exits non-zero. Never print an error and carry on. An orchestrator stops at the first failed step and exits non-zero.
+- **Echo the command you actually run**, not the one you meant to run.
+- **Deterministic output.** Seed all sampling, sort all outputs, and use no unordered sets or dicts in output order. Verify by running twice and comparing SHA-256.
+- **Completeness against an independent count.** Third-party services truncate and still return success. Check every download or export against an expected count from another source (STAC `numberMatched`, published file checksums, the sampling plan's per-stratum totals). Use exact equality wherever the true number is knowable.
+- **Retries and a cache.** Retry with backoff, cache raw downloads in `pipeline/raw/`, and make re-runs cheap.
+- **State the grain.** Every output file's header or manifest entry says what one row or one pixel is.
+- **Run as** `python3 -I pipeline/<script>.py` from the repo root.
+- Processed data follows decision D-001 (`docs/decisions/`).
+
+## How Claude reviews
+
+1. Open the brief **first**, and compare `git diff --name-status main...<branch>` (three dots) against its Outputs list. A missing file is easy to overlook when the rest looks good.
+2. Test-merge into a scratch worktree (`git merge --no-commit`) rather than trusting a two-dot diff.
+3. Re-run every "done when" check, and break at least one gate to confirm it goes red.
+4. Check every identifier and figure in prose against the data. Agents' data and agents' prose are trusted separately.
+5. For anything visible, use the DESIGN.md §11 checklist with screenshots.
+6. Record any new lesson in `docs/LESSONS.md` with its numbers.
 
 ## Stack
 
@@ -53,12 +89,19 @@ npm install
 npm run dev        # local dev server
 npm run build      # static build to build/
 npm run check      # svelte-check + types
+npm run verify     # every check CI runs, in one command (added by P0-13)
 ```
+
+CI and local runs use the same command. Two entry points for one suite drift apart.
 
 ## Layout
 
 ```
 DESIGN.md, ROADMAP.md, tasks/   plan and rules (Claude-owned)
+docs/LESSONS.md                 lessons, including those inherited from change-ringing
+docs/HYPOTHESES.md              predictions written before measuring
+docs/GLOSSARY.md                defined measures used on the page
+docs/decisions/                 decision records with numbers and acceptance tests
 data/claims.csv                 every on-page claim and its verification status
 pipeline/                       offline Python; raw/ is git-ignored
 static/data|fonts|wasm/         published assets
