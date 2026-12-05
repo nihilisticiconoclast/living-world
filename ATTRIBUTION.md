@@ -1,6 +1,6 @@
 # Data Attribution
 
-Third-party datasets used in *Weighing the Living World*, with their required citations, licences, and any transformations applied before publication.
+Third-party datasets used in *Heartwood*, with their required citations, licences, and any transformations applied before publication.
 
 ## Wytham Woods Terrestrial Laser Scanning Tree Inventory (Act II)
 

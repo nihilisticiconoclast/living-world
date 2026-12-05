@@ -1,4 +1,4 @@
-# DESIGN.md: Weighing the Living World
+# DESIGN.md: Heartwood
 
 This file is the single source of truth for how the site looks, moves and reads. **Every UI task must follow it exactly.** Only Claude edits this file. If you think a rule is wrong, say so in your PR description and do not work around it.
 

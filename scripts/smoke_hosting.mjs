@@ -5,8 +5,8 @@
  *   node scripts/smoke_hosting.mjs <base-url>
  *
  * Examples:
- *   node scripts/smoke_hosting.mjs http://localhost:4173/living-world
- *   node scripts/smoke_hosting.mjs https://nihilisticiconoclast.github.io/living-world
+ *   node scripts/smoke_hosting.mjs http://localhost:4173/heartwood
+ *   node scripts/smoke_hosting.mjs https://nihilisticiconoclast.github.io/heartwood
  *
  * Exits 0 if all applicable checks pass, non-zero otherwise.
  */
@@ -47,7 +47,7 @@ function rawRequest(urlStr, { method = 'GET', headers = {}, maxRedirects = 3 } =
 			{
 				method,
 				headers: {
-					'User-Agent': 'living-world-smoke/1.0',
+					'User-Agent': 'heartwood-smoke/1.0',
 					...headers
 				}
 			},
