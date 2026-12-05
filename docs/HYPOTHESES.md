@@ -85,8 +85,19 @@ Written 29 November 2026, before downloading `analysis_and_figures.zip` or runni
 **Observed (P2-02, 29 November 2026, `python3 -I pipeline/wytham_trees.py`):** 835 total trees, **815 live**, 20 dead. Live woody volume summed to **1,039.574 m³** from the 3-decimal JSON values (**1,039.580 m³** unrounded), differing by **−0.0025%** (−0.026 m³) from 1,039.6 m³. Live trees with `dbh_cm > 53.1` numbered **54** (**6.63%** of 815 live stems; one tree, `tree_id = "838"`, sits at exactly 53.10 cm and is excluded by strict `>`), holding **513.571 m³** (**49.40%** of live woody volume).
 **✅ Held** — live woody volume fell within 0.03 m³ of 1,039.6 m³, the large-tree count (54) fell inside the 49–57 range (one below the 55 point estimate), and the 49.40% live volume share landed inside 46%–52%.
 
+
+---
+
+## Phase 4: Act IV twins (P4-01 / P4-02)
+
+### H9. Wytham Woods' twins (Claude, P4-01)
+Written 5 December 2026, before any AlphaEarth data has been exported or seen.
+**Expected:** of Wytham Woods' 25 twins, **at least 18 (72%) lie in RESOLVE's "Temperate Broadleaf & Mixed Forests" biome**, **at least 3 lie outside Europe** (most likely the eastern United States or north-east Asia), and their AGB 2024 spans **at least a factor of 2** from lightest to heaviest.
+**Why:** AlphaEarth summarises a year of seasons and texture, which should track climate and canopy type more than wood mass; and Act II showed that Wytham's own biomass was badly underestimated by method, so lookalikes needn't weigh alike.
+**🔵 Open** until P4-02's `twins_reference.json` exists.
+
 ---
 
 ## Tally
 
-Counted from H1–H8 above (8 entries): **4 ✅ Held · 3 ❌ Wrong · 0 🟡 Wrong in size · 1 🔵 Open**.
+Counted from H1–H9 above (9 entries): **4 ✅ Held · 3 ❌ Wrong · 0 🟡 Wrong in size · 2 🔵 Open**.
