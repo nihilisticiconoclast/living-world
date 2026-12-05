@@ -31,7 +31,8 @@ Written 29 November 2026, before P1-01 (listing the claims) and P1-02 (finding s
 **Why:** one is already doubtful. "Firefox 159 by October 2026" doesn't fit a four-week release cycle.
 **Note added in P1-01 (before any sourcing):** classified strictly, only **3** page claims are dated after June 2026, plus **6** `unknown`. The Firefox claim was left out as engineering, not page content. With n = 3–9, this prediction can only be scored coarsely; most of the brief's "2026" material falls in January–June 2026.
 **Observed so far (P1-03, 29 November 2026; `python3 -I pipeline/qa/p1_03_report.py`):** strictly after-cutoff, n = 3: 2 verified, 0 failed, 1 open (`biomass-l2b-release`). Including `unknown`, n = 9: 7 verified, 0 failed, 2 open. The threshold can now be reached only if every open row fails (1/3 or 2/9).
-**🔵 Open**, leaning wrong. The 2026 material was more reliable than the older bus specs.
+**Scored (5 December 2026, same script):** strictly after-cutoff, n = 3: 3 verified, 0 failed (0%). Including `unknown`, n = 9: 8 verified, 0 failed, 1 open (`europe-forest-carbon`, a wrong citation, not a wrong figure); even if it failed, 1/9 = 11%.
+**❌ Wrong.** The 2026 material was more reliable than the older bus specs; the errors were in old reference figures, not recent ones.
 
 ### H3. Older peer-reviewed figures will mostly hold
 **Expected:** claims sourced to papers published before 2025 (Calders et al. 2022 Wytham Woods, Pan et al. 2024, Segel & Heer 2010) verify at ≥ 80%, mostly as `yes` or `partial` with rounding.
@@ -46,7 +47,7 @@ Written 29 November 2026, before P1-01 (listing the claims) and P1-02 (finding s
 
 ### H5. "Record", "highest" and "first" claims will be weakest
 **Expected:** rank-type claims ("second-highest on record", "tallest known", "first time") will have the lowest verification rate of any claim type.
-**Observed (P1-03, 29 November 2026; `python3 -I pipeline/qa/p1_03_report.py`):** verified as stated, by type: rank 2/2, text 3/3, count 1/1, value 31/33, spec 19/21, date 8/9. Rank claims tie for the highest rate. With n = 2 this says little about rank claims in general, but it does say the brief's two rank claims were made by their own sources.
+**Observed (P1-03, 29 November 2026; `python3 -I pipeline/qa/p1_03_report.py`):** verified as stated, by type: rank 2/2, text 3/3, count 1/1, value 31/33, spec 19/21, date 8/9 (5 December, after closing two rows: text 4/4, date 9/10; verdict unchanged). Rank claims tie for the highest rate. With n = 2 this says little about rank claims in general, but it does say the brief's two rank claims were made by their own sources.
 **❌ Wrong.**
 
 ### H6. P1-02 match distribution across the 69 non-derived claims (Gemini)
@@ -88,4 +89,4 @@ Written 29 November 2026, before downloading `analysis_and_figures.zip` or runni
 
 ## Tally
 
-Counted from H1–H8 above (8 entries): **4 ✅ Held · 2 ❌ Wrong · 0 🟡 Wrong in size · 2 🔵 Open**.
+Counted from H1–H8 above (8 entries): **4 ✅ Held · 3 ❌ Wrong · 0 🟡 Wrong in size · 1 🔵 Open**.

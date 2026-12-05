@@ -167,6 +167,18 @@
     "unit": "date",
     "value": "30 June 2026"
   },
+  "biomass-l2b-release": {
+    "act": "global",
+    "measure": "event date",
+    "source": {
+      "locator": "Expected schedule table, row 3 (26 March 2026)",
+      "title": "Biomass Level-2 product release schedule - Earth Online",
+      "url": "https://earth.esa.int/eogateway/news/biomass-level-2-product-release-schedule"
+    },
+    "text": "Biomass global Level-2B biomass maps are not due for public release until May 2027",
+    "unit": "date",
+    "value": "May 2027"
+  },
   "biomass-launch-date": {
     "act": "I",
     "measure": "event date",
@@ -262,6 +274,18 @@
     "text": "Biomass's radar wavelength is about 70 cm",
     "unit": "cm",
     "value": 70
+  },
+  "bolivia-fires-el-beni": {
+    "act": "III",
+    "measure": "driver of loss",
+    "source": {
+      "locator": "Section 'Commodity Expansion Drove Forest Loss in Latin America and Southeast Asia' — Bolivia, paragraph 2 and hot-spots map caption",
+      "title": "Tropical Rainforest Loss Slowed in 2025, but Fire is a Growing Threat to Forests Worldwide (WRI Global Forest Review)",
+      "url": "https://gfr.wri.org/latest-analysis-deforestation-trends"
+    },
+    "text": "Fires drove much of 2025's Bolivian primary forest loss, which expanded north into El Beni",
+    "unit": "text",
+    "value": "fires; El Beni"
   },
   "bolivia-loss-rank-2025": {
     "act": "III",
