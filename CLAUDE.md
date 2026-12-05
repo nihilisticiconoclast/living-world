@@ -1,10 +1,10 @@
-# CLAUDE.md: agent rules for living-world
+# CLAUDE.md: agent rules for Heartwood
 
 These rules apply to **every agent working in this repo** (Claude, Gemini, Mistral). `GEMINI.md` and `AGENTS.md` point here.
 
 ## What this is
 
-*Weighing the Living World*: a static, scroll-driven forest-biomass atlas on GitHub Pages, styled as an old National Geographic map. See `README.md` for the concept and `ROADMAP.md` for the plan and who owns each task.
+*Heartwood* (repo `nihilisticiconoclast/heartwood`; formerly *Weighing the Living World* / `living-world`): a static, scroll-driven forest-biomass atlas on GitHub Pages, styled as an old National Geographic map. See `README.md` for the concept and `ROADMAP.md` for the plan and who owns each task.
 
 ## Read before you start
 
@@ -87,7 +87,7 @@ Node 22 (`.nvmrc`). SvelteKit 3, Svelte 5, Vite 8, TypeScript 6 (versions pinned
 ```
 npm ci             # install exactly what package-lock.json pins
 npm run dev        # local dev server at http://localhost:5173/ (base path '')
-npm run build      # static build to build/, assets under /living-world/_app/
+npm run build      # static build to build/, assets under /heartwood/_app/
 BASE_PATH='' npm run build   # build for serving from a domain root (any other value must start with '/'; the build fails otherwise)
 npm run preview    # serve the production build locally
 npm run check      # svelte-kit sync + svelte-check (types)

@@ -64,7 +64,7 @@ ORACLE_VOLUME_TOL_FRAC = 0.01  # ±1%
 LARGE_TREE_DBH_THRESHOLD_CM = 53.1
 MAX_OUTPUT_BYTES = 1_000_000  # < 1 MB per brief
 
-USER_AGENT = "living-world-pipeline/1.0 (+https://github.com/nihilisticiconoclast/living-world)"
+USER_AGENT = "heartwood-pipeline/1.0 (+https://github.com/nihilisticiconoclast/heartwood)"
 
 
 def fail(message: str) -> None:

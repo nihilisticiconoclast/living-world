@@ -143,7 +143,7 @@ This is the riskiest phase because the data export is heavy. If it slips, Acts I
 | P5-04 | Spelling and British English pass over all on-page text (word list in the brief) | Mistral | P5-02 | Diff shows only spelling fixes |
 | P5-05 | Final fact re-check: every figure on the page traces to a verified row in `claims.csv` | Claude | P5-02 | Zero untraced figures |
 | P5-06 | Update the README (live link, screenshots, final data versions) | Claude | P5-05 | Merged |
-| P5-07 | Title: the page says **Heartwood** (working title, 29 Nov); the docs still say *Weighing the Living World*. James chooses; Claude then renames README, DESIGN.md, CLAUDE.md, ROADMAP.md and ATTRIBUTION.md to match | James → Claude | — | One title everywhere |
+| ☑ P5-07 | Title: **Heartwood** (James, 5 Dec 2026). Docs, package name, default base path (`/heartwood`) and script defaults renamed; James renames the GitHub repo to `heartwood`. Historical records (P0 briefs, D-002, the hosting smoke test, LESSONS) keep the old name as written at the time | James → Claude | — | One title everywhere; site live at `/heartwood/` after the repo rename |
 
 ---
 

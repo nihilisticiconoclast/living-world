@@ -1,6 +1,6 @@
 ---
 name: archival-cartography
-description: Editorial cartography craft for the living-world atlas. Use before designing, building or reviewing any visible part of the site (an Act component, map style, SVG plate, scale comparison, legend or step text), alongside DESIGN.md.
+description: Editorial cartography craft for the Heartwood atlas. Use before designing, building or reviewing any visible part of the site (an Act component, map style, SVG plate, scale comparison, legend or step text), alongside DESIGN.md.
 ---
 
 # Archival cartography

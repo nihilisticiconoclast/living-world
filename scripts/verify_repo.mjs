@@ -1,5 +1,5 @@
 /**
- * Repository hygiene and built-asset checks for living-world (P0-13, rules R1–R7).
+ * Repository hygiene and built-asset checks for Heartwood (P0-13, rules R1–R7).
  *
  * Prints `file:line: rule-id: message` for each finding and exits non-zero if any exist.
  */
@@ -240,7 +240,7 @@ function checkR7(rootDir, findings, opts) {
 	const buildDir = path.join(rootDir, buildDirName);
 	if (!fs.existsSync(buildDir)) return;
 
-	const rawBase = opts.basePath ?? process.env.BASE_PATH ?? '/living-world';
+	const rawBase = opts.basePath ?? process.env.BASE_PATH ?? '/heartwood';
 	const base = rawBase.replace(/\/+$/, '');
 
 	const cssFiles = walkAllFiles(buildDir, rootDir, false).filter(

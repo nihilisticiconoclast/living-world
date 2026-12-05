@@ -1,5 +1,5 @@
 /**
- * Source-level design lint for living-world (P0-13, rules D1–D11).
+ * Source-level design lint for Heartwood (P0-13, rules D1–D11).
  *
  * Scans src/**\/*.{svelte,css,ts,js,html} and static/**\/*.{svg,css,html}.
  * Prints `file:line: rule-id: message` for each finding and exits non-zero if any exist.
