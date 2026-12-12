@@ -3,6 +3,7 @@
 	import { asset } from '$app/paths';
 	import Neatline from '../Neatline.svelte';
 	import ActHeader from '../ActHeader.svelte';
+	import { trackMobileOffset } from '../../scrolly/mobileOffset';
 	import Fig from '../Fig.svelte';
 	import BusGlyph from '../BusGlyph.svelte';
 	import { claim, num } from '../../data/claims.ts';
@@ -196,6 +197,8 @@
 
 	let sectionEl: HTMLElement | undefined = $state();
 	let stepsContainer: HTMLElement | undefined = $state();
+	let pinEl: HTMLElement | undefined = $state();
+
 
 	const liveTrees = $derived(trees.filter((t) => t.live));
 	const giantTrees = $derived(
@@ -358,6 +361,7 @@
 		// Scrollama drives step transitions when motion is enabled
 		let scroller: { destroy: () => void; resize: () => void } | null = null;
 		let onResize: (() => void) | null = null;
+		let stopOffset: (() => void) | null = null;
 		let destroyed = false;
 
 		if (!mq.matches && stepsContainer) {
@@ -368,12 +372,11 @@
 				);
 				if (stepNodes.length === 0) return;
 
-				const isMobile = window.matchMedia('(max-width: 767px)').matches;
 				const instance = scrollama();
 				instance
 					.setup({
 						step: stepNodes,
-						offset: isMobile ? 0.7 : 0.5
+						offset: 0.5
 					})
 					.onStepEnter(({ index }) => {
 						if (!reducedMotion) {
@@ -381,6 +384,8 @@
 						}
 					});
 				scroller = instance;
+				// Phones: trigger each step just below the pinned plate (P2-13).
+				stopOffset = trackMobileOffset(instance, pinEl, 0.5);
 				onResize = () => instance.resize();
 				window.addEventListener('resize', onResize);
 			});
@@ -390,6 +395,7 @@
 			destroyed = true;
 			mq.removeEventListener('change', onMotionChange);
 			fetchObserver?.disconnect();
+			stopOffset?.();
 			scroller?.destroy();
 			if (onResize) window.removeEventListener('resize', onResize);
 		};
@@ -428,7 +434,7 @@
 				source="Trees: Calders et al. (2022), Zenodo 10.5281/zenodo.7307956 (CC BY 4.0); 1 Mg = 1 t. New Routemaster dimensions and unladen weight: TfL / Wrightbus specification. Pitch: FIFA Stadium Guidelines."
 				background="vellum"
 			>
-				<div class="plate-wrap">
+				<div class="plate-wrap" bind:this={pinEl}>
 					<svg
 						class="plate-svg"
 						viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
@@ -1213,6 +1219,78 @@
 			max-width: 66ch;
 			min-height: 48vh;
 			padding: 1rem 0;
+		}
+	}
+
+	/*
+	 * Phones with motion (P2-13): pin only the drawing and its legend, at most 42% of the screen.
+	 * The stage and neatline wrappers dissolve (display: contents) so the plate's title sits above,
+	 * the drawing pins, the steps scroll beneath it, and the source line follows the last step.
+	 */
+	@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+		.act2:not(.reduced-motion) .act2-layout {
+			gap: 0;
+		}
+
+		.act2:not(.reduced-motion) .act2-stage,
+		.act2:not(.reduced-motion) .act2-stage :global(.neatline),
+		.act2:not(.reduced-motion) .act2-stage :global(.neatline-inner),
+		.act2:not(.reduced-motion) .act2-stage :global(.neatline-body) {
+			display: contents;
+		}
+
+		.act2:not(.reduced-motion) .act2-stage :global(.neatline-title) {
+			margin-bottom: 0;
+		}
+
+		.act2:not(.reduced-motion) .plate-wrap {
+			position: sticky;
+			top: 0;
+			z-index: 5;
+			padding: 0.4rem 0 0.35rem;
+			background: var(--paper-manilla);
+			border-bottom: 1px solid var(--rule-engraved);
+		}
+
+		.act2:not(.reduced-motion) .plate-svg {
+			max-height: 27svh;
+		}
+
+		/*
+		 * The legend gains lines in step 4. Reserve that room from the start so the pinned plate
+		 * never grows after a step has fired (which would push it over the step's first line).
+		 */
+		.act2:not(.reduced-motion) .plate-legend {
+			flex-wrap: nowrap;
+			align-items: flex-start;
+			min-height: 3.4rem;
+			gap: 0.75rem;
+			font-size: 0.8125rem;
+		}
+
+		.act2:not(.reduced-motion) .legend-items {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0.3rem;
+		}
+
+		.act2:not(.reduced-motion) .plate-legend .ctrl-btn {
+			flex-shrink: 0;
+		}
+
+		.act2:not(.reduced-motion) .act2-steps {
+			order: 1;
+			padding-top: 1rem;
+		}
+
+		.act2:not(.reduced-motion) .act2-stage :global(.neatline-source) {
+			order: 2;
+			margin: 0 0 2rem;
+		}
+
+		.act2:not(.reduced-motion) .step-card {
+			position: relative;
+			background: var(--paper-manilla);
 		}
 	}
 
