@@ -100,10 +100,12 @@
 			? fmtOne.format(localAreaScale(geoMercator(), LOSS_BRITAIN, earthRadiusKm))
 			: null;
 
-	// --- Base map geography from world-atlas (Natural Earth 1:50m), loaded on demand (P2-11) ---
-	// The atlas is about 260 KB gzipped, so it stays out of the first page load. It is fetched when
-	// Act III comes within one screen of the viewport, or on first interaction if that is sooner.
-	// Until then the plate shows its sea and graticule; if the fetch fails it says so.
+	// --- Base map geography from world-atlas (Natural Earth 1:110m and 1:50m), loaded on demand ---
+	// Two tiers, both out of the first page load (P2-11, P2-16). The world view draws Natural
+	// Earth 1:110m (about 30 KB gzipped); the zoomed Britain and Europe views draw 1:50m, fetched in
+	// idle time once 1:110m is in, or at once if a zoomed view is needed first. Fetching starts when
+	// Act III is within one screen of the viewport, or on first interaction if that is sooner.
+	// Until then the plate shows its sea and graticule; if no tier loads it says so.
 	type WorldObjects = {
 		countries: GeometryCollection<{ name?: string }>;
 		land: GeometryCollection;
@@ -113,34 +115,69 @@
 		borders: GeoPermissibleObjects;
 		uk: Feature<Geometry> | null;
 	};
-	let baseMap = $state<BaseMap | null>(null);
-	let baseMapFailed = $state(false);
-	let baseMapRequested = false;
+	type Tier = '110m' | '50m';
+	// $state.raw, not $state: a deep proxy over hundreds of thousands of coordinates makes every
+	// geoPath read go through a proxy trap, which cost about a second per projection swap.
+	let coarseMap = $state.raw<BaseMap | null>(null);
+	let fineMap = $state.raw<BaseMap | null>(null);
+	let tierFailed = $state<Record<Tier, boolean>>({ '110m': false, '50m': false });
+	const tierRequested: Record<Tier, boolean> = { '110m': false, '50m': false };
+	const baseMapFailed = $derived(
+		!coarseMap && !fineMap && tierFailed['110m'] && (tierFailed['50m'] || !tierRequested['50m'])
+	);
 
-	function loadBaseMap(): void {
-		if (baseMapRequested) return;
-		baseMapRequested = true;
-		Promise.all([import('world-atlas/countries-50m.json'), import('topojson-client')])
-			.then(([atlas, { feature, mesh }]) => {
-				const topology = atlas.default as unknown as Topology<WorldObjects>;
-				const countries = feature(topology, topology.objects.countries) as FeatureCollection<
-					Geometry,
-					{ name?: string }
-				>;
-				baseMap = {
-					land: feature(topology, topology.objects.land) as unknown as GeoPermissibleObjects,
-					borders: mesh(
-						topology,
-						topology.objects.countries,
-						(a, b) => a !== b
-					) as unknown as GeoPermissibleObjects,
-					uk: countries.features.find((f) => String(f.id) === '826') ?? null
-				};
+	function toBaseMap(
+		atlas: { default: unknown },
+		tc: typeof import('topojson-client')
+	): BaseMap {
+		const topology = atlas.default as Topology<WorldObjects>;
+		const countries = tc.feature(topology, topology.objects.countries) as FeatureCollection<
+			Geometry,
+			{ name?: string }
+		>;
+		return {
+			land: tc.feature(topology, topology.objects.land) as unknown as GeoPermissibleObjects,
+			borders: tc.mesh(
+				topology,
+				topology.objects.countries,
+				(a, b) => a !== b
+			) as unknown as GeoPermissibleObjects,
+			uk: countries.features.find((f) => String(f.id) === '826') ?? null
+		};
+	}
+
+	function loadTier(tier: Tier): void {
+		if (tierRequested[tier]) return;
+		tierRequested[tier] = true;
+		const atlasImport =
+			tier === '110m'
+				? import('world-atlas/countries-110m.json')
+				: import('world-atlas/countries-50m.json');
+		Promise.all([atlasImport, import('topojson-client')])
+			.then(([atlas, tc]) => {
+				const map = toBaseMap(atlas, tc);
+				if (tier === '110m') {
+					coarseMap = map;
+					// Fetch the fine tier when the page is idle, so it doesn't land mid-animation.
+					const later = (fn: () => void) =>
+						typeof requestIdleCallback === 'function'
+							? requestIdleCallback(fn, { timeout: 3000 })
+							: setTimeout(fn, 1500);
+					later(() => loadTier('50m'));
+				} else {
+					fineMap = map;
+				}
 			})
 			.catch((err: unknown) => {
-				console.error('Act III base map failed to load', err);
-				baseMapFailed = true;
+				console.error(`Act III base map (${tier}) failed to load`, err);
+				tierFailed = { ...tierFailed, [tier]: true };
+				// If the coarse tier fails, try the fine one before giving up.
+				if (tier === '110m') loadTier('50m');
 			});
+	}
+
+	function loadBaseMap(): void {
+		loadTier('110m');
 	}
 
 	const graticule30 = geoGraticule().step([30, 30])();
@@ -370,30 +407,55 @@
 	// coarse-coastline version visibly changed shape when it settled.)
 	const activeProjection = $derived(makeProjection(projectionId, viewMode));
 	let shownProjection = $state<GeoProjection | null>(null);
+	let shownMode = $state<ViewMode>('world');
 	let mapFading = $state(false);
 	let swapTimer: ReturnType<typeof setTimeout> | null = null;
 
-	function swapTo(next: GeoProjection) {
+	function swapTo(next: GeoProjection, mode: ViewMode) {
 		if (swapTimer !== null) clearTimeout(swapTimer);
 		if (!shownProjection || reducedMotion) {
 			shownProjection = next;
+			shownMode = mode;
 			mapFading = false;
 			return;
 		}
 		mapFading = true;
 		swapTimer = setTimeout(() => {
 			shownProjection = next;
+			shownMode = mode;
 			mapFading = false;
 			swapTimer = null;
 		}, SWAP_FADE_MS);
 	}
 
+	// What is drawn is clipped to the viewBox, so a zoomed view only emits what is on screen
+	// (P2-16). Measurements (k, footprint areas) keep the unclipped activeProjection: clipping
+	// would give an off-screen probe zero area.
+	const drawnProjection = $derived(
+		makeProjection(projectionId, viewMode).clipExtent([
+			[0, 0],
+			[VIEW_W, VIEW_H]
+		])
+	);
+
 	$effect(() => {
-		const next = activeProjection;
-		untrack(() => swapTo(next));
+		const next = drawnProjection;
+		const mode = viewMode;
+		untrack(() => swapTo(next, mode));
 	});
 
-	const pathGen = $derived(geoPath(shownProjection ?? activeProjection));
+	// A zoomed view wants the fine tier: ask for it now if it isn't already on its way.
+	$effect(() => {
+		if (viewMode !== 'world' && coarseMap) untrack(() => loadTier('50m'));
+	});
+
+	// The world view draws 1:110m; zoomed views draw 1:50m, or 1:110m until 1:50m arrives.
+	const baseMap = $derived(
+		shownMode === 'world' ? (coarseMap ?? fineMap) : (fineMap ?? coarseMap)
+	);
+
+	// A tenth of a viewBox unit is below a device pixel at every layout.
+	const pathGen = $derived(geoPath(shownProjection ?? drawnProjection).digits(1));
 
 	// Dynamic SVG paths for base geography
 	const spherePath = $derived(pathGen({ type: 'Sphere' }) ?? '');
@@ -656,7 +718,7 @@
 		<div class="act3-stage">
 			<Neatline
 				title="Plate III — True-area forest footprints"
-				source="Base map: Natural Earth 1:50m (world-atlas, public domain). Origins and circular loss shape are illustrative."
+				source="Base map: Natural Earth, 1:110m for the world view and 1:50m for the close views (world-atlas, public domain). Origins and circular loss shape are illustrative."
 				background="vellum"
 			>
 				<div class="map-wrap">

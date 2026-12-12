@@ -118,10 +118,23 @@ Written 12 December 2026, before changing any code or measuring in the browser. 
 - Adding the 1:110m world tier will cut it by **more than 70%**, to under 500 ms at both sizes.
 - The later idle-time 1:50m import will itself be a long task of **300–700 ms** at 4× throttle, but it will land after the rope has finished drawing.
 **Why:** Node profiling puts about two-thirds of the unthrottled cost in `geoPath` and the 917 KB path string, and the world view is what is on screen when the atlas arrives.
-**🔵 Open** until `scripts/perf_longtasks.mjs` runs on the branch.
+**Observed (12 December 2026, `node scripts/perf_longtasks.mjs`, 4× throttle):**
+
+| Build | Worst long task, rope phase (375 / 1440 px) | Worst Act III step |
+|---|---|---|
+| `main` (`b2bc91e`) | 2,297 / 1,736 ms | 1,097 ms |
+| `main` + `$state.raw` only | 688 / 732 ms | 646 ms |
+| Branch (raw + clip + `digits(1)` + 110m world tier) | 320 / 338 ms | 408 ms |
+
+The idle-time 1:50m import produced a 76 ms long task, landing at 7.97 s on the 1440 px run, after the rope had drawn in.
+
+**❌ Wrong** — the end state passed (under 500 ms, an 85% cut), but my model of the cause was wrong:
+- **The biggest single cause was one I hadn't listed.** The parsed map sat in a deep reactive `$state` proxy (LW-13). Fixing that alone cut the worst task by 68%, and it was what made every projection swap slow.
+- **I didn't measure "clip plus `digits(1)` alone"**, so that part of the prediction is untested.
+- **The 1:50m import cost 76 ms, not 300–700 ms.** The expensive part was drawing through the proxy, not loading.
 
 ---
 
 ## Tally
 
-Counted from H1–H11 above (11 entries): **4 ✅ Held · 3 ❌ Wrong · 1 🟡 Wrong in size · 3 🔵 Open**.
+Counted from H1–H11 above (11 entries): **4 ✅ Held · 4 ❌ Wrong · 1 🟡 Wrong in size · 2 🔵 Open**.

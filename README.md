@@ -46,7 +46,7 @@ Everything is static. GitHub Pages serves files, and the browser does all the co
 | Globe (Act IV) | **MapLibre GL JS** in globe projection, with Terrarium/Mapterhorn hillshade | Open source and needs no API key |
 | Basemap | **Protomaps** `@protomaps/basemaps` with a custom colour flavour | Matches the warm-buff map palette |
 | Tiles | **PMTiles** v3 | One file per tile set, streamed in pieces over standard HTTP range requests, which GitHub Pages supports |
-| Projection lab (Act III) | **d3-geo** + `d3-geo-projection` over Natural Earth 1:50m | True-area dragging on the sphere and switching between projections |
+| Projection lab (Act III) | **d3-geo** + `d3-geo-projection` over Natural Earth 1:110m and 1:50m | True-area dragging on the sphere and switching between projections |
 | Twin search (Act IV) | **DuckDB-Wasm** in a Web Worker, querying GeoParquet | Exact cosine-similarity search over about 30,000 patches, entirely in the browser |
 | Scroll | Native CSS scroll-driven animations for visual scrubbing, plus **Scrollama** for logic triggers | Smooth animation where the browser supports it, and a fully static version under `prefers-reduced-motion` |
 | Deploy | GitHub Actions → `actions/deploy-pages` | Skips Jekyll and publishes only the built output |
@@ -127,7 +127,7 @@ No blue, indigo or navy. No rounded card grids, `shadow-sm` or glassmorphism. No
 | Meta & WRI Canopy Height Maps v2 | Canopy height profiles | CC BY 4.0 |
 | NASA GEDI L4B | LiDAR cross-check and uncertainty | NASA open data |
 | Wytham Woods TLS (Calders et al., 2022) | Act II measurements | CC BY 4.0 (Zenodo) |
-| Natural Earth 1:50m | Act III base geography | Public domain |
+| Natural Earth 1:110m and 1:50m | Act III base geography | Public domain |
 
 ---
 
