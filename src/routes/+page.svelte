@@ -120,11 +120,12 @@
 </svelte:head>
 
 <header class="masthead">
-	<span class="sig" bind:this={mark}></span>
+	<span class="sig" aria-hidden="true" bind:this={mark}></span>
 	<span class="masthead-name">Heartwood</span>
 	<span class="masthead-meta">An atlas of forest weight · working draft</span>
 </header>
 
+<main>
 <div class="hero-track" class:is-pinned={heroPinned} bind:this={heroTrack}>
 <section class="hero" aria-labelledby="title">
 	<div class="hero-text">
@@ -150,7 +151,7 @@
 </section>
 </div>
 
-<div class="doodle" bind:this={doodle}></div>
+<div class="doodle" aria-hidden="true" bind:this={doodle}></div>
 
 <section class="act-wrap">
 	<Act2BusScale />
@@ -160,8 +161,10 @@
 	<Act3TrueSizeDrag />
 </section>
 
+</main>
+
 <footer class="colophon">
-	<span class="sig sig-foot" bind:this={markFoot}></span>
+	<span class="sig sig-foot" aria-hidden="true" bind:this={markFoot}></span>
 	<p>
 		Heartwood is a working draft. Every figure on the page comes from a checked source, linked from its †. The
 		opening plate is concept art and will be replaced by final layered artwork.

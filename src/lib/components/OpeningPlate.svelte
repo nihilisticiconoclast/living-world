@@ -194,7 +194,7 @@
 					style:left={pct(s.x, VIEW_W)}
 					style:top={pct(s.y, VIEW_H)}
 					aria-pressed={active === s.id}
-					aria-label={s.title}
+					aria-label={`${s.n}. ${s.title}`}
 					onclick={() => select(s.id)}>{s.n}</button
 				>
 			{/each}
