@@ -98,6 +98,16 @@ Written 5 December 2026, before any AlphaEarth data has been exported or seen.
 
 ---
 
+## Phase 2: Act II coda, the rope (P2-15)
+
+### H10. Ten giants against five hundred saplings (Claude, P2-15)
+Written 12 December 2026, before computing any per-tree ranking or share from `static/data/wytham_trees.json` (H8 only checked the total and the > 53.1 cm split).
+**Expected:** the **10 largest live trees by woody volume hold more wood than the 500 smallest live trees combined**. Point guesses: top 10 ≈ **15%** of live woody volume (range 11–20%), smallest 500 ≈ **12%** (range 8–16%).
+**Why:** stem volume grows roughly with diameter to the power 2.5, and the plot has a long tail of thin understorey stems (hazel, sycamore and ash regrowth) under a few very large oaks and ash. If it holds, the rope plate can say so in words, with both numbers interpolated from the data.
+**🔵 Open** until `src/lib/geo/rope.test.ts` computes both shares.
+
+---
+
 ## Tally
 
-Counted from H1–H9 above (9 entries): **4 ✅ Held · 3 ❌ Wrong · 0 🟡 Wrong in size · 2 🔵 Open**.
+Counted from H1–H10 above (10 entries): **4 ✅ Held · 3 ❌ Wrong · 0 🟡 Wrong in size · 3 🔵 Open**.
