@@ -17,6 +17,7 @@
 	import worldAtlas from 'world-atlas/countries-50m.json';
 	import Neatline from '../Neatline.svelte';
 	import ActHeader from '../ActHeader.svelte';
+	import { trackMobileOffset } from '../../scrolly/mobileOffset';
 	import Fig from '../Fig.svelte';
 	import { claim, num } from '../../data/claims.ts';
 	import {
@@ -547,6 +548,7 @@
 		mq.addEventListener('change', syncMotion);
 
 		let scroller: { destroy: () => void; resize: () => void } | null = null;
+		let stopOffset: (() => void) | null = null;
 		let active = true;
 
 		if (!mq.matches && stepsContainer) {
@@ -562,6 +564,8 @@
 						applyStep(index);
 					});
 				scroller = instance;
+				// Phones: trigger each step just below the pinned map (P2-13).
+				stopOffset = trackMobileOffset(instance, svgEl, 0.5);
 			});
 		}
 
@@ -570,6 +574,7 @@
 
 		return () => {
 			active = false;
+			stopOffset?.();
 			cancelAnim();
 			if (swapTimer !== null) clearTimeout(swapTimer);
 			mq.removeEventListener('change', syncMotion);
@@ -1248,6 +1253,59 @@
 
 		.cartouche-grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	/*
+	 * Phones with motion (P2-13): pin only the map, at most 42% of the screen. The stage, neatline
+	 * and map wrappers dissolve (display: contents) so the plate title sits above, the map pins,
+	 * the steps scroll beneath it, and the cartouche, controls and source follow the last step,
+	 * where the projection buttons can be reached below the pinned map.
+	 */
+	@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+		.act3:not(.reduced-motion) .act3-layout {
+			gap: 0;
+		}
+
+		.act3:not(.reduced-motion) .act3-stage,
+		.act3:not(.reduced-motion) .act3-stage :global(.neatline),
+		.act3:not(.reduced-motion) .act3-stage :global(.neatline-inner),
+		.act3:not(.reduced-motion) .act3-stage :global(.neatline-body),
+		.act3:not(.reduced-motion) .map-wrap {
+			display: contents;
+		}
+
+		.act3:not(.reduced-motion) .act3-stage :global(.neatline-title) {
+			margin-bottom: 0.4rem;
+		}
+
+		.act3:not(.reduced-motion) .map-svg {
+			position: sticky;
+			top: 0;
+			z-index: 5;
+			max-height: calc(42svh - 0.8rem);
+			border-block: 0.4rem solid var(--paper-manilla);
+			box-sizing: content-box;
+		}
+
+		.act3:not(.reduced-motion) .act3-steps {
+			order: 1;
+			padding-top: 1rem;
+		}
+
+		.act3:not(.reduced-motion) .cartouche,
+		.act3:not(.reduced-motion) .controls-bar {
+			order: 2;
+		}
+
+		.act3:not(.reduced-motion) .act3-stage :global(.neatline-source) {
+			order: 3;
+			margin: 0 0 2rem;
+		}
+
+		.act3:not(.reduced-motion) .step-card {
+			position: relative;
+			background: var(--paper-manilla);
 		}
 	}
 
