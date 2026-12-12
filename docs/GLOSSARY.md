@@ -19,6 +19,7 @@ This exists because of change-ringing lesson 32: the numbers were right, but the
 | **Allometric estimate** | Biomass predicted from tree measurements (e.g. diameter, height) via an equation | A direct measurement |
 | **TLS estimate** | Biomass derived from 3D terrestrial laser scanning reconstructions (QSMs) of individual trees | A direct weighing (also an estimate, with its own uncertainty) |
 | **P-band** | Radar at ~435 MHz, wavelength ~70 cm | L-band or C-band radar |
+| **Woody volume** | Volume of a tree's stem and branches, reconstructed from terrestrial laser scans as a quantitative structure model (QSM). On the page: **m³** | Biomass (mass = volume × wood density, which varies by species); leaf volume |
 | **Embedding** | AlphaEarth's 64-number summary of a pixel's multi-year, multi-sensor signal | A biomass value. Similarity of embeddings is not similarity of biomass |
 
 ## Rules
