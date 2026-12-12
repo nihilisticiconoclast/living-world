@@ -120,7 +120,7 @@ This is the riskiest phase because the data export is heavy. If it slips, Acts I
 
 | ID | Task | Owner | Depends on | Done when |
 |---|---|---|---|---|
-| P4-01 | Act IV brief: sampling design (stratified by biome, roughly 30k × 10 km patches), parquet schema, query contract, drawer copy rules, fallback if the export fails | Claude | P1-03 | James signs off |
+| ◐ P4-01 | Act IV brief: sampling design (stratified by biome, roughly 30k × 10 km patches), parquet schema, query contract, drawer copy rules, fallback if the export fails. **Written 5 Dec: `docs/design/act-IV.md` + `tasks/P4-02.md`; awaiting James's sign-off and the DuckDB decision (§6)** | Claude | P1-03 | James signs off |
 | P4-02 | Earth Engine pipeline: sample AlphaEarth embeddings (2024) for the patches, join CCI biomass (latest year and ten-year change) and canopy height stats, quantise to INT8[64], write ZSTD GeoParquet | Gemini | P4-01 | File ≤ 5 MB; schema matches the brief; row count **exactly** equals the sampling plan, per biome stratum; two runs give identical SHA-256 (seeded sampling); manifest entry per D-001 |
 | P4-03 | Build the global biomass raster PMTiles (z0–z6, WebP) and the gain/loss layer from CCI | Gemini | P1-03 | Each file < 25 MB; renders in MapLibre locally **and** on the live site; tile count matches the expected count for z0–z6; deterministic rebuild |
 | P4-04 | Write `archivalMapFlavor.ts` (Protomaps flavour, colour values from DESIGN.md) and the hillshade layer | Gemini | P0-07 | No blue anywhere in the rendered map |
