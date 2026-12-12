@@ -109,6 +109,19 @@ Written 12 December 2026, before computing any per-tree ranking or share from `s
 
 ---
 
+## Phase 2: Act III performance (P2-16)
+
+### H11. Where the freeze goes (Claude, P2-16)
+Written 12 December 2026, before changing any code or measuring in the browser. Baseline from P2-15: the longest task after scrolling to the rope was 1.9 s at 375 px and 2.3 s at 1440 px, at 4× throttle.
+**Expected:**
+- Clipping to the view plus `digits(1)` alone will **not** halve the post-scroll long task, because the world view (Act III's first step) is unclipped and still draws all of 1:50m.
+- Adding the 1:110m world tier will cut it by **more than 70%**, to under 500 ms at both sizes.
+- The later idle-time 1:50m import will itself be a long task of **300–700 ms** at 4× throttle, but it will land after the rope has finished drawing.
+**Why:** Node profiling puts about two-thirds of the unthrottled cost in `geoPath` and the 917 KB path string, and the world view is what is on screen when the atlas arrives.
+**🔵 Open** until `scripts/perf_longtasks.mjs` runs on the branch.
+
+---
+
 ## Tally
 
-Counted from H1–H10 above (10 entries): **4 ✅ Held · 3 ❌ Wrong · 1 🟡 Wrong in size · 2 🔵 Open**.
+Counted from H1–H11 above (11 entries): **4 ✅ Held · 3 ❌ Wrong · 1 🟡 Wrong in size · 3 🔵 Open**.
