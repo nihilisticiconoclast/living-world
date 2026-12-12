@@ -98,6 +98,17 @@ Written 5 December 2026, before any AlphaEarth data has been exported or seen.
 
 ---
 
+## Phase 2: Act II coda, the rope (P2-15)
+
+### H10. Ten giants against five hundred saplings (Claude, P2-15)
+Written 12 December 2026, before computing any per-tree ranking or share from `static/data/wytham_trees.json` (H8 only checked the total and the > 53.1 cm split).
+**Expected:** the **10 largest live trees by woody volume hold more wood than the 500 smallest live trees combined**. Point guesses: top 10 ≈ **15%** of live woody volume (range 11–20%), smallest 500 ≈ **12%** (range 8–16%).
+**Why:** stem volume grows roughly with diameter to the power 2.5, and the plot has a long tail of thin understorey stems (hazel, sycamore and ash regrowth) under a few very large oaks and ash. If it holds, the rope plate can say so in words, with both numbers interpolated from the data.
+**Observed (12 December 2026, `npx vitest run src/lib/geo/rope.test.ts`, which prints the line):** `H10 top10=21.79% bottom500=8.25%` of 1,039.6 m³ live woody volume. The 10 largest trees hold more than two and a half times the wood of the 500 smallest; it takes the smallest **641** trees to match the top 10. The largest tree alone (tree 446, 127.4 cm across) holds 65.5 m³, 6.3% of the plot.
+**🟡 Wrong in size** — the claim held, and the bottom-500 share fell inside its range (8–16%, near the low end), but the top-10 share (21.8%) overshot my range of 11–20%. I underestimated how heavy the very largest oaks are: at the top end volume seems to rise faster than diameter to the power 2.5, probably because big crowns add a lot of branch wood (not tested here).
+
+---
+
 ## Tally
 
-Counted from H1–H9 above (9 entries): **4 ✅ Held · 3 ❌ Wrong · 0 🟡 Wrong in size · 2 🔵 Open**.
+Counted from H1–H10 above (10 entries): **4 ✅ Held · 3 ❌ Wrong · 1 🟡 Wrong in size · 2 🔵 Open**.
