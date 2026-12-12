@@ -4,9 +4,14 @@
 	interface Props {
 		id: string;
 		format?: (value: number | string) => string;
+		/**
+		 * Replaces the displayed unit with words a reader knows ("million hectares" for "Mha").
+		 * Text only: the number is always the claim's own value, never rescaled here.
+		 */
+		unit?: string;
 	}
 
-	let { id, format }: Props = $props();
+	let { id, format, unit }: Props = $props();
 
 	const NON_DISPLAY_UNITS = new Set(['date', 'text', 'rank', 'licence', 'constant', 'ratio']);
 
@@ -17,6 +22,9 @@
 				? entry.value.toLocaleString('en-GB')
 				: entry.value;
 
+		if (unit) {
+			return `${base} ${unit}`;
+		}
 		if (!entry.unit || NON_DISPLAY_UNITS.has(entry.unit)) {
 			return base;
 		}

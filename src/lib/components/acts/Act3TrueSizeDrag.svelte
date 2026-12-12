@@ -11,10 +11,8 @@
 	} from 'd3-geo';
 	// @ts-expect-error d3-geo-projection does not publish TypeScript definitions
 	import { geoWinkel3 } from 'd3-geo-projection';
-	import { feature, mesh } from 'topojson-client';
 	import type { Topology, GeometryCollection } from 'topojson-specification';
 	import type { Feature, FeatureCollection, Geometry, MultiPoint } from 'geojson';
-	import worldAtlas from 'world-atlas/countries-50m.json';
 	import Neatline from '../Neatline.svelte';
 	import ActHeader from '../ActHeader.svelte';
 	import { trackMobileOffset } from '../../scrolly/mobileOffset';
@@ -102,24 +100,48 @@
 			? fmtOne.format(localAreaScale(geoMercator(), LOSS_BRITAIN, earthRadiusKm))
 			: null;
 
-	// --- Base map geography from world-atlas (Natural Earth 1:50m) ---
+	// --- Base map geography from world-atlas (Natural Earth 1:50m), loaded on demand (P2-11) ---
+	// The atlas is about 260 KB gzipped, so it stays out of the first page load. It is fetched when
+	// Act III comes within one screen of the viewport, or on first interaction if that is sooner.
+	// Until then the plate shows its sea and graticule; if the fetch fails it says so.
 	type WorldObjects = {
 		countries: GeometryCollection<{ name?: string }>;
 		land: GeometryCollection;
 	};
-	const topology = worldAtlas as unknown as Topology<WorldObjects>;
-	const countriesFc = feature(topology, topology.objects.countries) as FeatureCollection<
-		Geometry,
-		{ name?: string }
-	>;
-	const landGeom = feature(topology, topology.objects.land) as unknown as GeoPermissibleObjects;
-	const countryBorders = mesh(
-		topology,
-		topology.objects.countries,
-		(a, b) => a !== b
-	) as unknown as GeoPermissibleObjects;
-	const ukFeature: Feature<Geometry> | null =
-		countriesFc.features.find((f) => String(f.id) === '826') ?? null;
+	type BaseMap = {
+		land: GeoPermissibleObjects;
+		borders: GeoPermissibleObjects;
+		uk: Feature<Geometry> | null;
+	};
+	let baseMap = $state<BaseMap | null>(null);
+	let baseMapFailed = $state(false);
+	let baseMapRequested = false;
+
+	function loadBaseMap(): void {
+		if (baseMapRequested) return;
+		baseMapRequested = true;
+		Promise.all([import('world-atlas/countries-50m.json'), import('topojson-client')])
+			.then(([atlas, { feature, mesh }]) => {
+				const topology = atlas.default as unknown as Topology<WorldObjects>;
+				const countries = feature(topology, topology.objects.countries) as FeatureCollection<
+					Geometry,
+					{ name?: string }
+				>;
+				baseMap = {
+					land: feature(topology, topology.objects.land) as unknown as GeoPermissibleObjects,
+					borders: mesh(
+						topology,
+						topology.objects.countries,
+						(a, b) => a !== b
+					) as unknown as GeoPermissibleObjects,
+					uk: countries.features.find((f) => String(f.id) === '826') ?? null
+				};
+			})
+			.catch((err: unknown) => {
+				console.error('Act III base map failed to load', err);
+				baseMapFailed = true;
+			});
+	}
 
 	const graticule30 = geoGraticule().step([30, 30])();
 
@@ -171,6 +193,7 @@
 
 	let svgEl: SVGSVGElement | undefined = $state();
 	let stepsContainer: HTMLElement | undefined = $state();
+	let sectionEl: HTMLElement | undefined = $state();
 	let animFrame: number | null = null;
 
 	function cancelAnim() {
@@ -374,10 +397,10 @@
 
 	// Dynamic SVG paths for base geography
 	const spherePath = $derived(pathGen({ type: 'Sphere' }) ?? '');
-	const landPath = $derived(pathGen(landGeom) ?? '');
-	const bordersPath = $derived(pathGen(countryBorders) ?? '');
+	const landPath = $derived(baseMap ? (pathGen(baseMap.land) ?? '') : '');
+	const bordersPath = $derived(baseMap ? (pathGen(baseMap.borders) ?? '') : '');
 	const graticulePath = $derived(pathGen(graticule30) ?? '');
-	const ukPath = $derived(ukFeature ? (pathGen(ukFeature) ?? '') : '');
+	const ukPath = $derived(baseMap?.uk ? (pathGen(baseMap.uk) ?? '') : '');
 
 	// Active moved footprints (recomputed rigidly on the sphere via moveTo)
 	const lossActiveFeature = $derived<FootprintFeature | null>(
@@ -572,8 +595,29 @@
 		const onResize = () => scroller?.resize();
 		window.addEventListener('resize', onResize);
 
+		// Fetch the base map once Act III is within one screen height, or on first interaction.
+		let mapObserver: IntersectionObserver | null = null;
+		if (sectionEl && typeof IntersectionObserver === 'function') {
+			mapObserver = new IntersectionObserver(
+				(entries) => {
+					if (entries.some((e) => e.isIntersecting)) {
+						mapObserver?.disconnect();
+						loadBaseMap();
+					}
+				},
+				{ rootMargin: '100% 0px' }
+			);
+			mapObserver.observe(sectionEl);
+		} else {
+			loadBaseMap();
+		}
+		const interactionEvents = ['pointerdown', 'focusin', 'keydown'] as const;
+		for (const ev of interactionEvents) sectionEl?.addEventListener(ev, loadBaseMap, { once: true });
+
 		return () => {
 			active = false;
+			mapObserver?.disconnect();
+			for (const ev of interactionEvents) sectionEl?.removeEventListener(ev, loadBaseMap);
 			stopOffset?.();
 			cancelAnim();
 			if (swapTimer !== null) clearTimeout(swapTimer);
@@ -587,6 +631,7 @@
 </script>
 
 <section
+	bind:this={sectionEl}
 	class="act3"
 	class:reduced-motion={reducedMotion}
 	aria-labelledby="act3-heading"
@@ -643,9 +688,13 @@
 						<path class="map-sea" d={spherePath} />
 
 						<g clip-path="url(#act3-sphere-clip)">
-							<path class="map-land" d={landPath} />
+							{#if landPath}
+								<path class="map-land" d={landPath} />
+							{/if}
 							<path class="map-graticule" d={graticulePath} />
-							<path class="map-borders" d={bordersPath} />
+							{#if bordersPath}
+								<path class="map-borders" d={bordersPath} />
+							{/if}
 							{#if ukPath}
 								<path class="map-uk" d={ukPath} />
 							{/if}
@@ -738,6 +787,17 @@
 								</text>
 							</g>
 						{/if}
+
+						{#if baseMapFailed}
+							<text
+								class="map-error"
+								x={VIEW_W / 2}
+								y={VIEW_H / 2}
+								text-anchor="middle"
+								dominant-baseline="middle"
+								role="status">Map could not load</text
+							>
+						{/if}
 					</svg>
 
 					<div class="cartouche" aria-live="polite" data-testid="act3-cartouche">
@@ -807,7 +867,10 @@
 			<section class="step-card" class:is-active={step === 0} data-step="0">
 				<p class="step-kicker"><b>01</b> · A year of loss</p>
 				<p>
-					In 2025 the tropics lost <Fig id="tropical-primary-loss-2025" /> of primary forest. Here
+					In 2025 the tropics lost <Fig
+						id="tropical-primary-loss-2025"
+						unit="million hectares"
+					/> of primary forest. Here
 					it is gathered into a single shape of the same area, set down in the Amazon.
 				</p>
 				<p class="step-note">
@@ -930,6 +993,12 @@
 
 	.map-sea {
 		fill: var(--map-sea-buff);
+	}
+
+	.map-error {
+		fill: var(--ink-walnut);
+		font-family: var(--font-serif);
+		font-size: 1.5rem;
 	}
 
 	.map-land {
