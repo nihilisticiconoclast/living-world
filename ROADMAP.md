@@ -92,7 +92,7 @@ These two Acts need the least data and are the most original, so they come first
 | P2-14 | Re-source `europe-forest-carbon`: "nearly 40 PgC" is in Besnard et al. 2026 (Biogeosciences 23, 5983), not Pan et al. Update the Gemini-owned source columns; Claude then verifies | Gemini | P1-03 | Row's source quotes the figure; Claude marks it |
 | ◐ P2-08 | Visual quality check of Acts II and III: desktop and mobile screenshots against DESIGN.md; list violations as surgical edits. **Gemini's audit on #37 covered most of it; Claude applied the fixes in #37** (contrast: accents unmapped from the house palette, LW-12; mobile biome labels; overlay positions; sunlight from the sun, not the radar satellite; image edge; no timed auto-tour; mobile doodle). Remaining: mobile stages (P2-13) | Claude | P2-03, P2-06 | Zero banned-list violations |
 | P2-09 | Apply the fixes from the P2-08 review | Gemini | P2-08 | Claude re-checks and passes |
-| P2-10 | Accessibility pass: alt text and ARIA labels for every figure, from the wording Claude supplies | Mistral | P2-08 | Every SVG and interactive control has the specified label |
+| ☑ P2-10 | Accessibility pass: alt text and ARIA labels for every figure. **Reassigned to Claude (12 Dec):** an axe-core audit (`scripts/a11y_axe.py`, WCAG 2.2 AA + best practice) found 4 issues on `main`, each a one-line fix across 4 files: smaller than the brief Mistral would have needed. Fixed; 0 violations at 1440 and 375 px | Claude | P2-08 | `python3 -I scripts/a11y_axe.py …` exits 0 (and 1 on the old `main`) |
 
 ---
 

@@ -616,7 +616,7 @@
 						class:is-dragging={draggingId !== null}
 						class:is-fading={mapFading}
 						viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
-						role="img"
+						role="group"
 						aria-labelledby="act3-svg-title act3-svg-desc"
 						onpointermove={handlePointerMove}
 						onpointerup={handlePointerUp}
