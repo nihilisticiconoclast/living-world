@@ -123,3 +123,16 @@ The P0-09 done-when ("the placeholder loads") passed honestly three times while 
 ### LW-12. A house style's accents aren't data colours
 
 29 November 2026. Mapping DESIGN.md's accent tokens onto cuddly-lamp's (moss → teal, sienna → red, radar → amber) made every component "on brand" in one file, and broke contrast in three places: on the house paper #EDE7D3, teal text measured 3.80:1, red 4.16:1, amber marks 2.04:1 (Gemini's audit on #37, recomputed). It also turned Act II's buses and trees steel-blue under a painted green forest. The house layer now carries paper, ink, type, hard edges, the mark and the one red action; data and text keep DESIGN.md's accents (7.42, 6.27, 4.07:1). Taken forward: map identity, not semantics, and run the contrast numbers before adopting another palette's accents.
+
+### LW-13. A reactive proxy over a map is a slow map
+
+12 December 2026 (P2-16). Act III kept its parsed world map in Svelte 5 `$state`, which wraps objects in a deep proxy. `geoPath` reads every coordinate, so every read went through a proxy trap. At 4× CPU throttle, scrolling to the rope plate cost a **2,297 ms** long task, and each projection swap cost 600–1,100 ms.
+
+Changing that one declaration to `$state.raw` cut the worst rope-phase task to **732 ms** on its own. Adding the planned fixes (clip to the view, `digits(1)`, a 1:110m world tier) brought it to **338 ms**, and every Act III swap is now under 410 ms.
+
+Nobody had suspected the proxy. It only showed up because the long-task script timed each phase separately, and the 50m import itself took 76 ms while the swap that used it took 1.8 s.
+
+**Rule:** large immutable data (geometry, tables, tree lists) goes in `$state.raw`, or in a plain `let` if it never changes. Reactivity belongs on the reference, not on the coordinates.
+
+**Second lesson from the same PR:** clipping a projection (`clipExtent`) also clips the probe that `localAreaScale` measures, so an off-screen probe has zero area and the component throws. Keep measurement projections unclipped and clip only the one you draw with. No unit test caught this; the perf script did, because Act III disappeared halfway through its run.
+
