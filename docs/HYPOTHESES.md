@@ -32,11 +32,13 @@ Written 29 November 2026, before P1-01 (listing the claims) and P1-02 (finding s
 **Note added in P1-01 (before any sourcing):** classified strictly, only **3** page claims are dated after June 2026, plus **6** `unknown`. The Firefox claim was left out as engineering, not page content. With n = 3–9, this prediction can only be scored coarsely; most of the brief's "2026" material falls in January–June 2026.
 **Observed so far (P1-03, 29 November 2026; `python3 -I pipeline/qa/p1_03_report.py`):** strictly after-cutoff, n = 3: 2 verified, 0 failed, 1 open (`biomass-l2b-release`). Including `unknown`, n = 9: 7 verified, 0 failed, 2 open. The threshold can now be reached only if every open row fails (1/3 or 2/9).
 **Scored (5 December 2026, same script):** strictly after-cutoff, n = 3: 3 verified, 0 failed (0%). Including `unknown`, n = 9: 8 verified, 0 failed, 1 open (`europe-forest-carbon`, a wrong citation, not a wrong figure); even if it failed, 1/9 = 11%.
+**Final (18 December 2026, P2-14, same script):** including `unknown`, n = 9: 9 verified, 0 failed (0%). `europe-forest-carbon` was re-sourced to Besnard et al. 2026, whose abstract states it word for word.
 **❌ Wrong.** The 2026 material was more reliable than the older bus specs; the errors were in old reference figures, not recent ones.
 
 ### H3. Older peer-reviewed figures will mostly hold
 **Expected:** claims sourced to papers published before 2025 (Calders et al. 2022 Wytham Woods, Pan et al. 2024, Segel & Heer 2010) verify at ≥ 80%, mostly as `yes` or `partial` with rounding.
 **Observed (P1-03, 29 November 2026; `python3 -I pipeline/qa/p1_03_report.py`):** 23 rows cite six pre-2025 papers. 22 verified, 0 failed, 1 open (`europe-forest-carbon`, whose figure turned out to come from a 2026 paper, not Pan et al.). Even if that row fails, the rate is 22/23 = 96%.
+**Final (18 December 2026, P2-14):** that row now cites Besnard et al. 2026, so it leaves this group: 22 rows, 22 verified (100%). Its `match` changed from `partial` (against Pan et al.) to `yes` (against Besnard et al.), so the H6 cross-tab moves by one row: `partial` → verified 9, `yes` → verified 58.
 **✅ Held.**
 
 ### H4. At least one claim will use the wrong measure

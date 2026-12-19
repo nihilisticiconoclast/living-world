@@ -551,6 +551,18 @@
     "unit": "date",
     "value": "30 June 2027"
   },
+  "europe-forest-carbon": {
+    "act": "II",
+    "measure": "carbon stock (pools unspecified)",
+    "source": {
+      "locator": "Abstract, first sentence (published version, 31 Aug 2026)",
+      "title": "Natural disturbances from bark beetle outbreaks and windthrow increasingly affect Europe's most mature and carbon-rich forests",
+      "url": "https://doi.org/10.5194/bg-23-5983-2026"
+    },
+    "text": "Europe's forests store nearly 40 Pg C",
+    "unit": "Pg C",
+    "value": "~40"
+  },
   "europe-harvest-share-of-losses": {
     "act": "II",
     "measure": "share of biomass loss",
