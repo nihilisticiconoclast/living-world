@@ -10,13 +10,14 @@
 	import type { Topology, GeometryCollection } from 'topojson-specification';
 	import type { FeatureCollection, Geometry } from 'geojson';
 	import Fig from '../Fig.svelte';
-	import { claim, num } from '../../data/claims.ts';
+	import { claim, claimYear, num } from '../../data/claims.ts';
 	import sources from '../../data/sources.json';
 	import {
 		EU27,
 		buildPledge,
 		europeanEU,
 		logRadii,
+		nearEurope,
 		parseCounts,
 		treesPath,
 		type PledgeModel
@@ -37,6 +38,9 @@
 	const sink2010 = num('eu-sink-2010');
 	const sinkTarget = num('eu-sink-2030-target');
 	const sinkBaU = num('eu-sink-2030-projected');
+	// Years from the verified claims' sentences (rule 12: no typed years).
+	const yearThen = claimYear('eu-sink-2010');
+	const yearTarget = claimYear('eu-sink-2030-target');
 	const sinkReady = sink2010 !== null && sinkTarget !== null && sinkBaU !== null;
 	const [r2010, rTarget, rBaU] = sinkReady
 		? logRadii([sink2010!, sinkTarget!, sinkBaU!], 112)
@@ -128,7 +132,7 @@
 			).digits(1);
 			const neighbours = {
 				type: 'FeatureCollection' as const,
-				features: countries.features.filter((f) => !(String(f.id) in EU27))
+				features: nearEurope(countries.features.filter((f) => !(String(f.id) in EU27)))
 			};
 			landPath = draw(neighbours as unknown as GeoPermissibleObjects) ?? '';
 			euPath = draw(eu as unknown as GeoPermissibleObjects) ?? '';
@@ -276,7 +280,7 @@
 					<h3>The forest carbon sink, as cut logs</h3>
 					<svg viewBox="0 0 560 300" role="img" aria-labelledby="sink-title">
 						<title id="sink-title">
-							EU forest carbon sink: {sink2010} in 2010; 2030 target {sinkTarget}; projected {sinkBaU}
+							EU forest carbon sink: {sink2010} in {yearThen}; {yearTarget} target {sinkTarget}; projected {sinkBaU}
 							on the current course; million tonnes of CO2 equivalent a year
 						</title>
 						<defs>
@@ -312,14 +316,14 @@
 						<path class="arrow-head" d={`M${410 - rTarget - 12} 140 l-9 -5 v10 z`} />
 					</svg>
 					<div class="sink-labels">
-						<p><b>2010</b><Fig id="eu-sink-2010" unit="Mt CO₂e a year" /></p>
+						<p><b>{yearThen}</b><Fig id="eu-sink-2010" unit="Mt CO₂e a year" /></p>
 						<p>
-							<b>2030</b>target <Fig id="eu-sink-2030-target" unit="Mt" /> (dashed ring); on the current
+							<b>{yearTarget}</b>target <Fig id="eu-sink-2030-target" unit="Mt" /> (dashed ring); on the current
 							course <Fig id="eu-sink-2030-projected" unit="Mt" />
 						</p>
 					</div>
 					<p class="sink-note">
-						A fall of <b>{declinePct}%</b> from 2010, and <b>{shortPct}%</b> short of the target (hatched).
+						A fall of <b>{declinePct}%</b> from {yearThen}, and <b>{shortPct}%</b> short of the target (hatched).
 						Log areas are proportional to the sink.
 					</p>
 				</div>

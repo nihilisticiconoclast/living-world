@@ -12,7 +12,7 @@ export type Claim = {
 	source: ClaimSource;
 };
 
-export type SourcesMap = Record<string, Omit<Claim, 'id'> & { id?: string }>;
+export type SourcesMap = Record<string, Omit<Claim, 'id'> & { id?: string; text?: string }>;
 
 const sourceModules = import.meta.glob('./sources.json', {
 	eager: true,
@@ -54,6 +54,23 @@ export function claim(id: string, sources: SourcesMap = defaultSources): Claim |
 		measure: entry.measure,
 		source: entry.source
 	};
+}
+
+/**
+ * Years named in a verified claim's own sentence, in order ("Bunce (1968) allometric equations…"
+ * → [1968]). For on-page text that names the year a figure belongs to, so the year is
+ * interpolated from the verified row rather than typed (CLAUDE.md rule 12). Null if unverified.
+ */
+export function claimYears(id: string, sources: SourcesMap = defaultSources): number[] | null {
+	const entry = sources[id];
+	if (!entry) return null;
+	return [...String(entry.text ?? '').matchAll(/\b(1[89]\d{2}|20\d{2})\b/g)].map((m) => Number(m[1]));
+}
+
+/** The first year named in a verified claim's sentence, as text; 'TODO(source)' if none. */
+export function claimYear(id: string, sources: SourcesMap = defaultSources): string {
+	const years = claimYears(id, sources);
+	return years && years.length ? String(years[0]) : 'TODO(source)';
 }
 
 /** Numeric value of a verified claim, or null. Throws if the claim exists but isn't numeric. */
