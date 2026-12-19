@@ -3,6 +3,7 @@
 	import Act2BusScale from '#lib/components/acts/Act2BusScale.svelte';
 	import Act3TrueSizeDrag from '#lib/components/acts/Act3TrueSizeDrag.svelte';
 	import Act2Rope from '#lib/components/acts/Act2Rope.svelte';
+	import Act2Pledge from '#lib/components/acts/Act2Pledge.svelte';
 	import Fig from '#lib/components/Fig.svelte';
 	import { onMount } from 'svelte';
 
@@ -160,6 +161,10 @@
 
 <section class="act-wrap">
 	<Act2Rope />
+</section>
+
+<section class="act-wrap">
+	<Act2Pledge />
 </section>
 
 <section class="act-wrap">
