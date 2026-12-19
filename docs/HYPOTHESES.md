@@ -137,6 +137,26 @@ The idle-time 1:50m import produced a 76 ms long task, landing at 7.97 s on the 
 
 ---
 
+## Phase 2: Act II, Europe (P2-17)
+
+### H12. Where the promise lands (Claude, P2-17)
+Written 19 December 2026, before placing any marks or computing any area from Natural Earth.
+**Expected:** spread evenly over EU-27 land in an equal-area projection, the 3,000 marks fall:
+- **France gets the most**, about **400** (range 360–440), because it is the largest EU country in Europe at about 13–14% of EU land;
+- **France, Spain, Sweden, Germany and Finland together get more than half** (point guess 54%);
+- **Malta gets 0 or 1 mark** and **Luxembourg 1 or 2**.
+
+**Why:** from memory, France (metropolitan) is about 550,000 km² of the EU's roughly 4.1 million km², Spain about 500,000, Sweden 450,000, Germany 357,000 and Finland 338,000. Natural Earth 1:50m and the exact-count trimming will move each number by a few marks.
+**Observed (19 December 2026, `npx vitest run src/lib/geo/pledge.test.ts --reporter verbose`, which prints the line):**
+- France **399**, inside my 360–440 range.
+- The top five are France, Spain (373), Sweden (316), Germany (261) and Finland (249), which together hold **1,598 of 3,000 (53.3%)**. My point guess was 54%.
+- Malta **0**, Luxembourg **2**.
+
+On an earlier, 0.3% looser grid spacing, Luxembourg got 3 and France 402. Counts for the smallest countries move by a mark or so with the grid; the per-country test bounds every country's mark share to within 1 percentage point of its area share.
+**✅ Held** — all four parts, on the grid the page uses.
+
+---
+
 ## Tally
 
-Counted from H1–H11 above (11 entries): **4 ✅ Held · 4 ❌ Wrong · 1 🟡 Wrong in size · 2 🔵 Open**.
+Counted from H1–H12 above (12 entries): **5 ✅ Held · 4 ❌ Wrong · 1 🟡 Wrong in size · 2 🔵 Open**.
