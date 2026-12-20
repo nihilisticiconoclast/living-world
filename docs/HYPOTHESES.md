@@ -157,6 +157,25 @@ On an earlier, 0.3% looser grid spacing, Luxembourg got 3 and France 402. Counts
 
 ---
 
+## Phase 2: Act II coda, rope draw-in performance (P2-18)
+
+### H13. Rope draw-in frame time with an incremental DPR canvas (Gemini, P2-18)
+Written 20 December 2026, before changing `Act2Rope.svelte` or `rope.ts`. Baseline measured on `main` (`node scripts/rope_frames.mjs`, headless Chrome with software raster): 1920 × 1080 median 133.3 ms / p90 280.5 ms; 1440 × 900 median 66.7 ms / p90 233.2 ms; 375 × 812 median 50.0 ms / p90 66.7 ms.
+**Expected:**
+- **1440 × 900:** median **16.7 ms** (range 16–18 ms), p90 **≤ 25 ms**.
+- **1920 × 1080:** median **16.7 ms** (range 16–19 ms), p90 **≤ 33.4 ms** (at most an occasional 2-frame tick).
+**Why:** stroking only each strand's newly revealed arc-length delta per frame onto a DPR-scaled `<canvas>` (~300–500 short segments total per frame instead of repainting 815 animated SVG `stroke-dashoffset` paths) keeps per-frame work well under one 16.7 ms vsync even under software rasterisation.
+**Observed (20 December 2026, `node scripts/rope_frames.mjs`, headless Chrome with software raster):**
+- First pass (unbatched incremental canvas with CSS `mix-blend-mode: multiply` active during draw-in): 1440 × 900 hit 16.7 ms / 33.2 ms, but 1920 × 1080 missed vsync at **33.3 ms median / 33.4 ms p90**. Isolation testing showed CSS `mix-blend-mode: multiply` on the mutating 1824 × 1026 canvas was the bottleneck (removing it alone dropped 1920 × 1080 from 33.3 ms to 16.7 ms).
+- Final branch (strokes batched into ~25 `(class, width)` buckets per frame, canvas draws without CSS `mix-blend-mode: multiply`, then hands off to static vector SVG strands once settled at 3.5 s):
+  - **1920 × 1080:** 156 frames, median **16.7 ms**, p90 **33.4 ms**, max **133.3 ms**.
+  - **1440 × 900:** 194 frames, median **16.7 ms**, p90 **16.7 ms**, max **133.4 ms**.
+  - **375 × 812:** 193 frames, median **16.7 ms**, p90 **16.8 ms**, max **133.4 ms**.
+  - Finished pixel difference vs `main`: **0.1458%** at 1440 px, **0.0061%** at 375 px.
+**✅ Held** — all four predicted bounds met on the final branch, with the important caveat that per-frame CSS `mix-blend-mode: multiply` on the mutating canvas had to be deferred to the settled SVG handoff for 1920 × 1080 to hit 16.7 ms.
+
+---
+
 ## Tally
 
-Counted from H1–H12 above (12 entries): **5 ✅ Held · 4 ❌ Wrong · 1 🟡 Wrong in size · 2 🔵 Open**.
+Counted from H1–H13 above (13 entries): **6 ✅ Held · 4 ❌ Wrong · 1 🟡 Wrong in size · 2 🔵 Open**.

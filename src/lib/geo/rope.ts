@@ -33,6 +33,10 @@ export type Strand = {
 	width: number;
 	/** SVG path from the tree to its cut face. */
 	d: string;
+	/** Flattened polyline [x0, y0, x1, y1, …] along the strand (cubic Bézier + rope points). */
+	points: Float32Array;
+	/** Cumulative arc length at each vertex in `points`, from 0 to total length. */
+	cumLen: Float32Array;
 	/** Tree position on the drawn plot. */
 	plot: Pt;
 	/** Dot on the cut face, with its radii (ellipse: the face is seen at an angle). */
@@ -281,8 +285,28 @@ export function buildRope(
 		const entryV = sp.centreV + across(offAll, 0);
 		const E = sp.toScreen(sp.gatherU, entryV);
 		const C2 = sp.toScreen(sp.gatherU - sp.reach, entryV);
-		const pts: string[] = [];
-		for (let u = sp.gatherU + STEP; u <= sp.faceU + 1e-9; u += STEP) {
+		const BEZIER_STEPS = 16;
+		const ropeSteps = Math.floor((sp.faceU - sp.gatherU + 1e-9) / STEP);
+		const nPts = 1 + BEZIER_STEPS + ropeSteps;
+		const points = new Float32Array(nPts * 2);
+		const cumLen = new Float32Array(nPts);
+		points[0] = P[0];
+		points[1] = P[1];
+		let idx = 1;
+		for (let k = 1; k <= BEZIER_STEPS; k++) {
+			const tt = k / BEZIER_STEPS;
+			const uu = 1 - tt;
+			const uu2 = uu * uu;
+			const tt2 = tt * tt;
+			points[idx * 2] =
+				uu2 * uu * P[0] + 3 * uu2 * tt * C1[0] + 3 * uu * tt2 * C2[0] + tt2 * tt * E[0];
+			points[idx * 2 + 1] =
+				uu2 * uu * P[1] + 3 * uu2 * tt * C1[1] + 3 * uu * tt2 * C2[1] + tt2 * tt * E[1];
+			idx++;
+		}
+		const pts: string[] = new Array(ropeSteps);
+		for (let k = 0; k < ropeSteps; k++) {
+			const u = sp.gatherU + (k + 1) * STEP;
 			const a = alpha(u);
 			let v: number;
 			if (u <= sp.splitU) {
@@ -294,7 +318,16 @@ export function buildRope(
 				v = centre + (1 - b) * across(offAll, a) + b * across(offG, a);
 			}
 			const [x, y] = sp.toScreen(u, v);
-			pts.push(`${f1(x)} ${f1(y)}`);
+			pts[k] = `${f1(x)} ${f1(y)}`;
+			points[idx * 2] = x;
+			points[idx * 2 + 1] = y;
+			idx++;
+		}
+		cumLen[0] = 0;
+		for (let k = 1; k < nPts; k++) {
+			const dx = points[k * 2] - points[(k - 1) * 2];
+			const dy = points[k * 2 + 1] - points[(k - 1) * 2 + 1];
+			cumLen[k] = cumLen[k - 1] + Math.sqrt(dx * dx + dy * dy);
 		}
 		const aEnd = alpha(sp.faceU);
 		const faceCentre = sp.faceV[group];
@@ -315,6 +348,8 @@ export function buildRope(
 			cls: diameterClass(t.dbh_cm, opts.threshold),
 			width: Math.max(MIN_STROKE, STRAND_FILL * 2 * r),
 			d,
+			points,
+			cumLen,
 			plot: P,
 			face: { cx: fcx, cy: fcy, rx, ry },
 			delay: dMax > dMin ? (dists[i] - dMin) / (dMax - dMin) : 0
