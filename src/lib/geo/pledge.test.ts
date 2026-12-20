@@ -6,7 +6,10 @@ import type { FeatureCollection, Geometry } from 'geojson';
 import {
 	EU27,
 	EUROPE_BOX,
+	bandEdges,
 	buildPledge,
+	insideBanded,
+	insideRing,
 	europeanEU,
 	logRadii,
 	parseCounts,
@@ -133,5 +136,24 @@ describe('H12: where the promise lands (docs/HYPOTHESES.md)', () => {
 			`H12 ${rows.map(([c, n]) => `${c}=${n}`).join(' ')} | top5=${top5} (${((100 * top5) / COUNT).toFixed(1)}%) | Malta=${model.byCountry.Malta ?? 0} Luxembourg=${model.byCountry.Luxembourg ?? 0} | passes=${model.passes} placedBeforeTrim>=3000`
 		);
 		expect(rows.length).toBeGreaterThan(20);
+	});
+});
+
+describe('banded point-in-polygon (P5-01 speed-up)', () => {
+	it('agrees with the plain even-odd test on 20,000 random points over France and Italy', () => {
+		const pick = rng(99);
+		const rings = eu.features
+			.filter((f) => f.properties.name === 'France' || f.properties.name === 'Italy')
+			.flatMap((f) => f.geometry.coordinates.map((p) => p[0].map((c) => model.projection(c as [number, number]) as [number, number])));
+		let checked = 0;
+		for (const ring of rings) {
+			const bands = bandEdges(ring);
+			for (let k = 0; k < 20000 / rings.length; k++) {
+				const p: [number, number] = [pick() * 1000, pick() * 940];
+				expect(insideBanded(p, bands)).toBe(insideRing(p, ring));
+				checked++;
+			}
+		}
+		expect(checked).toBeGreaterThan(19000);
 	});
 });

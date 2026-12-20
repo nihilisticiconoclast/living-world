@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { claim, num, parseClaimNumber, type SourcesMap } from './claims';
+import { claim, claimYear, claimYears, num, parseClaimNumber, type SourcesMap } from './claims';
 
 const FIXTURE_SOURCES: SourcesMap = {
 	'numeric-plain': {
@@ -105,5 +105,22 @@ describe('claims helper with fixture map', () => {
 		expect(() => num('dimensions-claim', FIXTURE_SOURCES)).toThrow(/not numeric/);
 		expect(() => num('uncertainty-claim', FIXTURE_SOURCES)).toThrow(/not numeric/);
 		expect(() => parseClaimNumber(Number.NaN)).toThrow(/non-finite/);
+	});
+});
+
+describe('claimYears / claimYear (P5-05: years on the page come from verified rows)', () => {
+	it('reads the years named in each claim the page labels by year', () => {
+		expect(claimYears('tropical-primary-loss-2025')).toEqual([2025]);
+		expect(claimYears('wytham-agb-allometric')).toEqual([1968]);
+		expect(claimYears('eu-sink-2010')).toEqual([2010]);
+		expect(claimYears('eu-sink-2030-target')).toEqual([2030]);
+		expect(claimYears('eu-sink-2030-projected')).toEqual([2030]);
+	});
+
+	it('does not read an EU-27 style count as a year, and is null or TODO when unverified', () => {
+		expect(claimYears('eu-sink-2010')).not.toContain(27);
+		expect(claimYears('no-such-claim')).toBeNull();
+		expect(claimYear('no-such-claim')).toBe('TODO(source)');
+		expect(claimYear('tropical-primary-loss-2025')).toBe('2025');
 	});
 });

@@ -17,7 +17,10 @@
 	import ActHeader from '../ActHeader.svelte';
 	import { trackMobileOffset } from '../../scrolly/mobileOffset';
 	import Fig from '../Fig.svelte';
-	import { claim, num } from '../../data/claims.ts';
+	import { claim, claimYear, num } from '../../data/claims.ts';
+
+	// The loss year, from the verified claim's sentence (rule 12: no typed years).
+	const lossYear = claimYear('tropical-primary-loss-2025');
 	import {
 		disc,
 		localAreaScale,
@@ -485,7 +488,7 @@
 		selectedId === 'biomass-scene' && showScene ? sceneCenter : lossCenter
 	);
 	const selectedLabel = $derived(
-		selectedId === 'biomass-scene' && showScene ? 'Biomass radar scene' : '2025 tropical primary loss'
+		selectedId === 'biomass-scene' && showScene ? 'Biomass radar scene' : `${lossYear} tropical primary loss`
 	);
 
 	const cartoucheTrueArea = $derived(
@@ -735,10 +738,10 @@
 						onpointercancel={handlePointerUp}
 					>
 						<title id="act3-svg-title">
-							True-area footprints of 2025 tropical primary forest loss and one Biomass radar scene dragged onto Britain
+							True-area footprints of {lossYear} tropical primary forest loss and one Biomass radar scene dragged onto Britain
 						</title>
 						<desc id="act3-svg-desc">
-							Interactive world map comparing 2025 tropical primary forest loss and a Biomass radar scene against Britain across Equal Earth, Winkel Tripel, and Mercator projections. Moving a footprint rotates it rigidly on the sphere so its true area never changes while Mercator visually inflates high latitudes.
+							Interactive world map comparing {lossYear} tropical primary forest loss and a Biomass radar scene against Britain across Equal Earth, Winkel Tripel, and Mercator projections. Moving a footprint rotates it rigidly on the sphere so its true area never changes while Mercator visually inflates high latitudes.
 						</desc>
 
 						<defs>
@@ -779,7 +782,7 @@
 									d={lossActivePath}
 									tabindex={showControls ? 0 : -1}
 									role="button"
-									aria-label={`2025 tropical primary forest loss footprint at ${formatCoord(lossCenter)}. Use arrow keys to move by 1 degree, Shift plus arrows for 5 degrees, or Enter to jump to Britain.`}
+									aria-label={`${lossYear} tropical primary forest loss footprint at ${formatCoord(lossCenter)}. Use arrow keys to move by 1 degree, Shift plus arrows for 5 degrees, or Enter to jump to Britain.`}
 									onpointerdown={(ev) => handlePointerDown('loss-2025', ev)}
 									onkeydown={(ev) => handleKeyDown('loss-2025', ev)}
 									onfocus={() => (selectedId = 'loss-2025')}
@@ -820,7 +823,7 @@
 									y2={lossScreen[1] - 62}
 								/>
 								<text class="callout-text" x={lossScreen[0] + 76} y={lossScreen[1] - 74}>
-									<tspan x={lossScreen[0] + 76} dy="0">All of 2025's tropical primary</tspan>
+									<tspan x={lossScreen[0] + 76} dy="0">All of {lossYear}'s tropical primary</tspan>
 									<tspan x={lossScreen[0] + 76} dy="17">forest loss, in one shape</tspan>
 								</text>
 							</g>
@@ -929,14 +932,14 @@
 			<section class="step-card" class:is-active={step === 0} data-step="0">
 				<p class="step-kicker"><b>01</b> · A year of loss</p>
 				<p>
-					In 2025 the tropics lost <Fig
+					In {lossYear} the tropics lost <Fig
 						id="tropical-primary-loss-2025"
 						unit="million hectares"
 					/> of primary forest. Here
 					it is gathered into a single shape of the same area, set down in the Amazon.
 				</p>
 				<p class="step-note">
-					Same area as 2025's tropical primary forest loss. Shape and position illustrative.
+					Same area as {lossYear}'s tropical primary forest loss. Shape and position illustrative.
 				</p>
 				{#if !reducedMotion}
 					<p class="scroll-hint" aria-hidden="true">Scroll to carry it home</p>

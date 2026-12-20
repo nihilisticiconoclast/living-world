@@ -113,7 +113,52 @@ export function laea(): GeoProjection {
 	return geoAzimuthalEqualArea().rotate([-10, -52]);
 }
 
-type PlanarPoly = { rings: Pt[][]; bbox: [number, number, number, number] };
+/** Outline tolerance for the placement test, viewBox units (about 1/12 of the mark spacing). */
+export const THIN_TOL = 1;
+
+/** Height of the horizontal bands edges are filed under, viewBox units. */
+const BAND = 6;
+
+/**
+ * A projected polygon with each ring's edges filed by horizontal band, so a point-in-polygon
+ * test only looks at the few edges that cross the point's row (P5-01: 90 ms → a few ms).
+ */
+type PlanarPoly = {
+	rings: Pt[][];
+	bbox: [number, number, number, number];
+	bands: Map<number, number[]>[];
+};
+
+export function bandEdges(ring: Pt[]): Map<number, number[]> {
+	const bands = new Map<number, number[]>();
+	for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+		const [xi, yi] = ring[i];
+		const [xj, yj] = ring[j];
+		if (yi === yj) continue;
+		const b0 = Math.floor(Math.min(yi, yj) / BAND);
+		const b1 = Math.floor(Math.max(yi, yj) / BAND);
+		for (let b = b0; b <= b1; b++) {
+			let list = bands.get(b);
+			if (!list) bands.set(b, (list = []));
+			list.push(xi, yi, xj, yj);
+		}
+	}
+	return bands;
+}
+
+export function insideBanded([x, y]: Pt, bands: Map<number, number[]>): boolean {
+	const e = bands.get(Math.floor(y / BAND));
+	if (!e) return false;
+	let c = false;
+	for (let k = 0; k < e.length; k += 4) {
+		const xi = e[k];
+		const yi = e[k + 1];
+		const xj = e[k + 2];
+		const yj = e[k + 3];
+		if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c;
+	}
+	return c;
+}
 
 function shoelace(ring: Pt[]): number {
 	let a = 0;
@@ -123,7 +168,29 @@ function shoelace(ring: Pt[]): number {
 	return a / 2;
 }
 
-function insideRing([x, y]: Pt, ring: Pt[]): boolean {
+/**
+ * Drop vertices closer than `tol` viewBox units to the last one kept. Natural Earth 1:50m has
+ * many vertices per drawn pixel here; the placement test only needs the outline to within
+ * a fraction of the mark spacing, and this cuts its cost several times over (P5-01).
+ */
+export function thinRing(ring: Pt[], tol: number): Pt[] {
+	if (ring.length <= 4) return ring;
+	const out: Pt[] = [ring[0]];
+	let [lx, ly] = ring[0];
+	for (let i = 1; i < ring.length - 1; i++) {
+		const [x, y] = ring[i];
+		if (Math.abs(x - lx) + Math.abs(y - ly) >= tol) {
+			out.push(ring[i]);
+			lx = x;
+			ly = y;
+		}
+	}
+	out.push(ring[ring.length - 1]);
+	return out.length >= 4 ? out : ring;
+}
+
+/** Plain even-odd point-in-ring test; the banded version must agree with it (tested). */
+export function insideRing([x, y]: Pt, ring: Pt[]): boolean {
 	let c = false;
 	for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
 		const [xi, yi] = ring[i];
@@ -136,8 +203,8 @@ function insideRing([x, y]: Pt, ring: Pt[]): boolean {
 function insidePoly(p: Pt, poly: PlanarPoly): boolean {
 	const [x0, y0, x1, y1] = poly.bbox;
 	if (p[0] < x0 || p[0] > x1 || p[1] < y0 || p[1] > y1) return false;
-	if (!insideRing(p, poly.rings[0])) return false;
-	for (let k = 1; k < poly.rings.length; k++) if (insideRing(p, poly.rings[k])) return false;
+	if (!insideBanded(p, poly.bands[0])) return false;
+	for (let k = 1; k < poly.bands.length; k++) if (insideBanded(p, poly.bands[k])) return false;
 	return true;
 }
 
@@ -180,19 +247,21 @@ export function buildPledge(
 	const areaByCountry: Record<string, number> = {};
 	for (const f of eu.features) {
 		for (const p of f.geometry.coordinates) {
-			const rings = p.map((ring) => ring.map((c) => projection(c as [number, number]) as Pt));
+			const full = p.map((ring) => ring.map((c) => projection(c as [number, number]) as Pt));
+			const rings = full.map((r) => thinRing(r, THIN_TOL));
 			const xs = rings[0].map((q) => q[0]);
 			const ys = rings[0].map((q) => q[1]);
 			polys.push({
 				country: f.properties.name,
 				poly: {
 					rings,
-					bbox: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]
+					bbox: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)],
+					bands: rings.map(bandEdges)
 				}
 			});
 			const a =
-				Math.abs(shoelace(rings[0])) -
-				rings.slice(1).reduce((s, r) => s + Math.abs(shoelace(r)), 0);
+				Math.abs(shoelace(full[0])) -
+				full.slice(1).reduce((s, r) => s + Math.abs(shoelace(r)), 0);
 			area += a;
 			areaByCountry[f.properties.name] = (areaByCountry[f.properties.name] ?? 0) + a;
 		}
@@ -246,6 +315,25 @@ export function buildPledge(
 export function logRadii(values: number[], rMax: number): number[] {
 	const max = Math.max(...values);
 	return values.map((v) => rMax * Math.sqrt(v / max));
+}
+
+/**
+ * Countries worth drawing behind the EU: those with any vertex inside a box a little wider than
+ * Europe. Saves projecting and clipping the whole world's outlines (P5-01).
+ */
+export function nearEurope<T extends { geometry: Geometry | null }>(features: T[]): T[] {
+	const box = { lonMin: -35, lonMax: 60, latMin: 25, latMax: 78 };
+	const near = (coords: unknown): boolean => {
+		if (typeof (coords as number[])[0] === 'number') {
+			const [lon, lat] = coords as number[];
+			return lon >= box.lonMin && lon <= box.lonMax && lat >= box.latMin && lat <= box.latMax;
+		}
+		return (coords as unknown[]).some(near);
+	};
+	return features.filter((f) => {
+		const g = f.geometry as Polygon | MultiPolygon | null;
+		return !!g && 'coordinates' in g && near(g.coordinates);
+	});
 }
 
 /** One SVG path drawing a small tree at every given point (used for the 3,000 ghost marks). */

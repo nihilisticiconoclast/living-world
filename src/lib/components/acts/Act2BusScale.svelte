@@ -6,7 +6,10 @@
 	import { trackMobileOffset } from '../../scrolly/mobileOffset';
 	import Fig from '../Fig.svelte';
 	import BusGlyph from '../BusGlyph.svelte';
-	import { claim, num } from '../../data/claims.ts';
+	import { claim, claimYear, num } from '../../data/claims.ts';
+
+	// Year of the Bunce equations, from the verified claim's sentence (rule 12: no typed years).
+	const bunceYear = claimYear('wytham-agb-allometric');
 
 	interface WythamTree {
 		tree_id: string;
@@ -297,7 +300,7 @@
 
 	const svgTitleText = $derived.by(() => {
 		if (busesAllometricText && busesTlsText) {
-			return `One hectare of Wytham Woods holds the weight of ${busesTlsText} London buses, compared with ${busesAllometricText} predicted by 1968 formulas`;
+			return `One hectare of Wytham Woods holds the weight of ${busesTlsText} London buses, compared with ${busesAllometricText} predicted by ${bunceYear} formulas`;
 		}
 		return 'One hectare of Wytham Woods compared by allometric formulas, terrestrial laser scanning, and individual tree diameters';
 	});
@@ -313,7 +316,7 @@
 		}
 		if (busesAllometricText && busesTlsText && busesExtraText) {
 			parts.push(
-				`Step 2 parks ${busesAllometricText} ghost New Routemaster buses for the 1968 allometric estimate; Step 3 fills ${busesTlsText} solid buses for laser scanning, highlighting the ${busesExtraText} missed buses in sienna.`
+				`Step 2 parks ${busesAllometricText} ghost New Routemaster buses for the ${bunceYear} allometric estimate; Step 3 fills ${busesTlsText} solid buses for laser scanning, highlighting the ${busesExtraText} missed buses in sienna.`
 			);
 		}
 		if (liveTrees.length > 0 && largeTreeDiameterCm !== null) {
@@ -710,7 +713,7 @@
 								<span class="legend-item">
 									<span class="swatch swatch-ghost" aria-hidden="true"></span>
 									<span>
-										1968 formulas:
+										{bunceYear} formulas:
 										{#if busesAllometricText}
 											<span class="mono-val">{busesAllometricText} buses</span>
 										{:else}
@@ -806,7 +809,7 @@
 			<section class="step-card" class:is-active={step === 1} data-step="1">
 				<p class="step-kicker"><b>02</b> · The old formulas</p>
 				<p>
-					Weighed with Bunce's 1968 formulas, its trees come to
+					Weighed with Bunce's {bunceYear} formulas, its trees come to
 					<Fig id="wytham-agb-allometric" />: the weight of
 					{#if busesAllometricText}
 						<strong>{busesAllometricText}</strong>

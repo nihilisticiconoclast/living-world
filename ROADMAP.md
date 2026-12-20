@@ -142,11 +142,11 @@ This is the riskiest phase because the data export is heavy. If it slips, Acts I
 
 | ID | Task | Owner | Depends on | Done when |
 |---|---|---|---|---|
-| P5-01 | Full-site visual check (desktop and mobile), Lighthouse report, WCAG contrast audit of every interactive state, and **bytes transferred** per Act on the live site (the Pages bandwidth budget, not just load time) | Claude | P2–P4 | Report committed; blocking issues listed |
-| P5-02 | Implement the fixes from P5-01 | Gemini | P5-01 | Claude re-checks |
+| ◐ P5-01 | Full-site visual check (desktop and mobile), Lighthouse report, WCAG contrast audit of every interactive state, and **bytes transferred** per Act on the live site (the Pages bandwidth budget, not just load time). **Local run done 19 Dec: `docs/audits/P5-01.md`** (scripts `prelaunch_audit.mjs`, `contrast_states.py`). Lighthouse mobile 84 → 93 after the fixes, a11y and SEO 100, contrast 104/104 states pass, no overflow at 320 px. Remaining: re-run against the live site with real fonts | Claude | P2–P4 | Report committed; blocking issues listed |
+| ☑ P5-02 | Implement the fixes from P5-01. **Done by Claude 19 Dec in the same PR:** responsive opening plate (`srcset`, 1,200/1,600 px copies: mobile LCP 4.2 → 2.6 s), 16 typed years now `claimYear()` from verified sentences, Europe plate placement sped up (worst rope-phase task 448–503 → 291–337 ms) | Claude | P5-01 | Claude re-checks |
 | ~~P5-03~~ | *Moved into P0-13 (rules R1 and R2), so the size check exists from the start rather than at launch* | — | — | — |
 | P5-04 | Spelling and British English pass over all on-page text (word list in the brief) | Mistral | P5-02 | Diff shows only spelling fixes |
-| P5-05 | Final fact re-check: every figure on the page traces to a verified row in `claims.csv` | Claude | P5-02 | Zero untraced figures |
+| ☑ P5-05 | Final fact re-check: every figure on the page traces to a verified row in `claims.csv`. **Done 19 Dec:** all 81 digit-bearing text nodes traced (table in `docs/audits/P5-01.md`); 16 typed years fixed; zero untraced | Claude | P5-02 | Zero untraced figures |
 | P5-06 | Update the README (live link, screenshots, final data versions) | Claude | P5-05 | Merged |
 | ☑ P5-07 | Title: **Heartwood** (James, 5 Dec 2026). Docs, package name, default base path (`/heartwood`) and script defaults renamed; James renames the GitHub repo to `heartwood`. Historical records (P0 briefs, D-002, the hosting smoke test, LESSONS) keep the old name as written at the time | James → Claude | — | One title everywhere; site live at `/heartwood/` after the repo rename |
 
