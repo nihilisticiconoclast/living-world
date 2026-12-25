@@ -22,6 +22,7 @@ import hashlib
 import io
 import json
 import math
+import subprocess
 import sys
 from importlib import resources
 from pathlib import Path
@@ -38,6 +39,7 @@ import clearing  # noqa: E402
 import europe  # noqa: E402
 import radar  # noqa: E402
 import relief  # noqa: E402
+import rope  # noqa: E402
 import wood  # noqa: E402
 
 ROOT = HERE.parents[1]
@@ -45,6 +47,7 @@ PLATES = ROOT / "static" / "plates"
 DATA = ROOT / "src" / "lib" / "data"
 RELIEF_SHA256 = "e52e46e82d14f7d321a287c9c323603cbe0fe9c25861e191eadfcad4129a39d0"
 EARTH_KM = 6371
+FEW = 10  # "the ten biggest trees"
 STUMP_KM2 = 10  # each stump in the clearing stands for this much forest
 MAX_MEAN_DIFFERENCE = 1.0
 
@@ -104,9 +107,40 @@ def paint_wood() -> dict[Path, bytes]:
             "giants_share_of_wood": round(sum(t["volume_m3"] for t in giants) / total, 4),
             "biggest_share_of_wood": round(biggest["volume_m3"] / total, 4),
             "biggest_trunk_cm": round(biggest["dbh_cm"]),
+            "few": {"biggest": FEW, "smallest": len(few_and_many(trees)[1])},
             "sheet": {"width": w, "height": h, "biggest": {"x": round(x, 1), "foot": round(foot, 1), "top": round(foot - 150, 1)}},
         }
     )
+    return out
+
+
+def few_and_many(trees) -> tuple[list[str], list[str]]:
+    """The FEW biggest trees, and just enough of the smallest to hold as much wood between them."""
+    order = sorted(trees, key=lambda t: -t["volume_m3"])
+    target = sum(t["volume_m3"] for t in order[:FEW])
+    many, held = [], 0.0
+    for t in reversed(order):
+        if held >= target:
+            break
+        many.append(t["tree_id"])
+        held += t["volume_m3"]
+    return [t["tree_id"] for t in order[:FEW]], many
+
+
+def paint_rope() -> dict[Path, bytes]:
+    trees = wood.living()
+    giant_cm = claim("wytham-large-tree-diameter")
+    few, many = few_and_many(trees)
+    out = {}
+    for shape, K, width in (("wide", 2.0, 2000), ("tall", 2.0, 1080)):
+        layout = subprocess.run(
+            ["node", str(ROOT / "pipeline" / "rope.mjs"), shape], check=True, capture_output=True, cwd=ROOT
+        )
+        model = json.loads(layout.stdout)
+        for name, state in (("", "all"), ("-few", "few")):
+            s = rope.paint(model, trees, giant_cm, K, state, few, many)
+            picture = from_cairo(s).convert("RGB")
+            out[PLATES / f"rope-{shape}{name}.webp"] = webp(picture, width, quality=66)
     return out
 
 
@@ -214,6 +248,7 @@ JOBS = {
     "clearing": paint_clearing,
     "relief": paint_relief,
     "europe": paint_europe,
+    "rope": paint_rope,
 }
 
 

@@ -5,6 +5,10 @@
   "giants_share_of_wood": 0.494,
   "biggest_share_of_wood": 0.063,
   "biggest_trunk_cm": 127,
+  "few": {
+    "biggest": 10,
+    "smallest": 641
+  },
   "sheet": {
     "width": 640,
     "height": 290.0,

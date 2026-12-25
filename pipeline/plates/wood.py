@@ -109,21 +109,21 @@ def soil(c, R, x, y, W, dep, k):
     c.stroke()
 
 
-def paint(trees, giant_cm, state, W=560, K=2, big=150, f=0.36, pad=(40, 120, 40, 26)):
-    """The plot, W units wide. A tree's drawn area is in proportion to its wood: the biggest is `big` units tall.
+def look(state, t, giant_cm):
+    """The paint for one tree. "all": every tree green. "giants": giants in heartwood, the rest pale."""
+    seed = int.from_bytes(t["tree_id"].encode(), "big") % 99991
+    if state == "all" or (state == "both" and t["dbh_cm"] <= giant_cm):
+        return seed, GREENS[seed % 4]
+    return seed, HEART[seed % 2] if t["dbh_cm"] > giant_cm else PALE[0]
 
-    state "all" paints every tree green; "giants" paints the giants in heartwood and the rest pale.
-    """
+
+def grow(c, trees, colour, K, W=560, big=150, f=0.36, pad=(40, 120, 40, 26), before=None):
+    """Draws the plot and its trees on a canvas already scaled to the sheet's own units, K pixels to a unit.
+    colour(t) gives a tree's seed and palette. before(t), if given, is called as each tree's turn comes."""
     m = W / PLOT_W
     dep = PLOT_D * m * f
-    l, top, r, bot = pad
-    w, h = W + l + r, dep + top + bot
-    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, int(w * K), int(h * K))
-    c = cairo.Context(s)
-    c.scale(K, K)
-    x0, y0 = l, top + dep
-    R = random.Random(3)
-    soil(c, R, x0, y0, W, dep, K)
+    x0, y0 = pad[0], pad[1] + dep
+    soil(c, random.Random(3), x0, y0, W, dep, K)
     q = big / math.sqrt(max(t["volume_m3"] for t in trees))
     S = sorted(trees, key=lambda t: (-t["y"], t["tree_id"]))
     c.save()
@@ -141,10 +141,20 @@ def paint(trees, giant_cm, state, W=560, K=2, big=150, f=0.36, pad=(40, 120, 40,
         c.fill()
     c.restore()
     for t in S:
+        if before:
+            before(t)
         z = q * math.sqrt(t["volume_m3"])
         X, Y = x0 + min(139.6, max(0.4, t["x"])) * m, y0 - t["y"] * m * f
-        g = t["dbh_cm"] > giant_cm
-        sd = int.from_bytes(t["tree_id"].encode(), "big") % 99991
-        P = GREENS[sd % 4] if state == "all" else HEART[sd % 2] if g else PALE[0]
-        tree(c, X, Y, z, sd, P, K)
+        seed, palette = colour(t)
+        tree(c, X, Y, z, seed, palette, K)
+
+
+def paint(trees, giant_cm, state, W=560, K=2, big=150, f=0.36, pad=(40, 120, 40, 26)):
+    """The plot, W units wide. A tree's drawn area is in proportion to its wood: the biggest is `big` units tall."""
+    dep = PLOT_D * W / PLOT_W * f
+    w, h = W + pad[0] + pad[2], dep + pad[1] + pad[3]
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, int(w * K), int(h * K))
+    c = cairo.Context(s)
+    c.scale(K, K)
+    grow(c, trees, lambda t: look(state, t, giant_cm), K, W, big, f, pad)
     return s

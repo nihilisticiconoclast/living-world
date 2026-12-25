@@ -162,9 +162,7 @@
 	<Act2SameHug />
 </section>
 
-<section class="act-wrap">
-	<Act2Rope />
-</section>
+<Act2Rope />
 
 <Act2Pledge />
 
