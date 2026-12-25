@@ -192,7 +192,7 @@ Written 25 December 2026, before the plate existed in this repo. The only earlie
 |---|---|---|---|
 | Worst long task at 4× throttle, the plate alone (`perf_longtasks.mjs`, "hug alone") | 93, 93, 118 ms | 118, 147, 130 ms | < 300 ms |
 | Median frame while growing (`check_hug.mjs`, "frames") | 16.7 ms (p90 16.7) | 16.7 ms (p90 33.3–33.4) | ≤ 17 ms |
-| Over the network, phone: records 30.2, one sheet 28.7, italic 14.3, code 11.6, markup 3.6 KiB | 88.3 KiB (90.4 KB) | – | 90–110 KB |
+| Over the network (`prelaunch_audit.mjs`, whole page: 625.2 KiB here, 536.9 on `main`): 29.5 KiB at first load for code, markup and the italic, 58.9 on reaching the plate for the trees and one sheet | 88.3 KiB (90.4 KB) | 94.4 KiB | 90–110 KB on a phone |
 
 **✅ Held**, the third part only just: 90.4 thousand bytes is the very bottom of the range.
 - **Not covered by the prediction:** on a desktop screen the *rope* starts building while this tree is growing. That costs one task of 482–515 ms at 4× throttle ("hug" phase). Unthrottled, it shows as one pause of 183–217 ms, 0.1 s after the plate comes into view, when the tree is still a sprout; with the rope kept out of range the longest frame is 50–83 ms ("frames 1440 alone"). On a phone the longest is 33 ms. The growth clock carries on after a pause instead of jumping ahead.
