@@ -16,7 +16,7 @@ These rules apply to **every agent working in this repo** (Claude, Gemini, Mistr
 
 - **Claude**: plans, writes briefs, owns `DESIGN.md`, `CLAUDE.md`, `ROADMAP.md` and `.claude/skills/`, reviews every PR, and signs off facts.
 - **Gemini**: large implementation tasks: pipelines, components, illustration, bulk research.
-- **Mistral**: small single-file tasks with a mechanical check.
+- **Mistral**: small, fully specified tasks with a mechanical check, and the Phase 7 ladder (P7-01 to P7-05), where each step gives it more room.
 
 Only Claude edits `DESIGN.md`, `CLAUDE.md`, `ROADMAP.md` and `tasks/`. Other agents propose changes in their PR description.
 
@@ -42,6 +42,7 @@ Only Claude edits `DESIGN.md`, `CLAUDE.md`, `ROADMAP.md` and `tasks/`. Other age
 11. **Defined terms.** Any measure named in on-page text uses a term from `docs/GLOSSARY.md` with exactly that meaning. Biomass is not carbon; tree cover loss is not primary forest loss.
 12. **Prose follows data.** Any count, date range or figure in on-page text is interpolated from data, never typed. When the data changes, the sentence changes with it.
 13. **Fresh branches.** Branch from current `main`, and rebase on `main` before opening a PR.
+14. **Sketchbook first.** A new plate goes in `src/lib/components/lab/`, where `/lab/` shows it (P7-03). It moves to the front page only in a separate PR, after James says so.
 
 ## What a good submission looks like
 
@@ -62,6 +63,7 @@ Taken from change-ringing, where one PR took twenty minutes to accept and compar
 - **Completeness against an independent count.** Third-party services truncate and still return success. Check every download or export against an expected count from another source (STAC `numberMatched`, published file checksums, the sampling plan's per-stratum totals). Use exact equality wherever the true number is knowable.
 - **Retries and a cache.** Retry with backoff, cache raw downloads in `pipeline/raw/`, and make re-runs cheap.
 - **State the grain.** Every output file's header or manifest entry says what one row or one pixel is.
+- **`MANIFEST.json` is generated.** If it conflicts with another PR, take `main`'s version and run your script again. Never merge it by hand.
 - **Run as** `python3 -I pipeline/<script>.py` from the repo root.
 - Processed data follows decision D-001 (`docs/decisions/`).
 
@@ -106,11 +108,14 @@ docs/LESSONS.md                 lessons, including those inherited from change-r
 docs/HYPOTHESES.md              predictions written before measuring
 docs/GLOSSARY.md                defined measures used on the page
 docs/decisions/                 decision records with numbers and acceptance tests
+docs/design/                    design intent for each Act and phase, with sketches
 data/claims.csv                 every on-page claim and its verification status
+data/research/                  sourced findings that Claude hasn't verified yet; never shown on the page
 pipeline/                       offline Python; raw/ is git-ignored
 static/data|plates|wasm/        published assets (fonts come from the linked cuddly-lamp house style, not static/)
 src/lib/styles/tokens.css       colour and type tokens (mirrors DESIGN.md)
 src/lib/data/sources.json       citations used by components
 src/lib/components/acts/        one component per Act
+src/lib/components/lab/         plates being tried out, shown at /lab/ (added by P7-03)
 src/lib/workers/                DuckDB worker
 ```
