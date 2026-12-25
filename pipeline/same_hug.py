@@ -551,6 +551,7 @@ def build() -> dict[Path, bytes]:
             "wytham": wytham,
         },
         "holm_oaks_spain_typical_m": tenth(median(trees[i]["height"] for i in pick("Quercus ilex", "Spain"))),
+        "leaf_shapes": [sum(kind(t) == k for t in trees) for k in range(10)],
     }
     if heights.count(min(heights)) != 1 or heights.count(max(heights)) != 1:
         fail("the shortest or tallest tree is tied: the plate's label needs rewording")
