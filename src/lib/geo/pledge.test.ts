@@ -45,6 +45,24 @@ describe('parseCounts', () => {
 		expect(planted).toBe(38e6);
 		expect(pledged).toBe(3e9);
 	});
+
+	it('handles the cases in tasks/P5-09.md', () => {
+		const cases: Array<[string, number[]]> = [
+			['38 million of 3 billion', [38000000, 3000000000]],
+			['3 billion', [3000000000]],
+			['1,572', [1572]],
+			['1,000,000', [1000000]],
+			['2.5 million', [2500000]],
+			['12 thousand trees', [12000]],
+			['0.5 billion', [500000000]],
+			['7 Million and 8 BILLION', [7000000, 8000000000]],
+			['Million', []],
+			['none', []]
+		];
+		for (const [input, expected] of cases) {
+			expect(parseCounts(input)).toEqual(expected);
+		}
+	});
 });
 
 describe('europeanEU', () => {
