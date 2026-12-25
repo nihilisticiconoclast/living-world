@@ -180,7 +180,7 @@ function outlines() {
 		home: [geoAzimuthalEqualArea().rotate([-reliefs.home.centre[0], -reliefs.home.centre[1]]), 10, [5, 5], 2.4],
 		mercator: [geoMercator().rotate([-reliefs.mercator.centre[0], 0]).center([0, reliefs.mercator.centre[1]]), 10, [5, 5], 2.4]
 	};
-	const out = { grain: 'one string = one set of map lines, as an SVG path in the pixels of static/plates/relief-<sheet>.webp' };
+	const out = { grain: `one string = the coast, borders or grid within one ${CELL} px square, as an SVG path in the pixels of static/plates/relief-<sheet>.webp` };
 	for (const [name, [projection, scale, step, least]] of Object.entries(sheets)) {
 		const r = reliefs[name];
 		const pad = 12;
@@ -213,20 +213,41 @@ function withoutAntarctica(topology) {
 	return { type: 'GeometryCollection', geometries: [mesh(topology, { type: 'GeometryCollection', geometries: countries }, (a, b) => a === b)] };
 }
 
+/**
+ * Lines are cut into pieces no more than this many pixels across, and those that lie together make one path. A
+ * browser paints a map a tile at a time, and reads the whole of every path that touches the tile. With the coast in
+ * one piece it read all of Europe for each, which froze the page for 700 ms at the start of a flight.
+ */
+const CELL = 150;
+
 /** Half pixels, relative steps, no step shorter than `least`, no island under `island` pixels across. */
 function thin(projection, geometry, least, island = 0) {
-	const parts = [];
+	const cells = new Map();
+	const span = (points, i) => Math.max(...points.map((p) => p[i])) - Math.min(...points.map((p) => p[i]));
+	const put = (piece) => {
+		let [px, py] = piece[0];
+		let d = `M${px} ${py}`;
+		for (const [x, y] of piece.slice(1)) {
+			d += `l${x - px} ${y - py}`.replace(' -', '-');
+			[px, py] = [x, y];
+		}
+		const at = [0, 1].map((i) => Math.floor((Math.min(...piece.map((p) => p[i])) + span(piece, i) / 2) / CELL));
+		const key = at.map((v) => String(v + 50).padStart(3, '0')).join();
+		cells.set(key, (cells.get(key) ?? '') + d);
+	};
 	let line = null;
 	const flush = (closed) => {
-		const span = (i) => Math.max(...line.map((p) => p[i])) - Math.min(...line.map((p) => p[i]));
-		if (line && line.length > (closed ? 2 : 1) && Math.max(span(0), span(1)) >= island) {
-			let [px, py] = line[0];
-			let d = `M${px} ${py}`;
-			for (const [x, y] of line.slice(1)) {
-				d += `l${x - px} ${y - py}`.replace(' -', '-');
-				[px, py] = [x, y];
+		if (line && line.length > (closed ? 2 : 1) && Math.max(span(line, 0), span(line, 1)) >= island) {
+			if (closed) line.push(line[0]);
+			let piece = [line[0]];
+			for (const point of line.slice(1)) {
+				const longer = [...piece, point];
+				if (piece.length > 1 && Math.max(span(longer, 0), span(longer, 1)) > CELL) {
+					put(piece);
+					piece = [piece.at(-1), point];
+				} else piece = longer;
 			}
-			parts.push(d + (closed ? 'z' : ''));
+			put(piece);
 		}
 		line = null;
 	};
@@ -249,7 +270,7 @@ function thin(projection, geometry, least, island = 0) {
 	};
 	geoPath(projection, context)(geometry);
 	flush(false);
-	return parts.join('');
+	return [...cells].sort(([a], [b]) => (a < b ? -1 : 1)).map(([, d]) => d);
 }
 
 function manifest(file, data) {

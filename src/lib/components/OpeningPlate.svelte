@@ -9,8 +9,8 @@
 	/**
 	 * The opening plate: one painting, told four ways.
 	 *
-	 * The painting is Gemini's. pipeline/plates/opening.py takes it apart: off its own paper, so it lies on the
-	 * page's; the leaves that sunlight reaches; and the wood that radar finds. This component only fades between
+	 * The painting is Gemini's. pipeline/plates/opening.py takes it apart: off its own paper and on to the
+	 * page's (--paper-vellum); the leaves that sunlight reaches; and the wood that radar finds. This component only fades between
 	 * them and pins marks to the painting. Everything is placed in the painting's own pixels, which start at
 	 * x = 0; the margin to the left of that holds the ruler.
 	 */
@@ -134,8 +134,8 @@
 	{/if}
 {/snippet}
 
-<figure class="plate" class:is-pinned={pinned} data-active={active}>
-	<div class="window" bind:clientWidth={room.w} bind:clientHeight={room.h}>
+<figure class="plate" class:is-pinned={pinned} data-active={active} data-held={pinned ? '' : undefined}>
+	<div class="window" data-picture bind:clientWidth={room.w} bind:clientHeight={room.h}>
 		<div
 			class="art"
 			class:is-far={far}
@@ -308,7 +308,7 @@
 
 		<div class="texts">
 			{#each spots as s (s.id)}
-				<div class="text" class:is-on={active === s.id}>
+				<div class="text" class:is-on={active === s.id} data-caption>
 					<strong class="text-name">{s.title}</strong>
 					{@render story(s.id)}
 				</div>
@@ -358,11 +358,6 @@
 		height: 100%;
 	}
 
-	/* The painting was lifted off its own paper; multiplied, its inks lie on the page's. */
-	.painting {
-		mix-blend-mode: multiply;
-	}
-
 	.overlay,
 	.labels,
 	.stations,
@@ -381,6 +376,14 @@
 	.veil {
 		background: var(--sheet);
 		opacity: 0;
+		visibility: hidden;
+		transition:
+			opacity 900ms ease,
+			visibility 0s 900ms;
+	}
+
+	.veil.is-on {
+		visibility: visible;
 		transition: opacity 900ms ease;
 	}
 
@@ -429,8 +432,10 @@
 
 	.seen {
 		opacity: 0;
+		visibility: hidden;
 		transition:
 			opacity 600ms ease,
+			visibility 0s 600ms,
 			--reach 0s 600ms;
 	}
 
@@ -451,19 +456,25 @@
 	[data-active='radar'] .seen-radar {
 		--reach: 120%;
 		opacity: 1;
+		visibility: visible;
 		transition:
 			opacity 300ms ease 200ms,
 			--reach 2100ms cubic-bezier(0.3, 0.1, 0.5, 1) 300ms;
 	}
 
 	/* ── marks ───────────────────────────────────────────────────────────── */
+	/* Hidden as well as faded: the browser goes on painting what is only transparent. */
 	.layer {
 		opacity: 0;
-		transition: opacity 450ms ease;
+		visibility: hidden;
+		transition:
+			opacity 450ms ease,
+			visibility 0s 450ms;
 	}
 
 	.layer.is-on {
 		opacity: 1;
+		visibility: visible;
 		transition: opacity 700ms ease 250ms;
 	}
 
@@ -679,6 +690,7 @@
 		scale: calc(1 / var(--zoom));
 		translate: -50% -50%;
 		opacity: 0;
+		visibility: hidden;
 		white-space: nowrap;
 		font: 500 clamp(0.94rem, 0.7rem + 0.42vw, 1.3rem) / 1.12 var(--font-place);
 		color: var(--ink-umber);
@@ -690,11 +702,13 @@
 			0 0 6px var(--sheet);
 		transition:
 			opacity 350ms ease,
+			visibility 0s 350ms,
 			scale 1300ms var(--ease);
 	}
 
 	.label.is-on {
 		opacity: 1;
+		visibility: visible;
 		transition:
 			opacity 600ms ease 700ms,
 			scale 1300ms var(--ease);
@@ -738,6 +752,7 @@
 
 	.label.biome {
 		opacity: 1;
+		visibility: visible;
 		font-style: italic;
 		color: var(--ink-walnut);
 	}

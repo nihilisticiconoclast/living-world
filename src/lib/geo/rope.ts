@@ -227,8 +227,13 @@ const SPECS: Record<Orientation, Spec> = {
 	}
 };
 
-/** Lays out the whole rope. Trees wider than `threshold` cm are giants, as everywhere else in Act II. */
-export function buildRope(trees: TreeIn[], opts: { orientation: Orientation; threshold: number }): RopeModel {
+const SLICE = 40; // threads laid out between two pauses
+
+/**
+ * Lays out the whole rope, pausing every few threads. In one go it took a slow phone 400 ms, during which nothing on
+ * the page could be touched. Trees wider than `threshold` cm are giants, as everywhere else in Act II.
+ */
+export function* ropeInSlices(trees: TreeIn[], opts: { orientation: Orientation; threshold: number }): Generator<undefined, RopeModel> {
 	const sp = SPECS[opts.orientation];
 	const live = trees.filter((t) => t.live && t.volume_m3 > 0);
 	const total = live.reduce((a, t) => a + t.volume_m3, 0);
@@ -258,6 +263,7 @@ export function buildRope(trees: TreeIn[], opts: { orientation: Orientation; thr
 		// Fifty-four big ends leave gaps unless they settle; hundreds of small ones hardly show any.
 		const offsets = group === 'giants' ? settle(spread, volumes.map((v) => threadRadius(v, total, sp.R)), R) : spread;
 		halves[group] = { volume, count: idx.length, R, offset: new Map(idx.map((i, k) => [i, offsets[k]])) };
+		yield;
 	}
 
 	const acrossAt = ([dx, dy]: Pt, a: number) => dx * Math.cos(a) - dy * Math.sin(a);
@@ -266,7 +272,7 @@ export function buildRope(trees: TreeIn[], opts: { orientation: Orientation; thr
 	const n = 1 + FAN + steps;
 	const taper = Array.from({ length: n }, (_, k) => (k >= FAN ? 1 : START_TAPER + (1 - START_TAPER) * smooth(k / FAN)));
 
-	const strands: Strand[] = live.map((t, i) => {
+	const lay = (t: TreeIn, i: number): Strand => {
 		const group = groupOf(t);
 		const half = halves[group];
 		const [one, own] = [together[i], half.offset.get(i)!];
@@ -330,7 +336,12 @@ export function buildRope(trees: TreeIn[], opts: { orientation: Orientation; thr
 			tall,
 			face: { cx, cy, rx, ry }
 		};
-	});
+	};
+	const strands: Strand[] = [];
+	for (const [i, t] of live.entries()) {
+		strands.push(lay(t, i));
+		if (i % SLICE === SLICE - 1) yield;
+	}
 	strands.sort((a, b) => a.foot[1] - b.foot[1] || (a.id < b.id ? -1 : 1));
 
 	const face = (group: Group): Face => {
@@ -350,6 +361,15 @@ export function buildRope(trees: TreeIn[], opts: { orientation: Orientation; thr
 		faces: [face('giants'), face('rest')],
 		totals: { count: live.length, volume: total }
 	};
+}
+
+/** The whole rope at once, for the painter and the tests. */
+export function buildRope(trees: TreeIn[], opts: { orientation: Orientation; threshold: number }): RopeModel {
+	const work = ropeInSlices(trees, opts);
+	for (;;) {
+		const { done, value } = work.next();
+		if (done) return value;
+	}
 }
 
 /**

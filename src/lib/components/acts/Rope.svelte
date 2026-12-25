@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import { asset } from '$app/paths';
 	import facts from '#lib/data/wytham_wood.json';
-	import { buildRope, threadAt, type RopeModel, type Strand, type TreeIn } from '#lib/geo/rope.ts';
+	import { ropeInSlices, threadAt, type RopeModel, type Strand, type TreeIn } from '#lib/geo/rope.ts';
 
 	/**
 	 * One rope spun from the painted Wytham wood. pipeline/plates paints it, from the layout in geo/rope.ts; this
@@ -47,7 +47,22 @@
 	const reach = $derived(seen || still ? art.grow[Math.min(step, 2)] : 0);
 	const few = $derived(step === 3);
 
-	const model = $derived<RopeModel | null>(trees && width ? buildRope(trees, { orientation: shape, threshold }) : null);
+	/** Where every thread runs, for whoever touches one. The picture doesn't wait for it. */
+	let model = $state.raw<RopeModel | null>(null);
+	const drawable = $derived(trees && width > 0 ? trees : null);
+	$effect(() => {
+		model = null;
+		if (!drawable) return;
+		const work = ropeInSlices(drawable, { orientation: shape, threshold });
+		let timer = 0;
+		const next = () => {
+			const { done, value } = work.next();
+			if (done) model = value;
+			else timer = window.setTimeout(next);
+		};
+		timer = window.setTimeout(next);
+		return () => clearTimeout(timer);
+	});
 
 	onMount(() => {
 		if (!root) return;
@@ -175,12 +190,12 @@
 				class="grown"
 				role="img"
 				aria-label={label}
-				style:--grown="{reach}%"
 			>
 				{#if close}
 					<img src={asset(`plates/rope-${shape}.webp`)} alt="" decoding="async" />
 					<img src={asset(`plates/rope-${shape}-few.webp`)} alt="" decoding="async" class="few" class:is-on={few} />
 				{/if}
+				<div class="paper" style:transform={shape === 'wide' ? `translateX(${reach - 13}%)` : `translateY(${13 - reach}%)`}></div>
 			</div>
 			{#if lit && model}
 				<svg viewBox="0 0 {art.width} {art.height}" aria-hidden="true">
@@ -266,22 +281,18 @@
 		pointer-events: none;
 	}
 
-	/* The rope grows out of the wood, and fades into bare paper where it has got to. */
-	@property --grown {
-		syntax: '<percentage>';
-		inherits: false;
-		initial-value: 0%;
+	/* The rope grows out of the wood: a sheet of bare paper, thin at its near edge, is drawn off it. Moving a sheet
+	   costs the browser almost nothing. Masking the picture instead made it paint the whole rope again every frame. */
+	.paper {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(to right, transparent, var(--map-sea-buff) 13%);
+		will-change: transform;
+		transition: transform 2200ms cubic-bezier(0.45, 0.05, 0.25, 1);
 	}
 
-	.grown {
-		-webkit-mask-image: linear-gradient(to right, black calc(var(--grown) - 13%), transparent var(--grown));
-		mask-image: linear-gradient(to right, black calc(var(--grown) - 13%), transparent var(--grown));
-		transition: --grown 2200ms cubic-bezier(0.45, 0.05, 0.25, 1);
-	}
-
-	.is-tall .grown {
-		-webkit-mask-image: linear-gradient(to top, black calc(var(--grown) - 13%), transparent var(--grown));
-		mask-image: linear-gradient(to top, black calc(var(--grown) - 13%), transparent var(--grown));
+	.is-tall .paper {
+		background: linear-gradient(to top, transparent, var(--map-sea-buff) 13%);
 	}
 
 	.few {

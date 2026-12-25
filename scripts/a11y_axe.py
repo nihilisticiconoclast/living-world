@@ -10,8 +10,9 @@ Not part of `npm run verify` (it needs a browser). Run by hand before visual sig
 Optional third argument: a local cuddly-lamp checkout's assets/ folder, served in place of jsDelivr
 (for sandboxes without network access to the CDN).
 
-It audits at 1440 x 900 and 375 x 812, after scrolling to the last step of Acts II and III so the
-open-plate controls exist. Grain: one line per violation per viewport. Exits 1 if any violation.
+It audits at 1440 x 900 and 375 x 812, once at each moment of each pinned plate ([data-track], see
+scripts/browser.mjs) and once with reduced motion, since a plate shows different things at each.
+Grain: one line per distinct violation per viewport, with where it was first seen. Exits 1 if any.
 """
 import asyncio
 import os
@@ -21,6 +22,12 @@ from playwright.async_api import async_playwright
 
 TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]
 VIEWPORTS = [(1440, 900, "desktop"), (375, 812, "mobile")]
+STOPS = """() => [...document.querySelectorAll('[data-track]')].flatMap((t) =>
+  [...t.querySelectorAll('[data-caption]')].map((_, i) => [t.dataset.track, i]))"""
+GO = """([track, i]) => { const t = document.querySelector(`[data-track="${track}"]`);
+  const n = t.querySelectorAll('[data-caption]').length;
+  const span = t.offsetHeight - t.querySelector('[data-held]').offsetHeight;
+  scrollTo({ top: t.getBoundingClientRect().top + scrollY + ((i + 0.5) / n) * span, behavior: 'instant' }); }"""
 
 
 async def audit(url: str, axe_js: str, house_dir: str | None) -> int:
@@ -38,21 +45,33 @@ async def audit(url: str, axe_js: str, house_dir: str | None) -> int:
                 await page.route("**/cdn.jsdelivr.net/**", serve_house)
             await page.goto(url, wait_until="load")
             await page.wait_for_timeout(1500)
-            for sel in (".act2 [data-step]", ".act3 [data-step]"):
-                cards = await page.query_selector_all(sel)
-                if cards:
-                    top = await cards[-1].evaluate("e => e.getBoundingClientRect().top + scrollY")
-                    await page.evaluate(f"scrollTo(0, {top} - innerHeight * 0.45)")
-                    await page.wait_for_timeout(1500)
             await page.add_script_tag(content=axe_js)
-            res = await page.evaluate(
-                "tags => axe.run(document, {runOnly: {type: 'tag', values: tags}})", TAGS
-            )
-            for v in sorted(res["violations"], key=lambda v: v["id"]):
+            stops = await page.evaluate(STOPS)
+            if not stops:
+                print(f"{name}\tno pinned plates found\tFAIL")
                 failures += 1
-                targets = "; ".join(" ".join(n["target"]) for n in v["nodes"][:3])
-                print(f"{name}\t{v['impact']}\t{v['id']}\t{len(v['nodes'])} nodes\t{targets}")
-            print(f"{name}\tviolations\t{len(res['violations'])}\tpasses\t{len(res['passes'])}")
+            seen: dict[tuple[str, str], str] = {}
+            passes = 0
+            for plate, moment in stops + [["reduced motion", 0]]:
+                if plate == "reduced motion":
+                    await page.emulate_media(reduced_motion="reduce")
+                    await page.reload(wait_until="load")
+                    await page.wait_for_timeout(1500)
+                    await page.add_script_tag(content=axe_js)
+                else:
+                    await page.evaluate(GO, [plate, moment])
+                    await page.wait_for_timeout(3000)
+                res = await page.evaluate(
+                    "tags => axe.run(document, {runOnly: {type: 'tag', values: tags}})", TAGS
+                )
+                passes = max(passes, len(res["passes"]))
+                for v in res["violations"]:
+                    for n in v["nodes"]:
+                        seen.setdefault((f"{v['impact']}\t{v['id']}", " ".join(n["target"])), f"{plate} {moment + 1}")
+            for (rule, target), where in sorted(seen.items()):
+                failures += 1
+                print(f"{name}\t{rule}\t{target}\tat {where}")
+            print(f"{name}\t{len(stops) + 1} stops\tviolations\t{len(seen)}\trules passed\t{passes}")
             await page.close()
         await browser.close()
     return 1 if failures else 0

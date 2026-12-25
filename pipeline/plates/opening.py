@@ -14,6 +14,7 @@ import numpy as np
 from paint import cairo, rgb
 
 SOURCE = Path(__file__).resolve().parent / "source" / "cross-section.webp"
+PAPER = "#F7F0DF"  # --paper-vellum, the page's own
 GROUND = 968  # the painted ground line, in the painting's own pixels
 MENARA_TOP = 308  # the highest leaves of the painted Menara
 LEAF_DEPTH = 46
@@ -57,9 +58,9 @@ def true_to_scale(im, tree, tower):
 
 
 def lifted(im):
-    """The painting on pure white: every pixel divided by the paper it was painted on. Multiplied onto the page
-    it looks as if it had been painted there. The paper's own colour, uneven at the edges, is measured where
-    it shows and carried across where it doesn't."""
+    """The painting on pure white: every pixel divided by the paper it was painted on. Multiplied by another
+    paper, it looks as if it had been painted there. The old paper's colour, uneven at the edges, is measured
+    where it shows and carried across where it doesn't."""
     H, W = im.shape[:2]
     top = im.max(2)
     grey = 1 - im.min(2) / np.maximum(top, 1)
@@ -349,10 +350,10 @@ def _torn(H, W):
 
 
 def plate(im, stone):
-    """The finished painting on white: the tower inked a little more firmly, since it is there to be compared, and
-    the right side torn."""
+    """The finished painting on the page's own paper, so that no edge shows: the tower inked a little more firmly,
+    since it is there to be compared, and the right side torn."""
     white = lifted(im) ** (1 + 0.8 * stone[..., None])
-    return 1 - (1 - white) * _torn(*white.shape[:2])[..., None]
+    return (1 - (1 - white) * _torn(*white.shape[:2])[..., None]) * np.array(rgb(PAPER), np.float32)
 
 
 def _through_leaves(D, slope):

@@ -15,7 +15,8 @@
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"test": "vitest run",
 		"verify": "npm run check && npm test && node scripts/verify_design.mjs && npm run build && node scripts/verify_repo.mjs",
-		"check:phone": "node scripts/check_mobile_steps.mjs",
+		"check:moments": "node scripts/check_moments.mjs",
+		"check:frames": "node scripts/check_frames.mjs",
 		"check:perf": "node scripts/perf_longtasks.mjs",
 		"check:audit": "node scripts/prelaunch_audit.mjs",
 		"check:contrast": "python3 -I scripts/contrast_states.py http://localhost:4173/heartwood/"
@@ -40,8 +41,6 @@
 	},
 	"dependencies": {
 		"d3-geo": "^3.1.2",
-		"d3-geo-projection": "^4.0.1",
-		"scrollama": "^3.2.0",
 		"topojson-client": "^3.1.0",
 		"world-atlas": "^2.0.2"
 	}

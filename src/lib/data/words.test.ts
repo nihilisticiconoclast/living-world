@@ -88,6 +88,16 @@ describe('constants a component shares with its painting', () => {
 		expect(EARTH_KM).toBe(need('earth-mean-radius'));
 	});
 
+	it('every plate is painted on the page’s own paper', () => {
+		const tokens = read('src/lib/styles/tokens.css');
+		const token = (name: string) => tokens.match(new RegExp(`${name}: (#[0-9A-F]{6});`))?.[1];
+		const paper = (file: string) => read(`pipeline/plates/${file}`).match(/^PAPER = "(#[0-9A-F]{6})"/m)?.[1];
+		expect(paper('opening.py')).toBe(token('--paper-vellum'));
+		expect(paper('rope.py')).toBe(token('--map-sea-buff'));
+		const sea = read('pipeline/plates/relief.py').match(/^SEA, INK = \(0x(..), 0x(..), 0x(..)\)/m)!;
+		expect(`#${sea.slice(1).join('')}`).toBe(token('--map-sea-buff'));
+	});
+
 	it('Act I: the painted tower and Menara are in proportion to their measured heights', () => {
 		const painted = (opening.ground - opening.tower_top) / (opening.ground - opening.menara_top);
 		expect(painted).toBeCloseTo(need('elizabeth-tower-height') / need('menara-height'), 3);

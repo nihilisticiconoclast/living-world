@@ -114,7 +114,7 @@
 	});
 
 	// --- The maps' own lines, fetched when the plate comes near ---
-	type Lines = Record<SheetName, { coast: string; borders: string; grid: string }>;
+	type Lines = Record<SheetName, Record<'coast' | 'borders' | 'grid', string[]>>;
 	let lines = $state.raw<Lines | null>(null);
 	/** The maps' paint, too, waits until the plate is near; then all three load, so none is missing in mid-flight. */
 	let close = $state(false);
@@ -545,9 +545,11 @@
 						/>{/if}
 						{#if lines}
 							<svg viewBox="0 0 {reliefs[s].width} {reliefs[s].height}" aria-hidden="true">
-								<path d={lines[s].grid} class="grid" stroke-width={0.8 * pen[s]} />
-								<path d={lines[s].borders} class="borders" stroke-width={(s === 'world' ? 0.7 : 1) * pen[s]} stroke-dasharray="{1.2 * pen[s]} {3 * pen[s]}" />
-								<path d={lines[s].coast} class="coast" stroke-width={(s === 'world' ? 0.75 : 1.05) * pen[s]} />
+								<g class="grid" stroke-width={0.8 * pen[s]}>{#each lines[s].grid as d, i (i)}<path {d} />{/each}</g>
+								<g class="borders" stroke-width={(s === 'world' ? 0.7 : 1) * pen[s]} stroke-dasharray="{1.2 * pen[s]} {3 * pen[s]}"
+									>{#each lines[s].borders as d, i (i)}<path {d} />{/each}</g
+								>
+								<g class="coast" stroke-width={(s === 'world' ? 0.75 : 1.05) * pen[s]}>{#each lines[s].coast as d, i (i)}<path {d} />{/each}</g>
 							</svg>
 						{/if}
 					</div>
@@ -721,9 +723,10 @@
 		max-width: none;
 	}
 
-	.sheet path {
+	.sheet g {
 		fill: none;
 		stroke-linejoin: round;
+		stroke-linecap: round;
 	}
 
 	.grid {
@@ -1036,6 +1039,13 @@
 	.grain {
 		inset: 0;
 		pointer-events: none;
+		transition: opacity 400ms ease;
+	}
+
+	/* A whole screen of texture is a lot to mix into every frame, and in flight nobody sees it. */
+	.is-flying .grain {
+		opacity: 0;
+		transition-duration: 120ms;
 	}
 
 	.scale {

@@ -2,41 +2,34 @@
 /**
  * P5-01: pre-launch audit of the built page, at 320, 375 and 1440 px wide.
  *
- * Scrolls the whole page in steps (so every lazy plate loads and animates), then reports:
+ * Stops at every moment of every plate (so all of them load and move), then reports:
  *   overflow     elements wider than the viewport (DESIGN.md §11: no horizontal scroll at 320 px)
  *   figures      visible text containing a digit that is not inside a <Fig> ([data-claim-id]),
  *                for a human to trace (P5-05: every figure traces to a verified claim)
  *   spelling     American spellings from a fixed word list (CLAUDE.md rule 7: British English)
- *   bytes        bytes transferred (encoded) per phase: first load, then each section reached
+ *   bytes        bytes transferred (encoded) per phase: first load, then each plate reached
+ *   shift        how far the page jumps about while it loads (cumulative layout shift, "good" under 0.1)
  * and saves a full-page screenshot per width to the output folder.
  * Grain: one block per viewport; figures are unique (text, nearest element) pairs.
- * Exits 1 on any overflow or American spelling; figures are listed for review, not failed.
+ * Exits 1 on any overflow, American spelling, or a shift over 0.1; figures are listed for review, not failed.
  *
  *   npm run build && npm run preview
- *   node scripts/prelaunch_audit.mjs [url] [out dir] [cuddly-lamp assets dir]
- *
- * Playwright as in scripts/check_mobile_steps.mjs (installed into the OS temp directory if it
- * isn't importable; set CHROME to use a system Chrome).
+ *   node scripts/prelaunch_audit.mjs [url] [cuddly-lamp assets dir] [out dir]
  */
-import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { goTo, launch, plates, visit } from './browser.mjs';
 
-const PLAYWRIGHT_VERSION = '1.66.0';
 const VIEWPORTS = [
 	[320, 640],
 	[375, 812],
 	[1440, 900]
 ];
-const SECTIONS = [
-	['act2', '.act2'],
-	['hug', '.hug'],
-	['rope', '.rope'],
-	['pledge', '.pledge'],
-	['act3', '.act3']
-];
+const SHIFT_LIMIT = 0.1;
+const OBSERVE = `window.__shift = 0;
+new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__shift += e.value; })
+  .observe({ type: 'layout-shift', buffered: true });`;
 // American → British. Matched as whole words, case-insensitive.
 const US_WORDS = [
 	'color', 'colors', 'colored', 'center', 'centers', 'centered', 'meter', 'meters', 'liter',
@@ -50,21 +43,6 @@ const US_WORDS = [
 	'plow', 'rumor', 'signaled', 'skeptical', 'theater', 'totaled', 'traveling', 'vapor', 'apologize', 'criticize',
 	'minimize', 'maximize', 'prioritize', 'summarize', 'utilize', 'categorize', 'characterize', 'standardize', 'offense', 'aging'
 ];
-
-async function loadPlaywright() {
-	try {
-		return await import('playwright');
-	} catch {
-		const dir = join(tmpdir(), `heartwood-playwright-${PLAYWRIGHT_VERSION}`);
-		const entry = join(dir, 'node_modules', 'playwright', 'index.mjs');
-		if (!existsSync(entry)) {
-			const cmd = ['install', '--no-save', '--no-audit', '--no-fund', '--prefix', dir, `playwright@${PLAYWRIGHT_VERSION}`];
-			console.error(`$ npm ${cmd.join(' ')}`);
-			execFileSync('npm', cmd, { stdio: ['ignore', 'ignore', 'inherit'] });
-		}
-		return await import(pathToFileURL(entry).href);
-	}
-}
 
 /** Runs in the page: overflowing elements, untraced digits, American spellings. */
 function inspect(usWords) {
@@ -106,44 +84,30 @@ function inspect(usWords) {
 }
 
 async function main() {
-	const url = process.argv[2] ?? 'http://localhost:4173/heartwood/';
-	const out = process.argv[3] ?? join(tmpdir(), 'heartwood-audit');
-	const house = process.argv[4];
+	const out = process.argv[4] ?? join(tmpdir(), 'heartwood-audit');
 	mkdirSync(out, { recursive: true });
-	const { chromium } = await loadPlaywright();
-	const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
+	const browser = await launch();
 	let failures = 0;
 	try {
 		for (const [w, h] of VIEWPORTS) {
-			const ctx = await browser.newContext({ viewport: { width: w, height: h } });
-			const page = await ctx.newPage();
-			if (house) {
-				await page.route('**/cdn.jsdelivr.net/**', (route) => {
-					const file = route.request().url().split('/').pop();
-					const type = file.endsWith('.css') ? 'text/css' : 'application/javascript';
-					return route.fulfill({ body: readFileSync(join(house, file)), contentType: type });
-				});
-			}
-			const cdp = await ctx.newCDPSession(page);
-			await cdp.send('Network.enable');
 			let bytes = 0;
-			cdp.on('Network.loadingFinished', (e) => (bytes += e.encodedDataLength));
-			const phases = [];
 			let mark = 0;
+			const phases = [];
 			const phase = (name) => {
 				phases.push([name, bytes - mark]);
 				mark = bytes;
 			};
-
-			await page.goto(url, { waitUntil: 'load' });
-			await page.waitForTimeout(2500);
+			const { ctx, page } = await visit(browser, { width: w, height: h, init: OBSERVE, settle: 2500, bytes: (n) => (bytes += n) });
+			const shift = await page.evaluate(() => window.__shift);
 			phase('first load');
-			for (const [name, sel] of SECTIONS) {
-				await page.evaluate((s) => document.querySelector(s)?.scrollIntoView({ block: 'start' }), sel);
-				await page.waitForTimeout(2500);
-				phase(`reach ${name}`);
+			for (const { id, moments } of await plates(page)) {
+				for (let i = -1; i < moments; i++) {
+					await goTo(page, id, i);
+					await page.waitForTimeout(i < 0 ? 1500 : 900);
+				}
+				phase(`reach ${id}`);
 			}
-			// Walk the whole page so every step and lazy element is reached.
+			// Walk the whole page too, for whatever isn't pinned.
 			const height = await page.evaluate(() => document.documentElement.scrollHeight);
 			for (let y = 0; y < height; y += Math.round(h * 0.8)) {
 				await page.evaluate((v) => scrollTo(0, v), y);
@@ -163,13 +127,14 @@ async function main() {
 			console.log('bytes transferred (encoded):');
 			for (const [name, b] of phases) console.log(`  ${name.padEnd(14)} ${(b / 1024).toFixed(1).padStart(8)} KiB`);
 			console.log(`  ${'total'.padEnd(14)} ${(total / 1024).toFixed(1).padStart(8)} KiB`);
+			console.log(`layout shift while loading: ${shift.toFixed(3)}${shift > SHIFT_LIMIT ? '  FAIL' : ''}`);
 			console.log(`overflow: ${r.overflow.length ? '' : 'none'}`);
 			for (const o of r.overflow) console.log(`  ${o}`);
 			console.log(`American spellings: ${r.spelling.length ? '' : 'none'}`);
 			for (const s of r.spelling) console.log(`  ${s}`);
 			console.log(`text with digits outside <Fig> (${r.figures.length}, review each):`);
 			for (const f of r.figures) console.log(`  ${f}`);
-			failures += r.overflow.length + r.spelling.length;
+			failures += r.overflow.length + r.spelling.length + (shift > SHIFT_LIMIT ? 1 : 0);
 			await ctx.close();
 		}
 	} finally {

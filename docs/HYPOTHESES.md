@@ -200,6 +200,20 @@ Written 25 December 2026, before the plate existed in this repo. The only earlie
 
 ---
 
+## Phase 8: every plate, one standard (P8-01)
+
+### H16. Do the painted plates move smoothly? (Claude, P8-01)
+Written 25 December 2026, after the five plates were rebuilt but before `scripts/check_frames.mjs` or the new `scripts/perf_longtasks.mjs` had been run on any of them. (H15 is kept for #57.) What I knew: dragging the hole in Act III had a median frame of 33.3 ms at 4× throttle. Nothing else had been timed.
+**Expected**, in headless Chrome without a GPU:
+- **At 1440 × 900 and 375 × 812, unthrottled:** every plate has a median frame of 16.7 ms and a 90th percentile at or under 34 ms, in its worst moment.
+- **At 1920 × 1080:** the same, except Act III. Its dive from the world to Britain scales a painted map three screens wide, so I expect a median of 33 ms there and a longest frame over 100 ms. It will fail the 20 ms limit that the old rope was held to.
+- **At 4× throttle:** the longest task is under 300 ms for every plate. The old rope took 500.
+- **The opening is the one I'm least sure of.** It blends a painting onto the page while waves cross it.
+
+**Why:** the pictures are painted beforehand, so a plate only fades, slides or masks an image. That is the compositor's work, except where a mask grows or a canvas is drawn on.
+
+---
+
 ## Tally
 
 Counted from H1–H14 above (14 entries): **7 ✅ Held · 4 ❌ Wrong · 1 🟡 Wrong in size · 2 🔵 Open**.

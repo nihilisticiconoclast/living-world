@@ -139,8 +139,8 @@
 </header>
 
 <main>
-<div class="hero-track" class:is-pinned={holding === 'hero'} bind:this={heroTrack}>
-<section class="hero" aria-labelledby="title">
+<div class="hero-track" class:is-pinned={holding === 'hero'} data-track={holding === 'hero' ? 'opening' : undefined} bind:this={heroTrack}>
+<section class="hero" aria-labelledby="title" data-held={holding === 'hero' ? '' : undefined}>
 	<div class="hero-text">
 		<p class="eyebrow">Weighing the world's forests from space</p>
 		<h1 id="title">Heartwood</h1>
@@ -152,13 +152,11 @@
 			This atlas is about that measurement: how much the world's forests weigh, why we have been getting it
 			wrong, and what changes once we can see through the leaves.
 		</p>
-		{#if holding === 'hero'}
-			<p class="hero-hint">Scroll to read the plate, one story at a time</p>
-		{/if}
+		<p class="hero-hint">Scroll to read the plate, one story at a time</p>
 		<a class="begin" href="#act2-heading" onclick={skipAhead}>Skip to the atlas</a>
 	</div>
 
-	<div class="hero-plate" class:is-track={holding === 'plate'} bind:this={plateTrack}>
+	<div class="hero-plate" class:is-track={holding === 'plate'} data-track={holding === 'plate' ? 'opening' : undefined} bind:this={plateTrack}>
 		<OpeningPlate bind:active={heroActive} bind:fits={plateFits} onselect={goToStory} pinned={holding === 'plate'} />
 	</div>
 </section>
@@ -198,6 +196,8 @@
 	.sig {
 		display: block;
 		width: 3.25rem;
+		/* The mark is drawn by a script that arrives late. Its place is kept, so nothing moves when it does. */
+		aspect-ratio: 1;
 		line-height: 0;
 	}
 	.sig :global(svg) {
@@ -221,20 +221,8 @@
 		color: var(--ink-walnut);
 	}
 
-	/* Pinned hero: the track is taller than the screen; the hero sticks while the reader
-	   scrolls through it, and the scroll position chooses the plate's story. */
-	.hero-track.is-pinned {
-		height: calc(100svh + 4 * 55svh);
-	}
-
-	.hero-track.is-pinned .hero {
-		position: sticky;
-		top: 0;
-		height: 100svh;
-		min-height: 0;
-	}
-
 	.hero-hint {
+		display: none;
 		margin: 0.5rem 0 0;
 		font-family: var(--font-mono);
 		font-size: 0.85rem;
@@ -264,6 +252,27 @@
 		min-height: calc(100svh - 4rem);
 		border-bottom: 1px solid var(--rule-engraved);
 	}
+
+	/* Pinned: the track is taller than the screen, the opening sticks while the reader scrolls through it, and how far
+	   they have got chooses the story. The same test as heroQuery above, but made here, so the page has its full
+	   height before any script has run. */
+	@media (min-width: 961px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+		.hero-track {
+			height: calc(100svh + 4 * 55svh);
+		}
+
+		.hero {
+			position: sticky;
+			top: 0;
+			height: 100svh;
+			min-height: 0;
+		}
+
+		.hero-hint {
+			display: block;
+		}
+	}
+
 	.hero-text {
 		display: flex;
 		flex-direction: column;

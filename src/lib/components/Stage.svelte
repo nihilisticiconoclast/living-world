@@ -99,7 +99,8 @@
 	</header>
 {/snippet}
 
-<div class="track" class:is-still={still} style:--count={count} bind:this={track}>
+<!-- data-track, -held, -picture and -caption are what scripts/browser.mjs finds a plate by. -->
+<div class="track" class:is-still={still} style:--count={count} data-track={still ? undefined : id.replace('-heading', '')} bind:this={track}>
 	{#if still}
 		<div class="still-head">{@render heading()}</div>
 		{#each names as name, i (name)}
@@ -109,9 +110,9 @@
 			</figure>
 		{/each}
 	{:else}
-		<div class="screen" bind:this={screen}>
+		<div class="screen" data-held bind:this={screen}>
 			{@render heading()}
-			<div class="picture">{@render picture(step, false)}</div>
+			<div class="picture" data-picture>{@render picture(step, false)}</div>
 			<div class="foot">
 				<nav aria-label="{title}: moments">
 					{#each names as name, i (name)}
@@ -127,7 +128,7 @@
 				</nav>
 				<div class="captions" bind:this={captions}>
 					{#each names as name, i (name)}
-						<div class="words" class:is-on={step === i} data-step={i}>{@render caption(i)}</div>
+						<div class="words" class:is-on={step === i} data-step={i} data-caption>{@render caption(i)}</div>
 					{/each}
 				</div>
 			</div>
