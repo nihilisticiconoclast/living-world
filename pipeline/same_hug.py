@@ -547,6 +547,7 @@ def build() -> dict[Path, bytes]:
         "generated_by": SCRIPT,
         "trees": n, "countries": len({t["country"] for t in trees}), "trunk_cm": [int(v) for v in TRUNK_CM],
         "shortest_m": tenth(min(heights)), "tallest_m": tenth(max(heights)),
+        "rain_over_thirst": list(THRESHOLDS),
         "dry_trees": dry, "dry_typical_m": tenth(median(heights[:dry])), "elsewhere_typical_m": tenth(median(heights[dry:])),
         "spain_share": round(len(spain) / n, 4),
         "spain_half_metre_share": round(sum(abs(h * 2 - round(h * 2)) < 1e-9 for h in spain) / len(spain), 4),
