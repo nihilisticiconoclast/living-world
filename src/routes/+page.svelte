@@ -1,6 +1,6 @@
 <script lang="ts">
 	import OpeningPlate from '#lib/components/OpeningPlate.svelte';
-	import Act2BusScale from '#lib/components/acts/Act2BusScale.svelte';
+	import Act2Balance from '#lib/components/acts/Act2Balance.svelte';
 	import Act3TrueSizeDrag from '#lib/components/acts/Act3TrueSizeDrag.svelte';
 	import Act2SameHug from '#lib/components/acts/Act2SameHug.svelte';
 	import Act2Rope from '#lib/components/acts/Act2Rope.svelte';
@@ -156,9 +156,7 @@
 
 <div class="doodle" aria-hidden="true" bind:this={doodle}></div>
 
-<section class="act-wrap">
-	<Act2BusScale />
-</section>
+<Act2Balance />
 
 <section class="act-wrap act-wrap-full">
 	<Act2SameHug />
