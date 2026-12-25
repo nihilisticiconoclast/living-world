@@ -288,7 +288,7 @@
 		// Build the plate only when it is within a screen of the viewport, so 815 strands
 		// don't weigh on the first page load; draw it in once a quarter of it is visible.
 		const load = () =>
-			fetch(asset('/data/wytham_trees.json'))
+			fetch(asset('data/wytham_trees.json'))
 				.then((r) => {
 					if (!r.ok) throw new Error(`HTTP ${r.status}`);
 					return r.json() as Promise<Dataset>;

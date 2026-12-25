@@ -364,8 +364,8 @@
 
 	/* ---------- loading: near the plate, and only the sheet this screen needs ---------- */
 
-	const get = async <T,>(name: string): Promise<T> => {
-		const r = await fetch(asset(`/data/same_hug_${name}.json`));
+	const get = async <T,>(name: SheetName | 'trees'): Promise<T> => {
+		const r = await fetch(asset(`data/same_hug_${name}.json`));
 		if (!r.ok) throw new Error(`HTTP ${r.status} for ${name}`);
 		return (await r.json()) as T;
 	};

@@ -98,8 +98,8 @@
 <figure class="plate" class:still={reducedMotion} data-active={active}>
 	<div class="plate-art">
 		<img
-			src={asset('/plates/cross-section.webp')}
-			srcset={`${asset('/plates/cross-section-1200.webp')} 1200w, ${asset('/plates/cross-section-1600.webp')} 1600w, ${asset('/plates/cross-section.webp')} ${VIEW_W}w`}
+			src={asset('plates/cross-section.webp')}
+			srcset={`${asset('plates/cross-section-1200.webp')} 1200w, ${asset('plates/cross-section-1600.webp')} 1600w, ${asset('plates/cross-section.webp')} ${VIEW_W}w`}
 			sizes="(max-width: 960px) 100vw, 70vw"
 			fetchpriority="high"
 			decoding="async"

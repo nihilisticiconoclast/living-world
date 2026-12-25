@@ -281,7 +281,7 @@
 		if (treesFetched) return;
 		treesFetched = true;
 		try {
-			const res = await fetch(asset('/data/wytham_trees.json'));
+			const res = await fetch(asset('data/wytham_trees.json'));
 			if (!res.ok) return;
 			const data = (await res.json()) as WythamDataset;
 			if (Array.isArray(data.trees)) {
