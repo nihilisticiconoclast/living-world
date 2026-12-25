@@ -21,9 +21,6 @@
 		"check:contrast": "python3 -I scripts/contrast_states.py http://localhost:4173/heartwood/"
 	},
 	"devDependencies": {
-		"@fontsource-variable/newsreader": "^5.3.0",
-		"@fontsource/ibm-plex-mono": "^5.3.0",
-		"@fontsource/jost": "^5.3.0",
 		"@sveltejs/adapter-static": "^4.0.0",
 		"@sveltejs/kit": "^3.0.0",
 		"@sveltejs/vite-plugin-svelte": "^7.3.2",
