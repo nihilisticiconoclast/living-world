@@ -87,7 +87,8 @@ def merc(c):
     )
 
 
-def rings(name, obj="land"):
+def rings(name, obj="land", keep=None):
+    """Every polygon in a world-atlas file, as rings of longitude and latitude. keep: only these ISO numbers."""
     T = json.loads((ATLAS / name).read_text())
     sx, sy = T["transform"]["scale"]
     tx, ty = T["transform"]["translate"]
@@ -109,6 +110,8 @@ def rings(name, obj="land"):
     out = []
 
     def geo(g):
+        if keep is not None and g["type"] != "GeometryCollection" and g.get("id") not in keep:
+            return
         if g["type"] == "GeometryCollection":
             [geo(q) for q in g["geometries"]]
         elif g["type"] == "Polygon":
@@ -184,16 +187,10 @@ def water_lining(m, W, H, spread):
     return cv2.resize(np.maximum(ink, shade) * (away > 0), (W, H), interpolation=cv2.INTER_AREA)
 
 
-def view(
-    src, kind, S, W, H, ox, oy, c=(0, 0), name="land-50m.json", SS=3, bounds=None, contrast=1.5, brush=False, spread=1.0
-):
-    """S: pixels per projection unit. (ox, oy): where the projection's origin falls, in pixels."""
-    f, g = (
-        (ee_fwd, ee_inv) if kind == "ee" else laea(c) if kind == "laea" else merc(c)
-    )  # c: the centre, in degrees
-    # land mask, supersampled
+def cut(polygons, f, S, W, H, ox, oy, SS=3, bounds=None):
+    """Polygons cut out of card: white on black, SS times oversize so their edges can be made smooth."""
     m = np.zeros((H * SS, W * SS), np.uint8)
-    for poly in rings(name):
+    for poly in polygons:
         P = []
         for r in [q for r in poly for q in wrap(r)]:
             r = dense(r)
@@ -210,6 +207,18 @@ def view(
             P.append((q * 16).astype(np.int32))
         if P:
             cv2.fillPoly(m, P, 255, cv2.LINE_AA, 4)
+    return m
+
+
+def view(
+    src, kind, S, W, H, ox, oy, c=(0, 0), name="land-50m.json", SS=3, bounds=None, contrast=1.5, brush=False, spread=1.0, tint=None
+):
+    """S: pixels per projection unit. (ox, oy): where the projection's origin falls, in pixels.
+    tint: called with the shading (0 dark to 1 light) and the finished land, to colour it some other way."""
+    f, g = (
+        (ee_fwd, ee_inv) if kind == "ee" else laea(c) if kind == "laea" else merc(c)
+    )  # c: the centre, in degrees
+    m = cut(rings(name), f, S, W, H, ox, oy, SS, bounds)
     # Islands too small to draw would only leave smudges of water line, so they go.
     count, tag, box, _ = cv2.connectedComponentsWithStats((m > 127).astype(np.uint8), connectivity=8)
     small = np.flatnonzero(np.maximum(box[:, 2], box[:, 3]) < 3 * SS)
@@ -248,6 +257,8 @@ def view(
     I = ramp(T, [(0, "#A9A08B"), (0.5, "#E3DAC4"), (1, "#FBF6E9")])
     C = B + (G - B) * green[..., None]
     C = C + (I - C) * ice[..., None]
+    if tint:
+        C = tint(T, C)
     if brush:
         C = strokes(np.clip(C, 0, 255).astype(np.uint8))
     R = np.random.default_rng(7)

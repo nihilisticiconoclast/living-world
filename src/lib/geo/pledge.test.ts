@@ -13,10 +13,10 @@ import {
 	europeanEU,
 	logRadii,
 	parseCounts,
-	rng,
-	treesPath
+	rng
 } from './pledge';
 import { claim, num } from '../data/claims';
+import saved from '../data/pledge_marks.json';
 
 const topo = JSON.parse(
 	readFileSync('node_modules/world-atlas/countries-50m.json', 'utf8')
@@ -122,9 +122,18 @@ describe('buildPledge', () => {
 		expect(Object.values(model.byCountry).reduce((a, b) => a + b, 0)).toBe(COUNT);
 	});
 
-	it('draws one ghost path with a subpath per mark', () => {
-		const d = treesPath(model.marks, 6);
-		expect((d.match(/z/g) ?? []).length).toBe(COUNT);
+	it('the saved marks are this very plan, moved onto the painted sheet', () => {
+		// pipeline/pledge.mjs runs the plan at the size of the painted map; check what it saved, not how.
+		expect(saved.planted.length).toBe(PLANTED);
+		expect(saved.planted.length + saved.promised.length).toBe(COUNT);
+		const all = [...saved.planted, ...saved.promised];
+		expect(new Set(all.map(String)).size).toBe(COUNT);
+		for (const [x, y] of all) {
+			expect(x).toBeGreaterThan(saved.box.x);
+			expect(x).toBeLessThan(saved.box.x + saved.box.width);
+			expect(y).toBeGreaterThan(saved.box.y);
+			expect(y).toBeLessThan(saved.box.y + saved.box.height);
+		}
 	});
 });
 

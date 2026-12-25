@@ -166,9 +166,7 @@
 	<Act2Rope />
 </section>
 
-<section class="act-wrap">
-	<Act2Pledge />
-</section>
+<Act2Pledge />
 
 <Act3Home />
 

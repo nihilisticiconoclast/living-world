@@ -6,7 +6,8 @@
  * one per million trees pledged; the planted ones are a seeded random subset. Because the
  * projection is equal-area, even spacing on the page is even spacing on the ground.
  *
- * Pure functions; the component draws what this returns. Grain: one mark = one million trees.
+ * Pure functions, run once offline by pipeline/pledge.mjs; the page only sizes its logs with this module.
+ * Grain: one mark = one million trees.
  */
 import { geoAzimuthalEqualArea, type GeoProjection } from 'd3-geo';
 import type { Feature, FeatureCollection, Geometry, MultiPolygon, Polygon, Position } from 'geojson';
@@ -315,36 +316,4 @@ export function buildPledge(
 export function logRadii(values: number[], rMax: number): number[] {
 	const max = Math.max(...values);
 	return values.map((v) => rMax * Math.sqrt(v / max));
-}
-
-/**
- * Countries worth drawing behind the EU: those with any vertex inside a box a little wider than
- * Europe. Saves projecting and clipping the whole world's outlines (P5-01).
- */
-export function nearEurope<T extends { geometry: Geometry | null }>(features: T[]): T[] {
-	const box = { lonMin: -35, lonMax: 60, latMin: 25, latMax: 78 };
-	const near = (coords: unknown): boolean => {
-		if (typeof (coords as number[])[0] === 'number') {
-			const [lon, lat] = coords as number[];
-			return lon >= box.lonMin && lon <= box.lonMax && lat >= box.latMin && lat <= box.latMax;
-		}
-		return (coords as unknown[]).some(near);
-	};
-	return features.filter((f) => {
-		const g = f.geometry as Polygon | MultiPolygon | null;
-		return !!g && 'coordinates' in g && near(g.coordinates);
-	});
-}
-
-/** One SVG path drawing a small tree at every given point (used for the 3,000 ghost marks). */
-export function treesPath(points: { x: number; y: number }[], size: number): string {
-	const h = size;
-	const w = size * 0.42;
-	const f = (n: number) => (Math.round(n * 10) / 10).toString();
-	return points
-		.map(
-			({ x, y }) =>
-				`M${f(x)} ${f(y - h * 0.62)}l${f(w)} ${f(h * 0.78)}h${f(-2 * w)}zM${f(x)} ${f(y + h * 0.16)}v${f(h * 0.3)}`
-		)
-		.join('');
 }

@@ -35,6 +35,7 @@ from PIL import Image  # noqa: E402
 
 import balance  # noqa: E402
 import clearing  # noqa: E402
+import europe  # noqa: E402
 import radar  # noqa: E402
 import relief  # noqa: E402
 import wood  # noqa: E402
@@ -137,12 +138,33 @@ def paint_clearing() -> dict[Path, bytes]:
     }
 
 
-def paint_relief() -> dict[Path, bytes]:
+def patterson():
+    """The relief every map is painted from, checked against the fingerprint of the one we chose."""
     jpeg = (resources.files("mpl_toolkits.basemap_data") / "shadedrelief.jpg").read_bytes()
     got = hashlib.sha256(jpeg).hexdigest()
     if got != RELIEF_SHA256:
         fail(f"shadedrelief.jpg has SHA-256 {got}, expected {RELIEF_SHA256}")
-    source = cv2.imdecode(np.frombuffer(jpeg, np.uint8), cv2.IMREAD_COLOR)
+    return cv2.imdecode(np.frombuffer(jpeg, np.uint8), cv2.IMREAD_COLOR)
+
+
+def paint_europe() -> dict[Path, bytes]:
+    marks = json.loads((DATA / "pledge_marks.json").read_text(encoding="utf-8"))
+    ground = Image.fromarray(europe.ground(patterson(), marks))
+    wood_face, bark = (from_cairo(s) for s in europe.log())
+    return {
+        PLATES / "europe.webp": webp(ground, quality=66),
+        PLATES / "europe-half.webp": webp(ground, ground.width // 2, quality=68),
+        PLATES / "planted.webp": webp(from_cairo(europe.saplings(europe.FRESH)), quality=84),
+        PLATES / "promised.webp": webp(from_cairo(europe.saplings(europe.GHOSTS, cell=48, shadow=0.75)), quality=84),
+        PLATES / "log-wood.webp": webp(wood_face, 1100, quality=70),
+        PLATES / "log-wood-half.webp": webp(wood_face, 560, quality=74),
+        PLATES / "log-bark.webp": webp(bark, 1100, quality=66),
+        PLATES / "log-bark-half.webp": webp(bark, 560, quality=70),
+    }
+
+
+def paint_relief() -> dict[Path, bytes]:
+    source = patterson()
     world = 1480 / (2 * relief.ee_fwd(np.array([180.0]), np.array([0.0]))[0][0])
     home, region = (1, 53), (-50, 12, 75, 84)
     views = {
@@ -186,7 +208,13 @@ def paint_relief() -> dict[Path, bytes]:
     return out
 
 
-JOBS = {"wood": paint_wood, "balance": paint_balance, "clearing": paint_clearing, "relief": paint_relief}
+JOBS = {
+    "wood": paint_wood,
+    "balance": paint_balance,
+    "clearing": paint_clearing,
+    "relief": paint_relief,
+    "europe": paint_europe,
+}
 
 
 def difference(a: bytes, b: bytes) -> float:
