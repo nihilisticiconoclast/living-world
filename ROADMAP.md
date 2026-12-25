@@ -20,10 +20,10 @@ The build is split across three AI agents according to what each does best. A hu
 
 **Live:** the opening plate (Act I's four stories), Act II (the hectare and its buses, the rope, the EU's tree promise), Act III (true size, with the open plate), and the colophon, at `/living-world/` until the repo is renamed.
 
-**Open pull requests.** P2-19, #54, #55 and #56 can merge in any order. #57 comes last: it conflicts with P2-19 in two files (both took the prediction number H14; Claude renumbers it during the review), and it adds 16 rows to `claims.csv`, so #56's ledger must be regenerated after it.
+**Open pull requests.** #54, #55, #56 and #58 can merge in any order. #57 comes last: it conflicts with #58 in two files (both took the prediction number H14; Claude renumbers it during the review), and it adds 16 rows to `claims.csv`, so #56's ledger must be regenerated after it.
 | PR | What | State |
 |---|---|---|
-| This one | P2-19, *The same hug*: 4,136 real trees as the leaves of one tree (Act II, before the rope) | Ready for James |
+| #58 | P2-19, *The same hug*: 4,136 real trees as the leaves of one tree (Act II, before the rope) | Ready for James |
 | #54 | P5-04, Mistral: 40 more American spellings for the audit to catch | Reviewed: approve |
 | #55 | P5-11, Mistral: three unused font packages removed | Reviewed: approve. Mistral stopped because a check in the brief couldn't pass; the brief is fixed |
 | #56 | P5-10, Mistral: the claims ledger as a readable page | Reviewed: two small changes, one of them the brief's fault |
@@ -32,7 +32,7 @@ The build is split across three AI agents according to what each does best. A hu
 **Needs James:**
 | # | Decision or action | Unblocks |
 |---|---|---|
-| 1 | Merge P2-19, #54 and #55; say who makes #56's two changes (Mistral or Claude) | P5-06 (README) |
+| 1 | Merge #58, #54 and #55; say who makes #56's two changes (Mistral or Claude) | P5-06 (README) |
 | 2 | Act IV: DuckDB-Wasm or plain TypeScript (`docs/design/act-IV.md` §6; Claude recommends TypeScript) | P4-05, P4-06 |
 | 3 | Act IV: a Google Cloud project registered for Earth Engine, for Gemini's export | P4-02 |
 | 4 | Rename the repo to `heartwood`, then rerun the deploy workflow (Claude re-attaches the repo) | Live URL `/heartwood/` |
