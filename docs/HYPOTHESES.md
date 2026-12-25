@@ -176,6 +176,19 @@ Written 20 December 2026, before changing `Act2Rope.svelte` or `rope.ts`. Baseli
 
 ---
 
+## Phase 2: Act II, The same hug (P2-19)
+
+### H14. What the plate costs a phone (Claude, P2-19)
+Written 25 December 2026, before the plate existed in this repo. The only earlier measurement is of the stand-alone proposal page: at 4× throttle its worst long task was 741 ms, with a median frame of 16.8 ms while the tree grew.
+**Expected**, for the plate built into the page:
+- **Worst long task under 300 ms** at 4× throttle, at 375 and 1440 px, in the plate's own phase of `scripts/perf_longtasks.mjs`.
+- **Median frame at or under 17 ms** while the tree grows, unthrottled, at both sizes.
+- **90–110 KB over the network** for the plate on a phone: tree records, one sheet of branches, the italic and the code, compressed.
+
+**Why:** the proposal did all its work in one go: parse everything, sort twice, build the labels as a string, paint. Shipping one sheet per layout instead of three, sorting packed numbers instead of comparing objects, and letting Svelte place the labels should split that single block. The painting itself was already smooth.
+
+---
+
 ## Tally
 
-Counted from H1–H13 above (13 entries): **6 ✅ Held · 4 ❌ Wrong · 1 🟡 Wrong in size · 2 🔵 Open**.
+Counted from H1–H14 above (14 entries): **6 ✅ Held · 4 ❌ Wrong · 1 🟡 Wrong in size · 3 🔵 Open**.
