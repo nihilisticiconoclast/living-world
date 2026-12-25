@@ -70,6 +70,40 @@
       "grain": "one drawing sheet: a place for every tree in same_hug_trees.json, and the twigs that join them (twigs carry no data)"
     },
     {
+      "file": "wood_density.json",
+      "sha256": "52790336deb5dfef5c026028ae25d0780db87864be3c534fdd502b6164b66dee",
+      "bytes": 85419,
+      "script": "pipeline/wood_density.py",
+      "commit": "d651c3cbf0c1a7cabf7f93b5b15058ce4c692835",
+      "source": {
+        "title": "Global Wood Density Database v.2 (GWDD v.2)",
+        "doi": "10.5281/zenodo.18262736",
+        "version": "2.2",
+        "archive": "gwddagg_v2.2_binomial.csv",
+        "archive_md5": "2ce721e791fca2b5eb17c31f81a59228",
+        "license": "CC-BY-4.0",
+        "conversion": "D_seasoned = D_basic / 0.828 (12% moisture; Vieilledent et al. 2018, American Journal of Botany 105:1653-1661, DOI 10.1002/ajb2.1175)"
+      },
+      "grain": "one entry per species in Global Wood Density Database v2.2 (16,905 species), sorted by seasoned density before rounding then binomial name; density is seasoned timber density at 12% moisture (wsg_est / 0.828, Vieilledent et al. 2018) in whole thousandths of g/cm3 (1000 = fresh water); kind is one character per species (b = broadleaf, c = conifer, n = neither)"
+    },
+    {
+      "file": "wood_names.json",
+      "sha256": "725ea3e6038f55aecf361a23d1d686d011ef077aa29a6408a8bf8a008792bb1b",
+      "bytes": 326995,
+      "script": "pipeline/wood_density.py",
+      "commit": "d651c3cbf0c1a7cabf7f93b5b15058ce4c692835",
+      "source": {
+        "title": "Global Wood Density Database v.2 (GWDD v.2)",
+        "doi": "10.5281/zenodo.18262736",
+        "version": "2.2",
+        "archive": "gwddagg_v2.2_binomial.csv",
+        "archive_md5": "2ce721e791fca2b5eb17c31f81a59228",
+        "license": "CC-BY-4.0",
+        "conversion": "D_seasoned = D_basic / 0.828 (12% moisture; Vieilledent et al. 2018, American Journal of Botany 105:1653-1661, DOI 10.1002/ajb2.1175)"
+      },
+      "grain": "species names in the exact order of wood_density.json: genera is the sorted list of unique genera, genus gives each species' index into genera, and epithet gives its species epithet (empty string for four genus-only rows in GWDD v2.2)"
+    },
+    {
       "file": "wytham_trees.json",
       "sha256": "bfb948694d8f0120c8be4fcc9d2a8e467fd49e7d9dee143d72c2cb645a880269",
       "bytes": 118628,
