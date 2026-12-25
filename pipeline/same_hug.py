@@ -537,6 +537,12 @@ def build() -> dict[Path, bytes]:
         c = sum(t["aridity"] * k < THRESHOLDS[0] for t in trees)
         print(f"  index x {k}: {c:,} dry trees, medians {median(heights[:c]):.2f} m and {median(heights[c:]):.2f} m")
 
+    marks = {
+        "shortest": heights.index(min(heights)), "tallest": heights.index(max(heights)),
+        "pine_spain": middle(pick("Pinus sylvestris", "Spain"), trees),
+        "pine_poland": middle(pick("Pinus sylvestris", "Poland"), trees),
+        "wytham": wytham,
+    }
     facts = {
         "generated_by": SCRIPT,
         "trees": n, "countries": len({t["country"] for t in trees}), "trunk_cm": [int(v) for v in TRUNK_CM],
@@ -544,12 +550,9 @@ def build() -> dict[Path, bytes]:
         "dry_trees": dry, "dry_typical_m": tenth(median(heights[:dry])), "elsewhere_typical_m": tenth(median(heights[dry:])),
         "spain_share": round(len(spain) / n, 4),
         "spain_half_metre_share": round(sum(abs(h * 2 - round(h * 2)) < 1e-9 for h in spain) / len(spain), 4),
-        "marks": {
-            "shortest": heights.index(min(heights)), "tallest": heights.index(max(heights)),
-            "pine_spain": middle(pick("Pinus sylvestris", "Spain"), trees),
-            "pine_poland": middle(pick("Pinus sylvestris", "Poland"), trees),
-            "wytham": wytham,
-        },
+        "marks": marks,
+        "pines_m": {c: tenth(heights[marks[f"pine_{c}"]]) for c in ("spain", "poland")},
+        "wytham": [{"tree": COMMON[trees[i]["species"]], "height_m": tenth(heights[i])} for i in wytham],
         "holm_oaks_spain_typical_m": tenth(median(trees[i]["height"] for i in pick("Quercus ilex", "Spain"))),
         "leaf_shapes": [sum(kind(t) == k for t in trees) for k in range(10)],
     }
