@@ -9,7 +9,9 @@
  *   taps     120 seeded taps at each of 3 widths: the card names the tapped tree's height and country,
  *            and the label stays on the page
  *   stories  the Wytham button follows its four trees with four separate labels
- *   frames   median and 90th-percentile frame time while the tree grows (reported; fails over 34 ms median)
+ *   frames   frame times while the tree grows, unthrottled: median, 90th percentile, longest. On a desktop
+ *            screen the rope starts building meanwhile; "alone" keeps it out of range with blank space.
+ *            Fails if the median is over 34 ms
  * Grain: one line per check and width. Exits 1 on any failure.
  *
  *   npm run build && npm run preview
@@ -243,9 +245,19 @@ async function main() {
 			await ctx.close();
 		}
 
-		for (const w of [375, 1440]) {
+		for (const [w, alone] of [
+			[375, false],
+			[1440, false],
+			[1440, true]
+		]) {
 			const { ctx, page } = await open(browser, w, { still: false, dpr: w < 640 ? 3 : 1 });
-			await page.evaluate(() => {
+			await page.waitForTimeout(2500); // the page's own start-up is not this plate's
+			await page.evaluate((alone) => {
+				if (alone) {
+					const gap = document.createElement('div');
+					gap.style.height = '5000px';
+					document.querySelector('.hug').after(gap);
+				}
 				window.__f = [];
 				const tick = (t) => {
 					window.__f.push(t);
@@ -253,11 +265,18 @@ async function main() {
 				};
 				document.querySelector('.hug-stage').scrollIntoView({ block: 'start' });
 				requestAnimationFrame(tick);
-			});
+			}, alone);
 			await page.waitForSelector('.hug-ink.is-shown', { timeout: 30000 });
-			const d = await page.evaluate(() => window.__f.slice(1).map((t, i) => t - window.__f[i]).filter((v) => v > 0).sort((a, b) => a - b));
+			await page.waitForTimeout(900); // labels appear at 72% of the growth: see it out
+			const gaps = await page.evaluate(() => window.__f.slice(1).map((t, i) => [t - window.__f[i], window.__f[i] - window.__f[0]]));
+			const d = gaps.map(([ms]) => ms).sort((a, b) => a - b);
+			const [longest, when] = gaps.reduce((a, b) => (b[0] > a[0] ? b : a));
 			const [mid, p90] = [d[Math.floor(d.length / 2)], d[Math.floor(d.length * 0.9)]];
-			report(`frames ${w}`, mid <= 34, `${d.length} frames, median ${mid.toFixed(1)} ms, p90 ${p90.toFixed(1)} ms, max ${d.at(-1).toFixed(0)} ms`);
+			report(
+				`frames ${w}${alone ? ' alone' : ''}`,
+				mid <= 34,
+				`${d.length} frames, median ${mid.toFixed(1)} ms, p90 ${p90.toFixed(1)} ms, longest ${longest.toFixed(0)} ms at ${(when / 1000).toFixed(1)} s`
+			);
 			await ctx.close();
 		}
 	} finally {

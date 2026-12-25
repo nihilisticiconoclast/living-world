@@ -695,8 +695,9 @@
 			</p>
 			<p>
 				This isn’t a random sample. More than a third of these trees are in Spain, and crowding, pruning and grazing
-				shape trees as well as rain. The faint stripes low on the left are real too: people round heights to the
-				nearest half metre. The branches only join the leaves up; they carry no data.
+				shape trees as well as rain. A tree with several stems counts as one trunk of the same total area. The faint
+				stripes low on the left are real too: people round heights to the nearest half metre. The branches only join
+				the leaves up; they carry no data.
 			</p>
 		</footer>
 	</div>
