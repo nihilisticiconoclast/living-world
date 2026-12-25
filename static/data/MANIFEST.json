@@ -2,6 +2,74 @@
   "schema_version": 1,
   "files": [
     {
+      "file": "same_hug_mid.json",
+      "sha256": "2bc693e088faca157a2c2dd76ed54de3934545af541dc1e391d8d83f1b6741e2",
+      "bytes": 85044,
+      "script": "pipeline/same_hug.py",
+      "commit": "55db949bffa1879ad284124235b6db66b679d430",
+      "source": {
+        "title": "Tallo database",
+        "doi": "10.5281/zenodo.6637599",
+        "version": "1.0.0",
+        "archive": "Tallo.csv",
+        "archive_md5": "39bc05164a8cafa237c9b5fea5d73544",
+        "license": "CC-BY-4.0",
+        "order_from": "Global Aridity Index v2 as extracted in github.com/selva-lab-repo/TALLO@95d7788; order and colour step only, values not republished"
+      },
+      "grain": "one drawing sheet: a place for every tree in same_hug_trees.json, and the twigs that join them (twigs carry no data)"
+    },
+    {
+      "file": "same_hug_narrow.json",
+      "sha256": "068c6a1363cd6c022f115c11772f7b470d70f54017dd90f86b48ee052bd42980",
+      "bytes": 82091,
+      "script": "pipeline/same_hug.py",
+      "commit": "55db949bffa1879ad284124235b6db66b679d430",
+      "source": {
+        "title": "Tallo database",
+        "doi": "10.5281/zenodo.6637599",
+        "version": "1.0.0",
+        "archive": "Tallo.csv",
+        "archive_md5": "39bc05164a8cafa237c9b5fea5d73544",
+        "license": "CC-BY-4.0",
+        "order_from": "Global Aridity Index v2 as extracted in github.com/selva-lab-repo/TALLO@95d7788; order and colour step only, values not republished"
+      },
+      "grain": "one drawing sheet: a place for every tree in same_hug_trees.json, and the twigs that join them (twigs carry no data)"
+    },
+    {
+      "file": "same_hug_trees.json",
+      "sha256": "49be4ee29948ee76ae48edbd7ebb8e91798320094486a83ec80eb86f2a1682d4",
+      "bytes": 120671,
+      "script": "pipeline/same_hug.py",
+      "commit": "55db949bffa1879ad284124235b6db66b679d430",
+      "source": {
+        "title": "Tallo database",
+        "doi": "10.5281/zenodo.6637599",
+        "version": "1.0.0",
+        "archive": "Tallo.csv",
+        "archive_md5": "39bc05164a8cafa237c9b5fea5d73544",
+        "license": "CC-BY-4.0",
+        "order_from": "Global Aridity Index v2 as extracted in github.com/selva-lab-repo/TALLO@95d7788; order and colour step only, values not republished"
+      },
+      "grain": "one row = one tree, 39 to 41 cm across, height and crown measured, driest home first"
+    },
+    {
+      "file": "same_hug_wide.json",
+      "sha256": "e2569eaf044d61879edf8b7aefa2b688880ca326a859f9e1d6def56741c89c70",
+      "bytes": 97483,
+      "script": "pipeline/same_hug.py",
+      "commit": "55db949bffa1879ad284124235b6db66b679d430",
+      "source": {
+        "title": "Tallo database",
+        "doi": "10.5281/zenodo.6637599",
+        "version": "1.0.0",
+        "archive": "Tallo.csv",
+        "archive_md5": "39bc05164a8cafa237c9b5fea5d73544",
+        "license": "CC-BY-4.0",
+        "order_from": "Global Aridity Index v2 as extracted in github.com/selva-lab-repo/TALLO@95d7788; order and colour step only, values not republished"
+      },
+      "grain": "one drawing sheet: a place for every tree in same_hug_trees.json, and the twigs that join them (twigs carry no data)"
+    },
+    {
       "file": "wytham_trees.json",
       "sha256": "bfb948694d8f0120c8be4fcc9d2a8e467fd49e7d9dee143d72c2cb645a880269",
       "bytes": 118628,
