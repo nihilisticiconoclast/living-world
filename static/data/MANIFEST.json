@@ -2,6 +2,20 @@
   "schema_version": 1,
   "files": [
     {
+      "file": "atlas_outlines.json",
+      "sha256": "ca3421ed06eb57439e587d1629d3e14a4130e122a1c03fc056ae02a76f150a81",
+      "bytes": 367264,
+      "script": "pipeline/atlas.mjs",
+      "commit": "436142ea88bff82063281b77a04f69893594318e",
+      "source": {
+        "title": "Natural Earth, through world-atlas",
+        "doi": "none (public domain, naturalearthdata.com)",
+        "version": "2.0.2",
+        "license": "public domain"
+      },
+      "grain": "one string = one set of map lines, as an SVG path in the pixels of static/plates/relief-<sheet>.webp"
+    },
+    {
       "file": "same_hug_mid.json",
       "sha256": "2bc693e088faca157a2c2dd76ed54de3934545af541dc1e391d8d83f1b6741e2",
       "bytes": 85044,

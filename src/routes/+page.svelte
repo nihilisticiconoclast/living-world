@@ -1,7 +1,7 @@
 <script lang="ts">
 	import OpeningPlate from '#lib/components/OpeningPlate.svelte';
 	import Act2Balance from '#lib/components/acts/Act2Balance.svelte';
-	import Act3TrueSizeDrag from '#lib/components/acts/Act3TrueSizeDrag.svelte';
+	import Act3Home from '#lib/components/acts/Act3Home.svelte';
 	import Act2SameHug from '#lib/components/acts/Act2SameHug.svelte';
 	import Act2Rope from '#lib/components/acts/Act2Rope.svelte';
 	import Act2Pledge from '#lib/components/acts/Act2Pledge.svelte';
@@ -170,9 +170,7 @@
 	<Act2Pledge />
 </section>
 
-<section class="act-wrap">
-	<Act3TrueSizeDrag />
-</section>
+<Act3Home />
 
 </main>
 

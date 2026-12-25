@@ -2,8 +2,8 @@
 
 The source is an equirectangular JPEG, 10,800 x 5,400 pixels, whose tints blend elevation with natural
 environment: green for humid land, tan for dry land and mountains, white for ice. This module keeps its
-relief and its green/tan/white balance, and replaces every colour. No blue survives: the sea is left
-transparent, so the page's own paper shows through.
+relief and its green/tan/white balance, and replaces every colour. No blue survives: the sea is paper,
+with an engraver's water lines round the coasts.
 
 Land is cut out with the same Natural Earth outlines the page draws, so coast and paint line up.
 """
@@ -14,6 +14,7 @@ from pathlib import Path
 import numpy as np
 import cv2
 
+SEA, INK = (0xE8, 0xDE, 0xC4), (0x59, 0x4D, 0x40)  # --map-sea-buff and --ink-walnut
 ATLAS = Path(__file__).resolve().parents[2] / "node_modules" / "world-atlas"
 A1, A2, A3, A4, M = 1.340264, -0.081106, 0.000893, 0.003796, math.sqrt(3) / 2
 
@@ -148,7 +149,44 @@ def ramp(v, stops):
     return np.stack([np.interp(v, x, C[:, i]) for i in range(3)], -1)
 
 
-def view(src, kind, S, W, H, ox, oy, c=(0, 0), name="land-50m.json", SS=3, bounds=None, contrast=1.5):
+def strokes(rgb, passes=4, strength=0.9):
+    """Turns soft, enlarged relief into brush strokes that run along its ridges (a coherence-enhancing shock
+    filter). Only slopes that are already there are sharpened: flat country is left as it was."""
+    big = cv2.resize(rgb, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
+    h, w = big.shape[:2]
+    for _ in range(passes):
+        grey = cv2.cvtColor(big, cv2.COLOR_RGB2GRAY)
+        along = cv2.cornerEigenValsAndVecs(grey, 13, 3).reshape(h, w, 3, 2)[:, :, 1]
+        x, y = along[..., 0], along[..., 1]
+        bend = (
+            x * x * cv2.Sobel(grey, cv2.CV_32F, 2, 0, ksize=9)
+            + 2 * x * y * cv2.Sobel(grey, cv2.CV_32F, 1, 1, ksize=9)
+            + y * y * cv2.Sobel(grey, cv2.CV_32F, 0, 2, ksize=9)
+        )
+        sharp = np.where(bend[..., None] < 0, cv2.dilate(big, None), cv2.erode(big, None))
+        big = cv2.addWeighted(big, 0.45, sharp, 0.55, 0)
+    painted = cv2.resize(big, (rgb.shape[1], rgb.shape[0]), interpolation=cv2.INTER_AREA).astype(np.float32)
+    grey = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY).astype(np.float32)
+    mean = cv2.GaussianBlur(grey, (0, 0), 7)
+    rough = np.sqrt(np.maximum(cv2.GaussianBlur(grey * grey, (0, 0), 7) - mean * mean, 0))
+    k = (strength * np.clip((rough - 8) / 14, 0, 1))[..., None]
+    return rgb * (1 - k) + painted * k
+
+
+def water_lining(m, W, H, spread):
+    """The fine rings engravers draw round a coast, fainter as they leave it. m: the land, oversampled."""
+    k = m.shape[1] / W
+    away = cv2.distanceTransform((m < 128).astype(np.uint8), cv2.DIST_L2, 5) / k
+    ink = np.zeros_like(away)
+    for d, a in ((3.0, 0.40), (5.7, 0.30), (8.9, 0.21), (12.8, 0.13)):
+        ink = np.maximum(ink, a * np.clip(1.15 - np.abs(away - d * spread) / 0.62, 0, 1))
+    shade = 0.10 * np.exp(-away / (5.0 * spread))  # and a breath of shadow under them all
+    return cv2.resize(np.maximum(ink, shade) * (away > 0), (W, H), interpolation=cv2.INTER_AREA)
+
+
+def view(
+    src, kind, S, W, H, ox, oy, c=(0, 0), name="land-50m.json", SS=3, bounds=None, contrast=1.5, brush=False, spread=1.0
+):
     """S: pixels per projection unit. (ox, oy): where the projection's origin falls, in pixels."""
     f, g = (
         (ee_fwd, ee_inv) if kind == "ee" else laea(c) if kind == "laea" else merc(c)
@@ -172,6 +210,10 @@ def view(src, kind, S, W, H, ox, oy, c=(0, 0), name="land-50m.json", SS=3, bound
             P.append((q * 16).astype(np.int32))
         if P:
             cv2.fillPoly(m, P, 255, cv2.LINE_AA, 4)
+    # Islands too small to draw would only leave smudges of water line, so they go.
+    count, tag, box, _ = cv2.connectedComponentsWithStats((m > 127).astype(np.uint8), connectivity=8)
+    small = np.flatnonzero(np.maximum(box[:, 2], box[:, 3]) < 3 * SS)
+    m = np.where(np.isin(tag, small), 0, m).astype(np.uint8)
     mask = cv2.resize(m, (W, H), interpolation=cv2.INTER_AREA).astype(float) / 255
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float64)
     lon, lat, ok = g((xx + 0.5 - ox) / S, (oy - yy - 0.5) / S)
@@ -206,6 +248,8 @@ def view(src, kind, S, W, H, ox, oy, c=(0, 0), name="land-50m.json", SS=3, bound
     I = ramp(T, [(0, "#A9A08B"), (0.5, "#E3DAC4"), (1, "#FBF6E9")])
     C = B + (G - B) * green[..., None]
     C = C + (I - C) * ice[..., None]
+    if brush:
+        C = strokes(np.clip(C, 0, 255).astype(np.uint8))
     R = np.random.default_rng(7)
     n = (
         cv2.GaussianBlur(R.normal(size=(H, W)), (0, 0), 1.1) * 2.4
@@ -214,6 +258,22 @@ def view(src, kind, S, W, H, ox, oy, c=(0, 0), name="land-50m.json", SS=3, bound
     C = np.clip(C * (1 + n[..., None] * 0.012), 0, 255)
     if kind == "ee":
         mask = np.where(lat < -60, 0, mask)  # Antarctica is off the bottom of the sheet
-    a = (mask * ok * 255).astype(np.uint8)
-    o = np.dstack([C[:, :, ::-1].astype(np.uint8), a])
-    return o[:, :, [2, 1, 0, 3]]
+        m = np.where(cv2.resize((lat < -60).astype(np.uint8), (W * SS, H * SS), interpolation=0) == 1, 0, m)
+    paper, ink = np.array(SEA, float), np.array(INK, float)
+    land = (mask * ok)[..., None]
+    line = (water_lining(m, W, H, spread) * ok)[..., None]
+    water = paper + (ink - paper) * line
+    return np.clip(water + (C - water) * land + 0.5, 0, 255).astype(np.uint8)
+
+
+def grain(n=160, seed=5):
+    """The tooth of the paper: a tile of faint light and dark flecks, laid over a map so it reads as print."""
+    rng = np.random.default_rng(seed)
+    flecks = np.tile(rng.normal(size=(n, n)).astype(np.float32), (3, 3))
+    flecks = cv2.GaussianBlur(flecks, (0, 0), 0.7) + 0.5 * cv2.GaussianBlur(flecks, (0, 0), 2.2)
+    flecks = flecks[n : 2 * n, n : 2 * n]
+    flecks /= flecks.std()
+    out = np.zeros((n, n, 4), np.uint8)
+    out[..., :3] = np.where(flecks[..., None] > 0, (255, 250, 232), (58, 40, 22))
+    out[..., 3] = np.minimum(np.round(np.abs(flecks) * 0.034 * 255 / 6) * 6, 36)  # few levels, so it packs small
+    return out

@@ -287,6 +287,24 @@
 		}
 	}
 
+	/* On a map, the title sits in a cartouche: a ruled paper panel, as on an atlas sheet. */
+	@media (min-width: 1100px) {
+		.screen .head.is-cartouche {
+			top: 1.5rem;
+			left: clamp(1rem, 2vw, 1.6rem);
+			max-width: 44%;
+			padding: 0.85rem 1.5rem 0.95rem;
+			background: var(--paper-manilla);
+			border: 1.5px solid var(--ink-walnut);
+			outline: 1px solid var(--ink-walnut);
+			outline-offset: -6px;
+		}
+
+		.screen .head.is-cartouche h2 {
+			font-size: clamp(1.7rem, 0.9rem + 1.55vw, 2.5rem);
+		}
+	}
+
 	.is-still .moment {
 		margin: 0;
 		padding-bottom: 2.5rem;

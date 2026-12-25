@@ -10,8 +10,8 @@ Inputs: static/data/wytham_trees.json and src/lib/data/sources.json (both in thi
 outlines from node_modules/world-atlas, and shadedrelief.jpg from the basemap-data package: Tom Patterson's
 Physical Map of the World, public domain (https://www.shadedrelief.com/world/use.html).
 
-Outputs: static/plates/*.webp, plus src/lib/data/wytham_wood.json and src/lib/data/reliefs.json, the figures
-and map positions the page needs. The same machine paints the same bytes every time. --check also accepts a
+Outputs: static/plates/*.webp, plus wytham_wood.json, clearing.json and reliefs.json in src/lib/data: the
+figures and map positions the page needs. The same machine paints the same bytes every time. --check also accepts a
 picture that differs by less than one level in 255 on average, because WebP encoders vary between versions.
 """
 
@@ -35,6 +35,7 @@ from PIL import Image  # noqa: E402
 
 import balance  # noqa: E402
 import clearing  # noqa: E402
+import radar  # noqa: E402
 import relief  # noqa: E402
 import wood  # noqa: E402
 
@@ -124,6 +125,15 @@ def paint_clearing() -> dict[Path, bytes]:
     return {
         PLATES / "clearing.webp": webp(picture, 640),
         PLATES / "clearing-360.webp": webp(picture, 360),
+        DATA / "clearing.json": pretty(
+            {
+                "generated_by": "pipeline/plates/make.py",
+                "stumps": round(km2 / STUMP_KM2),
+                "km2_per_stump": STUMP_KM2,
+                "radar_prints": {"columns": radar.COLUMNS, "rows": radar.ROWS},
+            }
+        ),
+        PLATES / "radar-prints.webp": webp(Image.fromarray(radar.sheet()), quality=66),
     }
 
 
@@ -137,16 +147,30 @@ def paint_relief() -> dict[Path, bytes]:
     home, region = (1, 53), (-50, 12, 75, 84)
     views = {
         # kind, pixels per unit, width, height, where the projection's origin falls, its centre, outlines
-        "world": ("ee", world, 1480, 720, 740, 360, (0, 0), "land-110m.json", None, 1.5),
-        "home": ("laea", EARTH_KM * 0.62, 2330, 1710, 930, 682, home, "land-50m.json", region, 1.25),
-        "mercator": ("mercator", EARTH_KM * 0.32, 2350, 1990, 960, 1010, home, "land-50m.json", region, 1.25),
+        "world": ("ee", world, 1480, 720, 740, 360, (0, 0), "land-50m.json", None, 1.5),
+        "home": ("laea", EARTH_KM * 0.78, 2930, 2150, 1170, 858, home, "land-10m.json", region, 1.25),
+        "mercator": ("mercator", EARTH_KM * 0.38, 2790, 2364, 1140, 1200, home, "land-10m.json", region, 1.25),
     }
     out, places = {}, {}
     for name, (kind, scale, w, h, x, y, centre, outline, bounds, contrast) in views.items():
-        a = relief.view(source, kind, scale, w, h, x, y, centre, outline, bounds=bounds, contrast=contrast)
-        picture = Image.fromarray(a, "RGBA")
-        out[PLATES / f"relief-{name}.webp"] = webp(picture, quality=80)
-        out[PLATES / f"relief-{name}-half.webp"] = webp(picture, w // 2, quality=80)
+        a = relief.view(
+            source,
+            kind,
+            scale,
+            w,
+            h,
+            x,
+            y,
+            centre,
+            outline,
+            bounds=bounds,
+            contrast=contrast,
+            brush=name != "world",
+            spread=0.62 if name == "world" else 1.0,
+        )
+        picture = Image.fromarray(a)
+        out[PLATES / f"relief-{name}.webp"] = webp(picture, quality=64)
+        out[PLATES / f"relief-{name}-half.webp"] = webp(picture, w // 2, quality=68)
         places[name] = {
             "width": w,
             "height": h,
@@ -155,6 +179,9 @@ def paint_relief() -> dict[Path, bytes]:
             "y": y,
             "centre": list(centre),
         }
+    tile = io.BytesIO()
+    Image.fromarray(relief.grain(), "RGBA").save(tile, "WEBP", lossless=True, method=6)
+    out[PLATES / "grain.webp"] = tile.getvalue()
     out[DATA / "reliefs.json"] = pretty({"generated_by": "pipeline/plates/make.py", **places})
     return out
 

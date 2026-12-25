@@ -335,24 +335,17 @@
 		left: 0;
 		transform: translateX(-50%);
 		padding: 0.34em 0.8em 0.4em 1.5em;
-		background: var(--paper-cardstock);
+		/* a luggage label: card, with a hole punched in it */
+		background: radial-gradient(
+			circle at 0.76em 50%,
+			var(--paper-vellum) 0.19em,
+			var(--border-control) 0.22em 0.28em,
+			var(--paper-cardstock) 0.31em
+		);
 		border: 1.2px solid var(--border-control);
 		white-space: nowrap;
 		line-height: 1.1;
 		color: var(--ink-sepia);
-	}
-
-	.tag::before {
-		content: '';
-		position: absolute;
-		left: 0.5em;
-		top: 50%;
-		width: 0.46em;
-		height: 0.46em;
-		margin-top: -0.24em;
-		border: 1.2px solid var(--border-control);
-		border-radius: 50%;
-		background: var(--paper-vellum);
 	}
 
 	.tag b {
