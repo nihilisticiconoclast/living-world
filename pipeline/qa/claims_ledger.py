@@ -1,4 +1,11 @@
 #!/usr/bin/env python3
+"""P5-10: write docs/CLAIMS.md, the fact-check ledger as readable tables, from data/claims.csv.
+
+One table row = one claim that isn't `derived`. Exits 1 if the CSV or a column is missing, or if a
+claim belongs to an Act this script doesn't know (it would otherwise vanish from the tables).
+
+    python3 -I pipeline/qa/claims_ledger.py     # from the repo root
+"""
 import csv
 import sys
 from pathlib import Path
@@ -19,6 +26,26 @@ REQUIRED_COLUMNS = (
     "status",
     "corrected_value",
 )
+
+
+# What `unit` holds when it only names the kind of value (src/lib/components/Fig.svelte keeps a similar list).
+LABELS = {"constant", "date", "degrees", "licence", "rank", "ratio", "text", "version", "years"}
+
+
+def with_unit(value, unit):
+    if not unit or unit in LABELS or value.endswith(unit):
+        return value
+    return value + ("" if unit == "%" else " ") + unit
+
+
+def show(value, unit):
+    """The value with its unit; `64; 10` in `dimensions; m` reads `64 dimensions; 10 m`."""
+    values, units = value.split("; "), unit.split("; ")
+    if len(values) == 1:
+        return with_unit(value, unit)
+    if len(units) == len(values):
+        return "; ".join(with_unit(v, u) for v, u in zip(values, units))
+    return "; ".join(v if any(c.isalpha() for c in v) else with_unit(v, unit) for v in values)
 
 
 def cell(value):
@@ -47,6 +74,11 @@ def main():
     except OSError as exc:
         print(f"error reading {CLAIMS}: {exc}", file=sys.stderr)
         return 1
+
+    for row in rows:
+        if row["act"] not in ACTS:
+            print(f"error: claim {row['claim_id']} has unknown act {row['act']!r}", file=sys.stderr)
+            return 1
 
     verified = sum(row["status"] == "verified" for row in rows)
     corrected = sum(row["status"] == "corrected" for row in rows)
@@ -77,7 +109,7 @@ def main():
         for row in act_rows:
             status = row["status"] or "open"
             raw_value = row["corrected_value"] if row["status"] == "corrected" else row["value"]
-            value = raw_value + (f" {row['unit']}" if row["unit"] else "")
+            value = show(raw_value, row["unit"])
             if row["source_title"] and row["source_url"]:
                 source = f"[{row['source_title']}]({row['source_url']})"
             else:
