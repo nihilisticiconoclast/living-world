@@ -97,6 +97,8 @@ Two days of lessons in one: CR 27 (judge the merge, not the branch) and CR 9 (th
 
 Either way the site looks built and the fonts are gone. What goes red (exit 1) is a check on the emitted CSS: exactly 5 font URLs, each under the base path and present in `build/`. That is now rule R7 in P0-13. This is CR 25 applied to my own briefs: a negative check goes into a brief only after it has been seen failing.
 
+**Again, 25 December 2026, the other way round (P5-11, #55).** I specified a check that could never *pass*: it filtered a lock-file diff by package name, but the lines it looked at don't contain the name. Mistral stopped and reported it instead of guessing. The same day P5-10 (#56) followed my brief to the letter and printed "26 January 2026 date", because I had never looked at what the `unit` column holds. **So: run every check in a brief, and every formatting rule on every row, before handing it over.**
+
 ### LW-7. Two green deploys racing for one site
 
 29 November 2026. After #17 merged, the live site served a Jekyll rendering of the repository (`/living-world/assets/css/style.css?v=62e7f38…`) instead of the SvelteKit build, and `/living-world/_app/version.json` returned 404. Nothing was wrong with #17. Since P0-09, **every push to `main` had triggered two deployments**: our `Deploy to GitHub Pages` workflow, and GitHub's built-in `pages build and deployment` (Jekyll, from the branch). Both concluded `success` on all four pushes (`e59efdc`, `0bc8979`, `e8f7150`, `62e7f38`). The site showed whichever finished last: ours on the first three, Jekyll on the fourth.
