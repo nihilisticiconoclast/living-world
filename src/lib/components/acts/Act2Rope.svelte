@@ -5,24 +5,165 @@
 	 * into one rope, cut in two at the large-tree threshold, and shown end-on in two cut faces.
 	 * Geometry lives in geo/rope.ts; every number in the text comes from the data or claims.csv.
 	 */
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { asset } from '$app/paths';
 	import Fig from '../Fig.svelte';
 	import { claim } from '../../data/claims.ts';
-	import { buildRope, extremeShares, type RopeModel, type TreeIn } from '../../geo/rope';
+	import { buildRope, extremeShares, type RopeModel, type Strand, type TreeIn } from '../../geo/rope';
 
 	type Dataset = { plot: { width_m: number; height_m: number }; trees: TreeIn[] };
+	type Palette = Record<1 | 2 | 3 | 4, string>;
 
-	let data = $state<Dataset | null>(null);
+	// Match the original CSS transition timing: 2.6 s draw + up to 0.9 s per-strand delay.
+	const DRAW_DURATION_MS = 2600;
+	const DRAW_DELAY_MAX_MS = 900;
+	const DRAW_TOTAL_MS = DRAW_DURATION_MS + DRAW_DELAY_MAX_MS;
+
+	// Exact solver for CSS cubic-bezier(0.45, 0.05, 0.25, 1).
+	const BX1 = 0.45;
+	const BY1 = 0.05;
+	const BX2 = 0.25;
+	const BY2 = 1.0;
+	const CX = 3 * BX1;
+	const BX = 3 * (BX2 - BX1) - CX;
+	const AX = 1 - CX - BX;
+	const CY = 3 * BY1;
+	const BY = 3 * (BY2 - BY1) - CY;
+	const AY = 1 - CY - BY;
+
+	function easeDraw(t: number): number {
+		if (t <= 0) return 0;
+		if (t >= 1) return 1;
+		let u = t;
+		for (let i = 0; i < 5; i++) {
+			const x = ((AX * u + BX) * u + CX) * u - t;
+			const dx = (3 * AX * u + 2 * BX) * u + CX;
+			u -= x / dx;
+		}
+		if (u < 0) u = 0;
+		else if (u > 1) u = 1;
+		return ((AY * u + BY) * u + CY) * u;
+	}
+
+	function readPalette(el: Element): Palette {
+		const cs = getComputedStyle(el);
+		return {
+			1: cs.getPropertyValue('--ramp-biomass-3').trim(),
+			2: cs.getPropertyValue('--ramp-biomass-5').trim(),
+			3: cs.getPropertyValue('--ramp-change-2').trim(),
+			4: cs.getPropertyValue('--ramp-change-1').trim()
+		};
+	}
+
+	function classAlpha(
+		cls: 1 | 2 | 3 | 4,
+		focus: 'all' | 'giants' | 'rest',
+		litTreeId: string | null
+	): number {
+		if (litTreeId !== null) return 0.12;
+		if (focus === 'giants' && cls !== 4) return 0.1;
+		if (focus === 'rest' && cls === 4) return 0.1;
+		return 0.78;
+	}
+
+	function strandAlpha(s: Strand, focus: 'all' | 'giants' | 'rest', litTreeId: string | null): number {
+		return classAlpha(s.cls, focus, litTreeId);
+	}
+
+	function addRangeToPath(ctx: CanvasRenderingContext2D, s: Strand, d0: number, d1: number): void {
+		const pts = s.points;
+		const cum = s.cumLen;
+		const n = cum.length;
+		if (n < 2 || d1 <= d0) return;
+
+		// Binary search for segment containing d0.
+		let lo = 0;
+		let hi = n - 2;
+		while (lo < hi) {
+			const mid = (lo + hi + 1) >> 1;
+			if (cum[mid] <= d0) lo = mid;
+			else hi = mid - 1;
+		}
+
+		const seg0 = cum[lo + 1] - cum[lo];
+		const f0 = seg0 > 0 ? Math.max(0, Math.min(1, (d0 - cum[lo]) / seg0)) : 0;
+		const sx = pts[lo * 2] + f0 * (pts[(lo + 1) * 2] - pts[lo * 2]);
+		const sy = pts[lo * 2 + 1] + f0 * (pts[(lo + 1) * 2 + 1] - pts[lo * 2 + 1]);
+
+		ctx.moveTo(sx, sy);
+
+		let j = lo + 1;
+		while (j < n - 1 && cum[j] < d1) {
+			ctx.lineTo(pts[j * 2], pts[j * 2 + 1]);
+			j++;
+		}
+		const seg1 = cum[j] - cum[j - 1];
+		const f1 = seg1 > 0 ? Math.max(0, Math.min(1, (d1 - cum[j - 1]) / seg1)) : 1;
+		const ex = pts[(j - 1) * 2] + f1 * (pts[j * 2] - pts[(j - 1) * 2]);
+		const ey = pts[(j - 1) * 2 + 1] + f1 * (pts[j * 2 + 1] - pts[(j - 1) * 2 + 1]);
+		ctx.lineTo(ex, ey);
+	}
+
+	function strokeRange(ctx: CanvasRenderingContext2D, s: Strand, d0: number, d1: number): void {
+		ctx.beginPath();
+		addRangeToPath(ctx, s, d0, d1);
+		ctx.stroke();
+	}
+
+	type DrawBucket = { cls: 1 | 2 | 3 | 4; width: number; indices: number[] };
+
+	/** Group strands by (colour class, width rounded to 0.25) so each frame batches into ~25 strokes. */
+	function buildBuckets(strands: Strand[]): DrawBucket[] {
+		const map = new Map<string, DrawBucket>();
+		for (let i = 0; i < strands.length; i++) {
+			const s = strands[i];
+			const q = Math.round(s.width * 4) / 4;
+			const key = `${s.cls}:${q}`;
+			let b = map.get(key);
+			if (!b) {
+				b = { cls: s.cls, width: q, indices: [] };
+				map.set(key, b);
+			}
+			b.indices.push(i);
+		}
+		return Array.from(map.values()).sort((a, b) => a.cls - b.cls || a.width - b.width);
+	}
+
+	function strokeFull(ctx: CanvasRenderingContext2D, s: Strand): void {
+		const pts = s.points;
+		const n = pts.length;
+		if (n < 4) return;
+		ctx.beginPath();
+		ctx.moveTo(pts[0], pts[1]);
+		for (let i = 2; i < n; i += 2) {
+			ctx.lineTo(pts[i], pts[i + 1]);
+		}
+		ctx.stroke();
+	}
+
+	let data = $state.raw<Dataset | null>(null);
 	let failed = $state(false);
 	let plateW = $state(0);
 	let reducedMotion = $state(false);
 	let armed = $state(false);
 	let drawn = $state(false);
+	let settled = $state(false);
 	let inView = $state(false);
 	let sectionEl: HTMLElement | undefined = $state();
+	let canvasEl: HTMLCanvasElement | undefined = $state();
+	let svgEl: SVGSVGElement | undefined = $state();
 	let litId = $state<string | null>(null);
 	let focusGroup = $state<'all' | 'giants' | 'rest'>('all');
+
+	// Non-reactive canvas animation state (kept off Svelte proxies to avoid per-frame overhead).
+	let drawnFrac = new Float32Array(0);
+	let animDone = false;
+	let palette: Palette | null = null;
+	let backingW = 0;
+	let backingH = 0;
+	let scaleX = 1;
+	let scaleY = 1;
+	let lastFocusKey = '';
 
 	const thresholdClaim = claim('wytham-large-tree-diameter');
 	const threshold = thresholdClaim ? Number(thresholdClaim.value) : null;
@@ -75,6 +216,68 @@
 		if (reducedMotion) return;
 		drawn = false;
 		requestAnimationFrame(() => requestAnimationFrame(() => (drawn = true)));
+	}
+
+	function syncCanvasSize(m: RopeModel): boolean {
+		if (!canvasEl) return false;
+		const target = svgEl ?? canvasEl;
+		const rect = target.getBoundingClientRect();
+		const dpr = window.devicePixelRatio || 1;
+		const bw = Math.round(rect.width * dpr);
+		const bh = Math.round(rect.height * dpr);
+		if (bw <= 0 || bh <= 0) return false;
+		if (canvasEl.width !== bw || canvasEl.height !== bh) {
+			canvasEl.width = bw;
+			canvasEl.height = bh;
+		}
+		backingW = bw;
+		backingH = bh;
+		scaleX = bw / m.width;
+		scaleY = bh / m.height;
+		return true;
+	}
+
+	function clearCanvas() {
+		if (!canvasEl) return;
+		const ctx = canvasEl.getContext('2d');
+		if (!ctx) return;
+		ctx.setTransform(1, 0, 0, 1, 0, 0);
+		ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
+	}
+
+	function redrawToCurrent(
+		m: RopeModel,
+		focus: 'all' | 'giants' | 'rest',
+		litTreeId: string | null,
+		full: boolean
+	) {
+		if (!canvasEl || !sectionEl) return;
+		if (!syncCanvasSize(m)) return;
+		const ctx = canvasEl.getContext('2d');
+		if (!ctx) return;
+		palette = readPalette(sectionEl);
+
+		ctx.setTransform(1, 0, 0, 1, 0, 0);
+		ctx.clearRect(0, 0, backingW, backingH);
+		ctx.setTransform(scaleX, 0, 0, scaleY, 0, 0);
+		ctx.lineCap = 'round';
+		ctx.lineJoin = 'round';
+
+		const strands = m.strands;
+		for (let i = 0; i < strands.length; i++) {
+			const frac = full ? 1 : drawnFrac[i] ?? 0;
+			if (frac <= 0) continue;
+			const s = strands[i];
+			ctx.strokeStyle = palette[s.cls];
+			ctx.lineWidth = s.width;
+			ctx.globalAlpha = strandAlpha(s, focus, litTreeId);
+			if (frac >= 1) {
+				strokeFull(ctx, s);
+			} else {
+				const total = s.cumLen[s.cumLen.length - 1];
+				strokeRange(ctx, s, 0, frac * total);
+			}
+		}
 	}
 
 	onMount(() => {
@@ -131,11 +334,150 @@
 		};
 	});
 
-	// Draw in once the strands exist and the plate is in view; the two frames let the strands
-	// paint in their undrawn state first, so the transition runs.
+	// Draw in once the strands exist and the plate is in view; the two frames let the plate
+	// settle into its initial state first, matching the original trigger timing.
 	$effect(() => {
 		if (model && inView && !drawn) {
 			requestAnimationFrame(() => requestAnimationFrame(() => (drawn = true)));
+		}
+	});
+
+	// Keep the canvas backing dimensions locked to CSS size × devicePixelRatio on resize.
+	$effect(() => {
+		const m = model;
+		const target = svgEl;
+		if (!m || !target || !canvasEl || typeof ResizeObserver !== 'function') return;
+		const ro = new ResizeObserver(() => {
+			const prevW = backingW;
+			const prevH = backingH;
+			if (!syncCanvasSize(m)) return;
+			if (backingW !== prevW || backingH !== prevH) {
+				const drawingNow = untrack(() => drawn && !settled && !reducedMotion);
+				if (drawingNow) {
+					redrawToCurrent(
+						m,
+						untrack(() => focusGroup),
+						untrack(() => litId),
+						false
+					);
+				}
+			}
+		});
+		ro.observe(target);
+		return () => ro.disconnect();
+	});
+
+	// Run the incremental canvas draw-in (or immediate full render under reduced motion).
+	$effect(() => {
+		const m = model;
+		const cv = canvasEl;
+		const isDrawn = drawn;
+		const isReduced = reducedMotion;
+		if (!m || !cv || !sectionEl) return;
+
+		if (drawnFrac.length !== m.strands.length) {
+			drawnFrac = new Float32Array(m.strands.length);
+		}
+
+		if (isReduced) {
+			drawnFrac.fill(1);
+			animDone = true;
+			settled = true;
+			syncCanvasSize(m);
+			return;
+		}
+
+		if (!isDrawn) {
+			drawnFrac.fill(0);
+			animDone = false;
+			settled = false;
+			syncCanvasSize(m);
+			clearCanvas();
+			return;
+		}
+
+		if (!syncCanvasSize(m)) return;
+		const ctx = cv.getContext('2d');
+		if (!ctx) return;
+
+		palette = readPalette(sectionEl);
+		drawnFrac.fill(0);
+		animDone = false;
+		settled = false;
+		clearCanvas();
+
+		const strands = m.strands;
+		const buckets = buildBuckets(strands);
+		const t0 = performance.now();
+		let rafId = 0;
+
+		const step = (now: number) => {
+			const elapsed = now - t0;
+			const focus = untrack(() => focusGroup);
+			const litTreeId = untrack(() => litId);
+			const pal = palette!;
+
+			ctx.setTransform(scaleX, 0, 0, scaleY, 0, 0);
+			ctx.lineCap = 'butt';
+			ctx.lineJoin = 'round';
+
+			for (let bi = 0; bi < buckets.length; bi++) {
+				const b = buckets[bi];
+				const indices = b.indices;
+				let any = false;
+				ctx.beginPath();
+				for (let k = 0; k < indices.length; k++) {
+					const i = indices[k];
+					const s = strands[i];
+					const u = (elapsed - s.delay * DRAW_DELAY_MAX_MS) / DRAW_DURATION_MS;
+					if (u <= 0) continue;
+					const next = u >= 1 ? 1 : easeDraw(u);
+					const prev = drawnFrac[i];
+					if (next <= prev + 1e-4) continue;
+					const total = s.cumLen[s.cumLen.length - 1];
+					addRangeToPath(ctx, s, prev * total, next * total);
+					drawnFrac[i] = next;
+					any = true;
+				}
+				if (any) {
+					ctx.strokeStyle = pal[b.cls];
+					ctx.lineWidth = b.width;
+					ctx.globalAlpha = classAlpha(b.cls, focus, litTreeId);
+					ctx.stroke();
+				}
+			}
+
+			if (elapsed < DRAW_TOTAL_MS) {
+				rafId = requestAnimationFrame(step);
+			} else {
+				rafId = 0;
+				animDone = true;
+				drawnFrac.fill(1);
+				// Hand off to the static vector SVG strands once the draw-in completes.
+				settled = true;
+			}
+		};
+
+		rafId = requestAnimationFrame(step);
+		return () => {
+			if (rafId) {
+				cancelAnimationFrame(rafId);
+				rafId = 0;
+			}
+		};
+	});
+
+	// Repaint canvas strands if hover or group highlight changes mid-draw (after settle, SVG handles it).
+	$effect(() => {
+		const focus = focusGroup;
+		const litTreeId = litId;
+		const key = `${focus}|${litTreeId ?? ''}`;
+		if (key === lastFocusKey) return;
+		lastFocusKey = key;
+		const m = untrack(() => model);
+		const drawing = untrack(() => drawn && !settled && !reducedMotion);
+		if (m && canvasEl && drawing) {
+			redrawToCurrent(m, focus, litTreeId, false);
 		}
 	});
 </script>
@@ -172,6 +514,7 @@
 	class:is-portrait={orientation === 'portrait'}
 	class:is-armed={armed}
 	class:is-drawn={drawn || reducedMotion}
+	class:is-settled={settled || reducedMotion}
 	aria-labelledby="rope-heading"
 	bind:this={sectionEl}
 >
@@ -187,6 +530,24 @@
 
 		{#if model}
 			<div class="rope-stage">
+			{#if !settled && !reducedMotion}
+				<svg
+					class="rope-bg"
+					viewBox={`0 0 ${model.width} ${model.height}`}
+					aria-hidden="true"
+				>
+					<path class="plot-ground" d={model.plotOutline} />
+					<path class="plot-grid" d={model.plotGrid} />
+				</svg>
+			{/if}
+
+			<canvas
+				class="rope-canvas"
+				class:is-settled={settled || reducedMotion}
+				aria-hidden="true"
+				bind:this={canvasEl}
+			></canvas>
+
 			<svg
 				class="rope-svg"
 				viewBox={`0 0 ${model.width} ${model.height}`}
@@ -195,6 +556,7 @@
 				onpointerover={pick}
 				onpointerdown={pick}
 				onpointerleave={() => (litId = null)}
+				bind:this={svgEl}
 			>
 				<title id="rope-svg-title">
 					{model.totals.count} live trees in Wytham Woods drawn as strands of one rope, cut into two
@@ -207,26 +569,22 @@
 					woody volume, and {model.faces[1].count} other trees holding {pct(model.faces[1].share)}.
 				</desc>
 
-				<path class="plot-ground" d={model.plotOutline} />
-				<path class="plot-grid" d={model.plotGrid} />
+				{#if settled || reducedMotion}
+					<path class="plot-ground" d={model.plotOutline} />
+					<path class="plot-grid" d={model.plotGrid} />
 
-				<g
-					class="strands"
-					data-focus={litId ? 'one' : focusGroup}
-					style:--n={model.strands.length}
-				>
-					{#each model.strands as s (s.id)}
-						<path
-							class={`strand c${s.cls}`}
-							data-id={s.id}
-							data-group={s.group}
-							d={s.d}
-							stroke-width={s.width}
-							pathLength="1"
-							style:--d={s.delay}
-						/>
-					{/each}
-				</g>
+					<g class="strands" data-focus={litId ? 'one' : focusGroup}>
+						{#each model.strands as s (s.id)}
+							<path
+								class={`strand c${s.cls}`}
+								data-id={s.id}
+								data-group={s.group}
+								d={s.d}
+								stroke-width={s.width}
+							/>
+						{/each}
+					</g>
+				{/if}
 
 				{#if lit}
 					<path class="strand-lit" d={lit.d} stroke-width={Math.max(2.5, lit.width)} />
@@ -256,18 +614,20 @@
 						/>
 						<ellipse class="face-wood" cx={f.cx} cy={f.cy} rx={f.rx} ry={f.ry} />
 					{/each}
-					{#each model.strands as s (s.id)}
-						<ellipse
-							class={`face-dot c${s.cls}`}
-							class:is-lit={s.id === litId}
-							data-id={s.id}
-							data-group={s.group}
-							cx={s.face.cx}
-							cy={s.face.cy}
-							rx={Math.max(0.6, s.face.rx)}
-							ry={Math.max(0.6, s.face.ry)}
-						/>
-					{/each}
+					<g class="face-dots-reveal">
+						{#each model.strands as s (s.id)}
+							<ellipse
+								class={`face-dot c${s.cls}`}
+								class:is-lit={s.id === litId}
+								data-id={s.id}
+								data-group={s.group}
+								cx={s.face.cx}
+								cy={s.face.cy}
+								rx={Math.max(0.6, s.face.rx)}
+								ry={Math.max(0.6, s.face.ry)}
+							/>
+						{/each}
+					</g>
 				</g>
 
 				{#if orientation === 'portrait'}
@@ -413,7 +773,22 @@
 		margin: 0;
 	}
 
+	.rope-bg,
+	.rope-canvas {
+		position: absolute;
+		inset: 0;
+		display: block;
+		width: 100%;
+		height: 100%;
+		pointer-events: none;
+	}
+
+	.rope-canvas.is-settled {
+		visibility: hidden;
+	}
+
 	.rope-svg {
+		position: relative;
 		display: block;
 		width: 100%;
 		height: auto;
@@ -433,7 +808,7 @@
 		stroke-width: 0.6;
 	}
 
-	/* Strands: colour by diameter class, drawn in on first view. */
+	/* Strands: canvas draws them smoothly on first view, then static SVG takes over. */
 	.strand {
 		fill: none;
 		stroke-linecap: round;
@@ -469,23 +844,11 @@
 		fill: none;
 	}
 
-	.rope.is-armed .strand {
-		stroke-dasharray: 1 1;
-		stroke-dashoffset: 1;
-	}
-
-	.rope.is-armed.is-drawn .strand {
-		stroke-dashoffset: 0;
-		transition:
-			stroke-dashoffset 2.6s cubic-bezier(0.45, 0.05, 0.25, 1) calc(var(--d) * 0.9s),
-			opacity 0.25s ease;
-	}
-
-	.rope.is-armed .faces .face-dot {
+	.rope.is-armed .face-dots-reveal {
 		opacity: 0;
 	}
 
-	.rope.is-armed.is-drawn .faces .face-dot {
+	.rope.is-armed.is-drawn .face-dots-reveal {
 		opacity: 1;
 		transition: opacity 0.6s ease 2.9s;
 	}
@@ -756,6 +1119,7 @@
 
 	@media (prefers-reduced-motion: reduce) {
 		.strand,
+		.face-dots-reveal,
 		.dot,
 		.face-dot {
 			transition: none;
