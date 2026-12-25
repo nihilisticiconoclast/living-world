@@ -2,7 +2,7 @@
 
 This file is the single source of truth for how the site looks, moves and reads. **Every UI task must follow it exactly.** Only Claude edits this file. If you think a rule is wrong, say so in your PR description and do not work around it.
 
-**House style first (29 November 2026).** The page uses James's cuddly-lamp house style ("Tunnel"): its `tokens.css` and `tunnel-figure.js` are linked from jsDelivr in `src/app.html` and are the locked layer: paper, ink, Fraunces / Public Sans / IBM Plex Mono, hard edges, one red route element, the house mark in the masthead and a seeded doodle. `src/lib/styles/house.css` maps this file's paper, ink and type token names onto the house tokens, so existing components follow it. Where this file and the house style disagree on paper, ink or type, the house style wins, including the house eyebrow (small spaced capitals, from cuddly-lamp's own `.eyebrow`). **Accents are not mapped** (LW-12): the house teal, red and amber fail contrast on the house paper as text or data marks, so text, links, data and active controls keep this file's moss, sienna and radar ochre. The house red is used only for the one primary action. The data ramps (§2.2) stay as they are. Painted plates come from Gemini as layered artwork (`tasks/ART-01.md`), and pages use the full width of the screen.
+**House style first (29 November 2026).** The page uses James's cuddly-lamp house style ("Tunnel"): its `tokens.css` and `tunnel-figure.js` are linked from jsDelivr in `src/app.html` and are the locked layer: paper, ink, Fraunces / Public Sans / IBM Plex Mono, hard edges, one red route element, the house mark in the masthead and a seeded doodle. `src/lib/styles/house.css` maps this file's paper, ink and type token names onto the house tokens, so existing components follow it. Where this file and the house style disagree on paper, ink or type, the house style wins, including the house eyebrow (small spaced capitals, from cuddly-lamp's own `.eyebrow`). **Accents are not mapped** (LW-12): the house teal, red and amber fail contrast on the house paper as text or data marks, so text, links, data and active controls keep this file's moss, sienna and radar ochre. The house red (`--route`, "the single red line") is used only for the one primary action and, on a plate, for the one route the reader is following (the threads in *The same hug*, P2-19). The data ramps (§2.2) stay as they are. Painted plates come from Gemini as layered artwork (`tasks/ART-01.md`), and pages use the full width of the screen.
 
 Reference style: National Geographic's *Executive Antique* map style, the engraved cross-sections of Humboldt's *Tableau Physique*, and print-era scale illustration. The site should feel like a fold-out map on warm paper, not a web app.
 
@@ -69,6 +69,11 @@ The bin edges are a starting point. Finalise them once the CCI data distribution
 
 The two ends have almost the same lightness (ΔL\* 0.31), so in greyscale loss and gain are told apart only by labels. That is why the legend rule below is mandatory.
 
+**Dry to wet, diverging around straw, 9 stops, driest home → wettest** (P2-19, *The same hug*):
+`#96361B` (driest) · `#BF5A20` (very dry) · `#DD8A2C` (dry) · `#E0AE45` (fairly dry) · `#B9AE55` (middling) · `#7F9F62` (fairly wet) · `#3F8168` (wet) · `#1F6153` (very wet) · `#123F38` (wettest)
+
+Used in 24 interpolated steps (`rampSteps` in `src/lib/geo/hug.ts`). The dry and wet arms stay apart for every kind of colour vision (closest mirrored pair ΔE2000 11.58, stops 4 and 6 under protanopia). Neighbours near the pivot do blur (stops 4 and 5: 3.50 under protanopia), so this ramp never carries meaning alone: position must carry the same order, and both ends are labelled.
+
 Ramp rules:
 - Lightness must change monotonically along a sequential ramp.
 - Never put a sequential ramp in rainbow order or use red against green.
@@ -94,6 +99,8 @@ Banned hue range for any colour: HSL hue 180°–260° at saturation > 12%. Ever
 | **Newsreader** (variable, optical size) | 400, 400 italic, 600, 700 | Headlines, body text, captions, *physical geography labels* |
 | **Jost** | 400, 500 | Human and political map labels, UI controls, scale bars, legends |
 | **IBM Plex Mono** | 400 | Coordinates, radar bands, live numbers, *k*(φ), areas. Always `font-variant-numeric: tabular-nums` |
+
+**One self-hosted face (P2-19):** the house import loads Fraunces upright only, so `font-style: italic` was a slanted fake. `src/lib/assets/fraunces-italic.woff2` is a 14 KB subset of the true italic (weight 500, basic Latin, SIL OFL), used through `--font-place` for species and place names. If cuddly-lamp ever loads the italic itself, delete this one.
 
 Fallback stacks: `Newsreader, Georgia, serif` · `Jost, "Futura", "Century Gothic", sans-serif` · `"IBM Plex Mono", ui-monospace, monospace`.
 

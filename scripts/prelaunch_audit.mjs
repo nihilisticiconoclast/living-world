@@ -32,6 +32,7 @@ const VIEWPORTS = [
 ];
 const SECTIONS = [
 	['act2', '.act2'],
+	['hug', '.hug'],
 	['rope', '.rope'],
 	['pledge', '.pledge'],
 	['act3', '.act3']
@@ -43,7 +44,11 @@ const US_WORDS = [
 	'organized', 'recognize', 'recognized', 'analyze', 'analyzed', 'modeled', 'modeling', 'labeled',
 	'labeling', 'traveled', 'program', 'defense', 'license', 'catalog', 'artifact', 'fiber',
 	'harbor', 'kilometer', 'kilometers', 'centimeter', 'centimeters', 'visualize', 'visualization',
-	'optimize', 'emphasize', 'realize', 'realized', 'quantize', 'quantized', 'percent'
+	'optimize', 'emphasize', 'realize', 'realized', 'quantize', 'quantized', 'percent',
+	'aluminum', 'analog', 'caliber', 'canceled', 'canceling', 'catalogs', 'cozy', 'endeavor', 'flavor', 'fulfill',
+	'honor', 'honors', 'humor', 'jewelry', 'labor', 'leveled', 'maneuver', 'mold', 'odor', 'pajamas',
+	'plow', 'rumor', 'signaled', 'skeptical', 'theater', 'totaled', 'traveling', 'vapor', 'apologize', 'criticize',
+	'minimize', 'maximize', 'prioritize', 'summarize', 'utilize', 'categorize', 'characterize', 'standardize', 'offense', 'aging'
 ];
 
 async function loadPlaywright() {

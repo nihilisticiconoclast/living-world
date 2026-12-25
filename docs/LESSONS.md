@@ -97,6 +97,8 @@ Two days of lessons in one: CR 27 (judge the merge, not the branch) and CR 9 (th
 
 Either way the site looks built and the fonts are gone. What goes red (exit 1) is a check on the emitted CSS: exactly 5 font URLs, each under the base path and present in `build/`. That is now rule R7 in P0-13. This is CR 25 applied to my own briefs: a negative check goes into a brief only after it has been seen failing.
 
+**Again, 25 December 2026, the other way round (P5-11, #55).** I specified a check that could never *pass*: it filtered a lock-file diff by package name, but the lines it looked at don't contain the name. Mistral stopped and reported it instead of guessing. The same day P5-10 (#56) followed my brief to the letter and printed "26 January 2026 date", because I had never looked at what the `unit` column holds. **So: run every check in a brief, and every formatting rule on every row, before handing it over.**
+
 ### LW-7. Two green deploys racing for one site
 
 29 November 2026. After #17 merged, the live site served a Jekyll rendering of the repository (`/living-world/assets/css/style.css?v=62e7f38…`) instead of the SvelteKit build, and `/living-world/_app/version.json` returned 404. Nothing was wrong with #17. Since P0-09, **every push to `main` had triggered two deployments**: our `Deploy to GitHub Pages` workflow, and GitHub's built-in `pages build and deployment` (Jekyll, from the branch). Both concluded `success` on all four pushes (`e59efdc`, `0bc8979`, `e8f7150`, `62e7f38`). The site showed whichever finished last: ours on the first three, Jekyll on the fourth.
@@ -136,3 +138,24 @@ Nobody had suspected the proxy. It only showed up because the long-task script t
 
 **Second lesson from the same PR:** clipping a projection (`clipExtent`) also clips the probe that `localAreaScale` measures, so an off-screen probe has zero area and the component throws. Keep measurement projections unclipped and clip only the one you draw with. No unit test caught this; the perf script did, because Act III disappeared halfway through its run.
 
+### LW-14. The licence belongs to the column, not the file
+
+25 December 2026 (P2-19). The Tallo tree database is CC BY 4.0, so the plate looked clear to publish. But the plate is *ordered* by a column that isn't in that release. The aridity index sits in the authors' GitHub repository (GPL-3.0), extracted from a dataset "provided for non-commercial use". It only came to light when writing `ATTRIBUTION.md` field by field, before anything was committed.
+
+The site now ships each tree's place in the order and a colour step, never an index value. "Of the tropics" is decided from latitude, not from the GPL table's biome column.
+
+**Rule:** before committing derived data, trace **every column** to where it came from and that source's terms. One file can carry three licences.
+
+### LW-15. Taking the neighbour away let the next one in
+
+25 December 2026 (P2-19). Scrolling to the new plate on a desktop screen gave a worst task of **461 ms**. A profile by function name showed most of it was `buildRope`: the next plate down was already within its loading distance. So the script removed the rope and measured again: **349–378 ms**. That was `buildPledge`: with the rope gone, the Europe plate had slid up into range. With 5,000 px of blank space under the plate instead, its own worst task was **118–155 ms**.
+
+**Rule:** isolate by adding space, not by removing things. Before believing a phase's name, look at which functions ran in it.
+
+### LW-16. An effect that reads a width runs on every pixel
+
+25 December 2026 (P2-19). The effect that fetched the drawing for "this screen's layout" also read the exact width, only to check it wasn't zero. Every pixel of a window drag therefore fetched the sheet, rebuilt 4,136 leaves and repainted: **130–190 ms per step**. Every test passed, and nothing looked wrong until a script dragged the window.
+
+Deriving the *layout name* and reading only that, and repainting once a resize settles, brought it to **no long tasks at all**.
+
+**Rule:** make an effect depend on the thing it needs (which layout?), not on the number behind it (how many pixels?). A `$derived` value stops the ripple when its answer hasn't changed.
