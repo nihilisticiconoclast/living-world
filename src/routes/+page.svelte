@@ -2,6 +2,7 @@
 	import OpeningPlate from '#lib/components/OpeningPlate.svelte';
 	import Act2BusScale from '#lib/components/acts/Act2BusScale.svelte';
 	import Act3TrueSizeDrag from '#lib/components/acts/Act3TrueSizeDrag.svelte';
+	import Act2SameHug from '#lib/components/acts/Act2SameHug.svelte';
 	import Act2Rope from '#lib/components/acts/Act2Rope.svelte';
 	import Act2Pledge from '#lib/components/acts/Act2Pledge.svelte';
 	import Fig from '#lib/components/Fig.svelte';
@@ -157,6 +158,10 @@
 
 <section class="act-wrap">
 	<Act2BusScale />
+</section>
+
+<section class="act-wrap act-wrap-full">
+	<Act2SameHug />
 </section>
 
 <section class="act-wrap">
@@ -335,6 +340,11 @@
 		padding: clamp(3rem, 7vw, 7rem) clamp(1rem, 3vw, 3rem) 0;
 		max-width: 120rem;
 		margin-inline: auto;
+	}
+	/* A plate on its own sheet of paper, from edge to edge. */
+	.act-wrap-full {
+		max-width: none;
+		padding-inline: 0;
 	}
 
 	.colophon {
