@@ -32,6 +32,7 @@ const VIEWPORTS = [
 ];
 const SECTIONS = [
 	['act2', '.act2'],
+	['hug', '.hug'],
 	['rope', '.rope'],
 	['pledge', '.pledge'],
 	['act3', '.act3']

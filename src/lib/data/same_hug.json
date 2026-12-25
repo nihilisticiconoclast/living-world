@@ -1,0 +1,68 @@
+{
+  "generated_by": "pipeline/same_hug.py",
+  "trees": 4136,
+  "countries": 52,
+  "trunk_cm": [
+    39,
+    41
+  ],
+  "shortest_m": 2.9,
+  "tallest_m": 50.6,
+  "rain_over_thirst": [
+    0.5,
+    1.0,
+    1.5
+  ],
+  "dry_trees": 1355,
+  "dry_typical_m": 9.5,
+  "elsewhere_typical_m": 23.2,
+  "spain_share": 0.3651,
+  "spain_half_metre_share": 0.9788,
+  "marks": {
+    "shortest": 1129,
+    "tallest": 3659,
+    "pine_spain": 1577,
+    "pine_poland": 2007,
+    "wytham": [
+      2271,
+      2272,
+      2273,
+      2274
+    ]
+  },
+  "pines_m": {
+    "spain": 14.5,
+    "poland": 31.9
+  },
+  "wytham": [
+    {
+      "tree": "sycamore",
+      "height_m": 25.0
+    },
+    {
+      "tree": "hawthorn",
+      "height_m": 11.5
+    },
+    {
+      "tree": "beech",
+      "height_m": 25.5
+    },
+    {
+      "tree": "English oak",
+      "height_m": 22.2
+    }
+  ],
+  "holm_oaks_spain_typical_m": 7.0,
+  "leaf_shapes": [
+    257,
+    914,
+    383,
+    301,
+    728,
+    183,
+    54,
+    150,
+    692,
+    474
+  ]
+}

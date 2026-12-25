@@ -1,7 +1,7 @@
 """Colour-vision deficiency (CVD) and greyscale audit for DESIGN.md §2.2 ramps.
 
-Parses the biomass sequential ramp (7 stops) and ten-year change diverging ramp
-(5 stops) directly from DESIGN.md, simulates normal vision, protanopia,
+Parses the biomass sequential ramp (7 stops), the ten-year change diverging ramp
+(5 stops) and the dry-to-wet ramp (9 stops, P2-19) directly from DESIGN.md, simulates normal vision, protanopia,
 deuteranopia, tritanopia (Machado et al. 2009 at severity 100 via colorspacious)
 and greyscale (CIELAB L* only), computes CIELAB L* and CIEDE2000 ΔE (or |ΔL*|
 in greyscale) between adjacent stops, and writes a deterministic Markdown report
@@ -47,7 +47,7 @@ class RampStop:
 class Ramp:
     key: str
     title: str
-    kind: str  # "sequential" or "diverging"
+    kind: str  # "sequential", "diverging" or "mirrored" (two arms about a middle stop)
     stops: list[RampStop]
 
 
@@ -62,7 +62,7 @@ class LowFlag:
 
 
 def parse_ramps_from_design(design_path: Path) -> list[Ramp]:
-    """Parse both §2.2 data ramps directly from DESIGN.md."""
+    """Parse the three §2.2 data ramps directly from DESIGN.md."""
     text = design_path.read_text(encoding="utf-8")
 
     section_match = re.search(
@@ -108,6 +108,18 @@ def parse_ramps_from_design(design_path: Path) -> list[Ramp]:
         for i, (hx, lbl) in enumerate(change_pairs, start=1)
     ]
 
+    # Parse Dry to wet line: `#96361B` (driest) · ...
+    dry_block_match = re.search(r"\*\*Dry to wet.*?\n([^\n]+)", section, flags=re.DOTALL)
+    if not dry_block_match:
+        raise ValueError("Could not locate dry-to-wet ramp line in DESIGN.md §2.2")
+    dry_pairs = re.findall(r"`(#[0-9A-Fa-f]{6})`\s*\(([^)]+)\)", dry_block_match.group(1))
+    if len(dry_pairs) != 9:
+        raise ValueError(f"Expected 9 dry-to-wet ramp stops in DESIGN.md §2.2, found {len(dry_pairs)}")
+    dry_stops = [
+        RampStop(index=i, hex_code=hx.upper(), label=lbl.strip())
+        for i, (hx, lbl) in enumerate(dry_pairs, start=1)
+    ]
+
     return [
         Ramp(
             key="biomass",
@@ -120,6 +132,12 @@ def parse_ramps_from_design(design_path: Path) -> list[Ramp]:
             title="Ten-year change (diverging, 5 stops)",
             kind="diverging",
             stops=change_stops,
+        ),
+        Ramp(
+            key="dry",
+            title="Dry to wet (diverging around straw, 9 stops)",
+            kind="mirrored",
+            stops=dry_stops,
         ),
     ]
 
@@ -270,6 +288,7 @@ def build_report(ramps: list[Ramp]) -> str:
     low_flags: list[LowFlag] = []
     monotonicity_results: list[tuple[str, bool, list[str]]] = []
     change_span_rows: list[tuple[str, str, float, float, float]] = []
+    mirror_rows: list[tuple[str, str, list[float]]] = []
 
     ramp_sections: list[str] = []
 
@@ -356,6 +375,18 @@ def build_report(ramps: list[Ramp]) -> str:
                 )
                 lines.append("")
 
+            if ramp.kind == "mirrored":
+                last = len(labs) - 1
+                pairs = [(i, last - i) for i in range(len(labs) // 2)]
+                gaps = [pair_distance(labs[a], labs[b], cond_key) for a, b in pairs]
+                mirror_rows.append((cond_label, metric_name, gaps))
+                lines.append(
+                    f"**Mirrored stops ({metric_name}):** "
+                    + " · ".join(f"stop {a + 1} vs stop {b + 1} = **{g:.2f}**" for (a, b), g in zip(pairs, gaps))
+                    + "."
+                )
+                lines.append("")
+
         ramp_sections.append("\n".join(lines).rstrip())
 
     # Assemble header + summary + detailed tables
@@ -417,6 +448,18 @@ def build_report(ramps: list[Ramp]) -> str:
         out.append(
             f"| {cond_label} | {metric_name} | {e2e:.2f} | {s1_s3:.2f} | {s3_s5:.2f} |"
         )
+
+    out.extend(
+        [
+            "",
+            "### Dry-to-wet ramp: can a dry leaf be mistaken for an equally dark wet one?",
+            "",
+            "| Condition | Metric | Stop 1 vs 9 | Stop 2 vs 8 | Stop 3 vs 7 | Stop 4 vs 6 |",
+            "|---|---|---:|---:|---:|---:|",
+        ]
+    )
+    for cond_label, metric_name, gaps in mirror_rows:
+        out.append(f"| {cond_label} | {metric_name} | " + " | ".join(f"{g:.2f}" for g in gaps) + " |")
 
     out.extend(["", "---", ""])
     out.append("\n\n---\n\n".join(ramp_sections))

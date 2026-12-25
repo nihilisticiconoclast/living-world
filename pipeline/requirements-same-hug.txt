@@ -1,0 +1,4 @@
+# For pipeline/same_hug.py. Pinned: the branches are grown with floating-point steps, so another
+# version could move a twig by a fraction of a pixel and change the files.
+numpy==2.5.3
+scipy==1.18.1
