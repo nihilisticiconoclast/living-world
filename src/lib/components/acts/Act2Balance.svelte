@@ -2,7 +2,8 @@
 	import Cite from '#lib/components/Cite.svelte';
 	import Fig from '#lib/components/Fig.svelte';
 	import Stage from '#lib/components/Stage.svelte';
-	import { claimYear, num } from '#lib/data/claims.ts';
+	import { claim, claimYear, num } from '#lib/data/claims.ts';
+	import { about, portion } from '#lib/data/words.ts';
 	import facts from '#lib/data/wytham_wood.json';
 	import { plotLoad } from '#lib/geo/balance.ts';
 	import Balance from './Balance.svelte';
@@ -12,7 +13,10 @@
 	const laser = plotLoad(num('wytham-agb-tls') ?? 0, hectares, bus);
 	const formulas = plotLoad(num('wytham-agb-allometric') ?? 0, hectares, bus);
 	const giants = (num('wytham-large-tree-biomass-share') ?? 0) / 100;
+	const share = portion(giants * 100);
 	const formulaYear = claimYear('wytham-agb-allometric');
+	const [pitchLong = NaN, pitchWide = NaN] = String(claim('football-pitch-dimensions')?.value).match(/\d+/g)?.map(Number) ?? [];
+	const pitches = (hectares * 10_000) / (pitchLong * pitchWide);
 
 	const whole = (v: number) => Math.round(v).toLocaleString('en-GB');
 	const tenth = (v: number) => v.toLocaleString('en-GB', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -44,7 +48,7 @@
 		`A painted slab of woodland with ${facts.trees} trees on it, from saplings to one giant that towers over the rest.`,
 		`The wood hangs from one end of a balance. ${tenth(formulas.buses)} red London buses are stacked on the other. The wood's side hangs lower.`,
 		`${tenth(laser.buses)} buses are stacked on the right, and the beam is level.`,
-		`The beam is level. On the left, ${facts.giants} giant trees are painted in heartwood orange and the rest are pale. On the right, half the buses are bright and half are faint.`
+		`The beam is level. On the left, ${facts.giants} giant trees are painted in heartwood orange and the rest are pale. On the right, ${tenth(laser.buses * giants)} of the buses are bright and the rest are faint.`
 	];
 </script>
 
@@ -81,7 +85,7 @@
 					wood it holds.
 				</p>
 				<p class="note">
-					The plot covers <Fig id="wytham-plot-area" />, about two football pitches. Only a tree’s place and its
+					The plot covers <Fig id="wytham-plot-area" />, {about(pitches)} football pitches<Cite ids="football-pitch-dimensions" />. Only a tree’s place and its
 					amount of wood are data. Its shape is ours.
 				</p>
 			{:else if i === 1}
@@ -98,7 +102,7 @@
 				</p>
 			{:else}
 				<p>
-					The missing wood was in plain sight. Half the weight<Cite ids="wytham-large-tree-biomass-share" /> stands in
+					The missing wood was in plain sight. {share[0].toUpperCase()}{share.slice(1)} the weight<Cite ids="wytham-large-tree-biomass-share" /> stands in
 					<strong>{whole(facts.giants)} giants</strong>, trees wider than any the old formulas were built on<Cite
 						ids="wytham-large-trees-exceed-calibration"
 					/>.

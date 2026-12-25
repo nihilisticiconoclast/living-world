@@ -3,14 +3,14 @@
 	import Fig from '#lib/components/Fig.svelte';
 	import Stage from '#lib/components/Stage.svelte';
 	import { num } from '#lib/data/claims.ts';
+	import { count } from '#lib/data/words.ts';
 	import facts from '#lib/data/wytham_wood.json';
 	import Rope from './Rope.svelte';
 
 	const threshold = num('wytham-large-tree-diameter') ?? Infinity;
 	const others = facts.trees - facts.giants;
 	const giantShare = Math.round(facts.giants_share_of_wood * 100);
-	const WORDS = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
-	const ten = WORDS[facts.few.biggest] ?? String(facts.few.biggest);
+	const ten = count(facts.few.biggest);
 
 	let step = $state(0);
 	const labels = [

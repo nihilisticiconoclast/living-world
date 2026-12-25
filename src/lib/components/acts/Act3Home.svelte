@@ -2,6 +2,7 @@
 	import Cite from '#lib/components/Cite.svelte';
 	import Stage from '#lib/components/Stage.svelte';
 	import { claim, claimYear, num } from '#lib/data/claims.ts';
+	import { count, times } from '#lib/data/words.ts';
 	import clearing from '#lib/data/clearing.json';
 	import places from '#lib/data/places.json';
 	import { inflation, radiusKm, sentence, townsWithin, type LonLat, type Place } from '#lib/geo/sheets.ts';
@@ -24,7 +25,6 @@
 	const swell = inflation(HOME[1]);
 	const atHome = townsWithin(TOWNS, HOME, km).map((t) => t[0]);
 
-	const WORDS = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 	const tenth = (v: number) => v.toLocaleString('en-GB', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 	const whole = (v: number) => Math.round(v).toLocaleString('en-GB');
 
@@ -38,7 +38,7 @@
 		'A painted map of the world, its forests green. A dot in the Amazon is shown again through a lens: a round clearing full of tree stumps.',
 		`A painted map of Britain. The clearing covers the middle of England, with ${sentence(atHome.slice(0, 6))} inside it.`,
 		'The same map drawn in Mercator’s projection. The clearing is much bigger, and a dashed ring inside it shows its size in the Amazon.',
-		`Radar pictures laid like photographs over the clearing. ${WORDS[Math.round(prints)]} of them almost cover it.`,
+		`Radar pictures laid like photographs over the clearing. ${count(prints)} of them almost cover it.`,
 		`A painted map of Europe with the clearing on it. It covers ${shown.length ? sentence(shown) : 'no big town'}.`
 	]);
 </script>
@@ -84,8 +84,8 @@
 			{:else if i === 3}
 				<p>
 					The satellite that weighs forests takes pictures {print[0]} km by {print[1]} km<Cite ids="biomass-scene-dimensions" />.
-					One is almost twice Gloucestershire<Cite ids="gloucestershire-area" />. A year’s loss would fill
-					<strong>{WORDS[Math.round(prints)]}</strong> of them.
+					One is {times(counties)} the size of Gloucestershire<Cite ids="gloucestershire-area" />. A year’s loss would fill
+					<strong>{count(prints)}</strong> of them.
 				</p>
 				<p class="note">The pictures here are painted. Only their size is data.</p>
 			{:else}
