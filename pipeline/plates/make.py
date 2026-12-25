@@ -37,6 +37,7 @@ from PIL import Image  # noqa: E402
 import balance  # noqa: E402
 import clearing  # noqa: E402
 import europe  # noqa: E402
+import opening  # noqa: E402
 import radar  # noqa: E402
 import relief  # noqa: E402
 import rope  # noqa: E402
@@ -83,6 +84,31 @@ def webp(picture: Image.Image, width: int | None = None, quality: int = 84) -> b
 
 def pretty(value) -> bytes:
     return (json.dumps(value, indent=2, ensure_ascii=False) + "\n").encode()
+
+
+def paint_opening() -> dict[Path, bytes]:
+    tree, tower = claim("menara-height"), claim("elizabeth-tower-height")
+    im, tower_top, stone = opening.true_to_scale(opening.painting(), tree, tower)
+    white = Image.fromarray((opening.plate(im, stone) * 255 + 0.5).astype(np.uint8))
+    lit, rays = opening.sunlit(im)
+    shares = {f: (claim(f"{f}-carbon-biomass-share"), claim(f"{f}-carbon-soil-share")) for f in ("tropical", "boreal")}
+    marks = {
+        "generated_by": "pipeline/plates/make.py opening",
+        "size": list(white.size),
+        "ground": opening.GROUND,
+        "menara_top": opening.MENARA_TOP,
+        "tower_top": tower_top,
+        "rays": rays,
+        "dots": opening.dots(im, shares),
+    }
+    return {
+        PLATES / "opening.webp": webp(white, quality=80),
+        PLATES / "opening-1600.webp": webp(white, 1600, quality=78),
+        PLATES / "opening-1200.webp": webp(white, 1200, quality=78),
+        PLATES / "opening-wood.webp": webp(Image.fromarray(opening.wood(im), "RGBA"), 1600, quality=74),
+        PLATES / "opening-sunlit.webp": webp(Image.fromarray(lit, "RGBA"), 1600, quality=74),
+        DATA / "opening_marks.json": (json.dumps(marks, separators=(",", ":")) + "\n").encode(),
+    }
 
 
 def paint_wood() -> dict[Path, bytes]:
@@ -243,6 +269,7 @@ def paint_relief() -> dict[Path, bytes]:
 
 
 JOBS = {
+    "opening": paint_opening,
     "wood": paint_wood,
     "balance": paint_balance,
     "clearing": paint_clearing,

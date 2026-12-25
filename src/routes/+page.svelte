@@ -17,25 +17,30 @@
 	const STORIES: SpotId[] = ['height', 'light', 'radar', 'soil'];
 
 	let heroActive = $state<SpotId>('height');
-	let heroPinned = $state(false);
+	/** What stays put while the reader scrolls through the four stories: the whole opening, the plate alone, or nothing. */
+	let pin = $state<'hero' | 'plate' | null>(null);
+	let plateFits = $state(true);
 	let heroTrack = $state<HTMLElement>();
+	let plateTrack = $state<HTMLElement>();
+	const holding = $derived(pin === 'plate' && !plateFits ? null : pin);
 	let reducedMotion = $state(false);
 
 	let mark = $state<HTMLElement>();
 	let markFoot = $state<HTMLElement>();
 	let doodle = $state<HTMLElement>();
 
-	// The opening plate is pinned while the reader scrolls through its four stories; each
-	// story gets an equal share of the track's extra height. Only on screens big enough to
-	// hold the whole hero, and never with reduced motion (then the plate tours itself).
+	// The opening is pinned while the reader scrolls through its four stories; each story gets an
+	// equal share of the track's extra height. A wide screen holds the title and the plate
+	// together, a phone the plate alone. Never with reduced motion: then the stories are buttons.
 	function trackSpan() {
-		if (!heroTrack) return null;
-		const top = heroTrack.getBoundingClientRect().top + window.scrollY;
-		return { top, span: heroTrack.offsetHeight - window.innerHeight };
+		const track = holding === 'plate' ? plateTrack : heroTrack;
+		if (!track) return null;
+		const held = track.querySelector<HTMLElement>(holding === 'plate' ? '.plate' : '.hero');
+		return { top: track.getBoundingClientRect().top + window.scrollY, span: track.offsetHeight - (held?.offsetHeight ?? window.innerHeight) };
 	}
 
 	function onScroll() {
-		if (!heroPinned) return;
+		if (!holding) return;
 		const t = trackSpan();
 		if (!t || t.span <= 0) return;
 		const p = Math.min(0.9999, Math.max(0, (window.scrollY - t.top) / t.span));
@@ -44,7 +49,7 @@
 
 	function goToStory(id: SpotId) {
 		const t = trackSpan();
-		if (!heroPinned || !t) {
+		if (!holding || !t) {
 			heroActive = id;
 			return;
 		}
@@ -61,12 +66,15 @@
 	}
 
 	onMount(() => {
-		const pinQuery = window.matchMedia(
+		const heroQuery = window.matchMedia(
 			'(min-width: 961px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)'
+		);
+		const plateQuery = window.matchMedia(
+			'(max-width: 960px) and (min-height: 520px) and (max-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference)'
 		);
 		const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 		const sync = () => {
-			heroPinned = pinQuery.matches;
+			pin = heroQuery.matches ? 'hero' : plateQuery.matches ? 'plate' : null;
 			reducedMotion = motionQuery.matches;
 			onScroll();
 		};
@@ -79,12 +87,14 @@
 				onScroll();
 			});
 		};
-		pinQuery.addEventListener('change', sync);
+		heroQuery.addEventListener('change', sync);
+		plateQuery.addEventListener('change', sync);
 		motionQuery.addEventListener('change', sync);
 		window.addEventListener('scroll', schedule, { passive: true });
 		window.addEventListener('resize', schedule);
 		return () => {
-			pinQuery.removeEventListener('change', sync);
+			heroQuery.removeEventListener('change', sync);
+			plateQuery.removeEventListener('change', sync);
 			motionQuery.removeEventListener('change', sync);
 			window.removeEventListener('scroll', schedule);
 			window.removeEventListener('resize', schedule);
@@ -129,7 +139,7 @@
 </header>
 
 <main>
-<div class="hero-track" class:is-pinned={heroPinned} bind:this={heroTrack}>
+<div class="hero-track" class:is-pinned={holding === 'hero'} bind:this={heroTrack}>
 <section class="hero" aria-labelledby="title">
 	<div class="hero-text">
 		<p class="eyebrow">Weighing the world's forests from space</p>
@@ -142,14 +152,14 @@
 			This atlas is about that measurement: how much the world's forests weigh, why we have been getting it
 			wrong, and what changes once we can see through the leaves.
 		</p>
-		{#if heroPinned}
+		{#if holding === 'hero'}
 			<p class="hero-hint">Scroll to read the plate, one story at a time</p>
 		{/if}
 		<a class="begin" href="#act2-heading" onclick={skipAhead}>Skip to the atlas</a>
 	</div>
 
-	<div class="hero-plate">
-		<OpeningPlate bind:active={heroActive} onselect={goToStory} />
+	<div class="hero-plate" class:is-track={holding === 'plate'} bind:this={plateTrack}>
+		<OpeningPlate bind:active={heroActive} bind:fits={plateFits} onselect={goToStory} pinned={holding === 'plate'} />
 	</div>
 </section>
 </div>
@@ -173,8 +183,7 @@
 <footer class="colophon">
 	<span class="sig sig-foot" aria-hidden="true" bind:this={markFoot}></span>
 	<p>
-		Heartwood is a working draft. Every figure on the page comes from a checked source, linked from its †. The
-		opening plate is concept art and will be replaced by final layered artwork.
+		Heartwood is a working draft. Every figure on the page comes from a checked source, linked from its †.
 	</p>
 </footer>
 
@@ -323,6 +332,11 @@
 	.hero-plate > :global(*) {
 		flex: 1 1 auto;
 		min-width: 0;
+	}
+	/* On a phone the plate alone sticks, one screen tall, while its four stories go by. */
+	.hero-plate.is-track {
+		display: block;
+		height: calc(100svh + 4 * 62svh);
 	}
 	:global(sup) {
 		line-height: 0;
