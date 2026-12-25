@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { asset } from '$app/paths';
 	import {
 		BUS_DECK_DEPTH,
@@ -12,6 +13,7 @@
 		WOOD_DECK_DEPTH
 	} from '#lib/geo/balance.ts';
 	import facts from '#lib/data/wytham_wood.json';
+	import { whenNear } from '#lib/near.ts';
 
 	/**
 	 * The hanging balance: the Wytham plot on one side, London buses on the other. The wood, beam,
@@ -36,6 +38,10 @@
 
 	let width = $state(0);
 	let height = $state(0);
+	let root = $state<HTMLElement>();
+	let close = $state(false);
+	onMount(() => whenNear(root, () => (close = true)));
+
 	const l = $derived(layout(width, height));
 	const k = $derived(l.deck);
 	const loaded = $derived([0, formulas, needed, needed][step] ?? 0);
@@ -98,11 +104,12 @@
 	class:is-alone={alone}
 	role="img"
 	aria-label={label}
+	bind:this={root}
 	bind:clientWidth={width}
 	bind:clientHeight={height}
 >
 	<noscript><img src={asset('plates/wood-all.webp')} alt="" class="plain" /></noscript>
-	{#if width > 0}
+	{#if width > 0 && close}
 		<div class="side" style:left="{l.cx - l.half}px" style:top="{l.beamY + 12 * l.beam}px" style:transform="translateY({drop}px)">
 			{@render ropes(WOOD_DECK_DEPTH, false)}
 			{@render deck('plates/balance-deck.webp', WOOD_DECK_DEPTH)}

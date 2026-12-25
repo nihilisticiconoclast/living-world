@@ -3,6 +3,7 @@
 	import { asset } from '$app/paths';
 	import facts from '#lib/data/wytham_wood.json';
 	import { ropeInSlices, threadAt, type RopeModel, type Strand, type TreeIn } from '#lib/geo/rope.ts';
+	import { whenNear } from '#lib/near.ts';
 
 	/**
 	 * One rope spun from the painted Wytham wood. pipeline/plates paints it, from the layout in geo/rope.ts; this
@@ -66,24 +67,18 @@
 
 	onMount(() => {
 		if (!root) return;
-		const near = new IntersectionObserver(
-			(e) => {
-				if (!e.some((q) => q.isIntersecting)) return;
-				near.disconnect();
-				close = true;
-				fetch(asset('data/wytham_trees.json'))
-					.then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
-					.then((d: { trees: TreeIn[] }) => (trees = d.trees))
-					// The painted rope still tells its story; only touching a thread needs the data.
-					.catch((err: unknown) => console.error('Act II rope: tree data failed to load', err));
-			},
-			{ rootMargin: '150% 0px' }
-		);
+		const far = whenNear(root, () => {
+			close = true;
+			fetch(asset('data/wytham_trees.json'))
+				.then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+				.then((d: { trees: TreeIn[] }) => (trees = d.trees))
+				// The painted rope still tells its story; only touching a thread needs the data.
+				.catch((err: unknown) => console.error('Act II rope: tree data failed to load', err));
+		});
 		const inView = new IntersectionObserver((e) => e.some((q) => q.isIntersecting) && ((seen = true), inView.disconnect()), { threshold: 0.4 });
-		near.observe(root);
 		inView.observe(root);
 		return () => {
-			near.disconnect();
+			far?.();
 			inView.disconnect();
 		};
 	});

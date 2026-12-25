@@ -4,6 +4,7 @@
 	import places from '#lib/data/places.json';
 	import clearing from '#lib/data/clearing.json';
 	import reliefs from '#lib/data/reliefs.json';
+	import { whenNear } from '#lib/near.ts';
 	import {
 		align,
 		follow,
@@ -118,24 +119,16 @@
 	let lines = $state.raw<Lines | null>(null);
 	/** The maps' paint, too, waits until the plate is near; then all three load, so none is missing in mid-flight. */
 	let close = $state(false);
-	onMount(() => {
-		if (!root) return;
-		const watch = new IntersectionObserver(
-			(seen) => {
-				if (!seen.some((e) => e.isIntersecting)) return;
-				watch.disconnect();
-				close = true;
-				fetch(asset('data/atlas_outlines.json'))
-					.then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
-					.then((d: Lines) => (lines = d))
-					// Without them the painted maps still show; only the inked coast is missing.
-					.catch((e: unknown) => console.error('Act III map lines failed to load', e));
-			},
-			{ rootMargin: '150% 0px' }
-		);
-		watch.observe(root);
-		return () => watch.disconnect();
-	});
+	onMount(() =>
+		whenNear(root, () => {
+			close = true;
+			fetch(asset('data/atlas_outlines.json'))
+				.then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+				.then((d: Lines) => (lines = d))
+				// Without them the painted maps still show; only the inked coast is missing.
+				.catch((e: unknown) => console.error('Act III map lines failed to load', e));
+		})
+	);
 
 	const SHEETS: SheetName[] = ['world', 'home', 'mercator'];
 	/** One page pixel, in each sheet's own pixels, at the zoom that sheet is shown at: the maps' pens stay fine. */
@@ -619,7 +612,7 @@
 						style:left="{(p.x - (print[0] * p.part) / 2) * near}px"
 						style:top="{(p.y - print[1] / 2) * near}px"
 						style:rotate="{p.turn}deg"
-						style:background-image="url({asset('plates/radar-prints.webp')})"
+						style:background-image={close ? `url(${asset('plates/radar-prints.webp')})` : undefined}
 						style:background-size="{print[0] * near * clearing.radar_prints.columns}px auto"
 						style:background-position="{-(i % clearing.radar_prints.columns) * print[0] * near}px {-Math.floor(i / clearing.radar_prints.columns) * print[1] * near}px"
 						style:transition-delay="{step === 3 ? FLIGHT * 0.8 + i * 110 : 0}ms"

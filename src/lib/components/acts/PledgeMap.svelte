@@ -2,6 +2,7 @@
 	import { onMount, untrack } from 'svelte';
 	import { asset } from '$app/paths';
 	import { logRadii } from '#lib/geo/pledge.ts';
+	import { whenNear } from '#lib/near.ts';
 
 	/**
 	 * Two pictures in one frame. First the EU as bare ground, with a pale young tree for every million trees
@@ -102,27 +103,21 @@
 
 	onMount(() => {
 		if (!root) return;
-		const near = new IntersectionObserver(
-			(e) => {
-				if (!e.some((q) => q.isIntersecting)) return;
-				near.disconnect();
-				close = true;
-				const sheet = new Image();
-				sheet.src = asset('plates/promised.webp');
-				Promise.all([import('#lib/data/pledge_marks.json'), sheet.decode()])
-					.then(([d]) => {
-						marks = { spacing: d.spacing, planted: d.planted, promised: d.promised };
-						pale = sheet;
-					})
-					.catch((err: unknown) => console.error('Act II: the promised trees failed to load', err));
-			},
-			{ rootMargin: '150% 0px' }
-		);
+		const far = whenNear(root, () => {
+			close = true;
+			const sheet = new Image();
+			sheet.src = asset('plates/promised.webp');
+			Promise.all([import('#lib/data/pledge_marks.json'), sheet.decode()])
+				.then(([d]) => {
+					marks = { spacing: d.spacing, planted: d.planted, promised: d.promised };
+					pale = sheet;
+				})
+				.catch((err: unknown) => console.error('Act II: the promised trees failed to load', err));
+		});
 		const inView = new IntersectionObserver((e) => e.some((q) => q.isIntersecting) && ((seen = true), inView.disconnect()), { threshold: 0.35 });
-		near.observe(root);
 		inView.observe(root);
 		return () => {
-			near.disconnect();
+			far?.();
 			inView.disconnect();
 		};
 	});
