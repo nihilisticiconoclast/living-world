@@ -159,3 +159,16 @@ The site now ships each tree's place in the order and a colour step, never an in
 Deriving the *layout name* and reading only that, and repainting once a resize settles, brought it to **no long tasks at all**.
 
 **Rule:** make an effect depend on the thing it needs (which layout?), not on the number behind it (how many pixels?). A `$derived` value stops the ripple when its answer hasn't changed.
+
+### LW-17. Break the story before drawing it
+
+25 December 2026 (planning Phase 7). Six ideas for new plates looked good on the first query. Three didn't survive a second one, and a fourth was wrong by definition:
+
+- **"One big tree carries a tennis court of leaves"** (274 m²). The figure mixed conifers with broadleaves, whose leaf area is measured differently. Broadleaves alone gave anything from 150 to 255 m², depending on which trees counted as big.
+- **"The tallest trees stand on the equator."** The gaps in the picture were places nobody had measured, and two of the tallest trees known in Asia weren't in the data.
+- **"Several hundred trees for every person alive."** One estimate, ten years old.
+- **"Only six kinds of wood sink."** True of the published numbers in that table, which are dry weight over *wet* volume. A real plank has shrunk and still holds water: by that measure it is nearer 500.
+
+Each check took minutes. Drawing any of them first would have cost a day, and the picture would have made the wrong sentence look convincing.
+
+**Rule:** before sketching, ask three things of the headline number. Does it hold without the biggest source? Does it hold in each group separately? Is it measured the way the sentence sounds? Write down what weakened it next to the idea, so the plate can say so.

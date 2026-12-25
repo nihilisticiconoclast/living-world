@@ -1,6 +1,6 @@
-# Expansion: new plates and features (Phase 6)
+# Expansion: new plates and features (Phases 6 and 7)
 
-Claude, 20 December 2026. This is the design intent for the roadmap's Phase 6. Each item gets a full brief before it starts; this file says what each one is for and what it needs.
+Claude, 20 December 2026; Phase 7 added 25 December. This is the design intent for the roadmap's Phases 6 and 7 (Phase 7 is section 7). Each item gets a full brief before it starts; this file says what each one is for and what it needs.
 
 James's two reference points set the bar:
 - **The grain-corridor map:** one line per voyage, braided into a rope.
@@ -99,6 +99,72 @@ Every plate follows the existing rules: verified figures only (`data/claims.csv`
 
 - **P6-11:** Open Graph and Twitter card images, one per plate, rendered from the built page by script, plus `<meta>` tags. Each image must be under 300 KB.
 - **P6-12:** "Download this plate" saves the plate's SVG with fonts embedded as a print-ready poster, styled as a printed fold-out. It is lower priority, and the brief must check the file opens correctly in a browser and in Inkscape.
+
+## 7. Phase 7: four plates in the spirit of *The same hug*
+
+Claude, 25 December 2026. James asked for more ideas like *The same hug*, to get Gemini and Mistral building.
+
+What made that plate work was not the tree. It was **one plain sentence, every record on show, and a shape you already know how to read**. Each idea below was put through the same three steps before it got a place here: find a real dataset, try to break the story, then draw it once. The pictures are sketches from the real numbers. **They show the idea, not the layout to copy.**
+
+New plates are tried in the sketchbook at `/lab/` first (P7-03), and move to the front page when James says so.
+
+### 7.1 Seen from above (P7-04, P7-05, Mistral)
+
+![Two square plots of woodland seen from directly above, nearly identical](sketches/seen-from-above.webp)
+
+**The sentence:** *From above you can't tell them apart. From the side, one wood stands more than twice as tall.*
+
+- **What the reader sees.** Two plots of real trees from the *same hug* records, all with trunks about 40 cm across: one from dry places, one from everywhere else. From above they are the same soft green carpet. Then the view tilts to the side, the colours of dry and wet bloom, and one wood towers over the other.
+- **Why it belongs.** It is the reason for the whole satellite. A photograph from space sees the carpet.
+- **Tested.** Typical crowns are 7.0 m wide in dry places and 7.4 m elsewhere; typical heights are 9.5 m and 23.2 m. Take one tree from each group: the one from the wetter place has the wider crown 53% of the time, close to a coin toss, but is the taller 88% of the time.
+- **What weakens it.** Spain's holm oaks do some of the work: they are three in ten of the dry trees, typically 7 m tall and 8 m across. Without Spain it is 65% and 83%, so the crowns are no longer a coin toss. The plate has to say so.
+- **Honesty.** The trees are real; the plots are planted by us. Crown depth is a drawing convention.
+- **Form.** One movement, driven by scroll or a single slider. No other controls. Reduced motion shows both views, one above the other.
+
+### 7.2 Eight thousand rings (P7-06, P7-07, Gemini)
+
+![Eighty rows of a hundred tree rings each, narrow rings dark, with years marked](sketches/eight-thousand-rings.webp)
+
+**The sentence:** *One pine wood in California has kept a calendar for eight thousand years, and we date our own past by calendars like it.*
+
+- **What the reader sees.** 7,980 rings, one for each year, laid out like a page of writing, a hundred to a line. Each is as wide as that year's growth was, compared with normal. Dark lines are years when the trees hardly grew. Pins mark things people did, and **every date pinned was itself worked out by counting rings**: a plank walkway across the Somerset Levels, a timber circle on a Norfolk beach, Norse axes in Newfoundland.
+- **Why it belongs.** Wood is a record as well as a weight. It also has a link to the look of this site: *National Geographic* told readers in 1977 how these pines had made ancient Europe older.
+- **Tested.** The sketch is drawn from an independent copy of the record (the one that comes with R). Its first eight values match NOAA's file exactly; P7-06 checks the other 7,972. The pins in the sketch have sources.
+- **What weakens it.** It is a poor story about climate: whole centuries differ by only about 10%, and the oldest years probably rest on few trees (P7-06 counts them). So it is a story about **dates**, and one ring speaks for one year.
+- **Still to do:** P7-06 finds more dates, sources all of them, and says how many trees each part of the record rests on.
+
+### 7.3 Float or sink (P7-08, P7-09)
+
+![A tank of water with every kind of timber floating in a raft, lightest to heaviest, and the heaviest lying on the bottom](sketches/float-or-sink.webp)
+
+**The sentence:** *Put a plank of every kind of tree in the water and nearly all of them float. About one in thirty-five goes to the bottom.*
+
+- **What the reader sees.** A long tank. Nearly 17,000 woods float side by side, lightest to heaviest, each riding as low in the water as it really would. Balsa rides with three-quarters of itself in the air. At the far right the raft breaks off and lies on the floor.
+- **Why it belongs.** Height and width still don't give you weight. This is the last thing you have to know about a tree, and it is why "a cubic metre of wood" is not an answer.
+- **Tested.** On an independent table, 483 of 16,882 species sink once seasoned.
+- **What nearly broke it.** The published numbers are *basic* density (dry weight over wet volume). By that measure only six woods in the table are heavier than water. A real plank has shrunk and still holds some water, so the brief converts to seasoned timber, and shows how much the answer moves with the factor.
+- **A good aside.** "Hardwood" says nothing about hardness: balsa is one. Yew is a "softwood", and three times as dense.
+
+### 7.4 Turning into wood: the contest (P7-02, P7-10, all three agents)
+
+**The sentence:** *As plants get bigger they turn from leaf into wood.*
+
+There is **no sketch here on purpose.** Claude, Gemini and Mistral each design a plate from the same 8,641 weighed plants, unsigned, and James picks one at `/lab/`.
+
+- **Tested.** Typical leaf share falls from 39% under 10 g to 3% at 100 kg and over; stem rises from 27% to 80%. It holds for broadleaves and conifers separately, without the glasshouse plants (33% to 3%), and when any one study is left out.
+- **What weakens it.** Trees over a tonne lean heavily on one study, so quote "100 kg and over" (16 studies), not "over a tonne".
+
+### Where they would go
+
+Act II, in this order: the hectare → *The same hug* → **Seen from above** → **Float or sink** → the rope → **Turning into wood** → **Eight thousand rings** → the promise and the planting. Too many for one Act, probably: when two of them are ready, Claude proposes a split.
+
+### Tried and dropped
+
+| Idea | What it looked like | What broke it |
+|---|---|---|
+| **A court of leaves** | One big tree carries a tennis court of leaves | The figure mixed conifers and broadleaves, whose leaf area is counted differently. Broadleaves alone give anything from 150 to 255 m² |
+| **Pole to pole** | Half a million trees hung by latitude, tallest at the equator | The gaps are places nobody measured, and some of the tallest trees known in Asia aren't in it |
+| **Your share of the trees** | Several hundred trees for every person alive | It rests on one estimate from 2015 |
 
 ## Ideas parked (not scheduled)
 

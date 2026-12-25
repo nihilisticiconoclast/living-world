@@ -26,6 +26,10 @@ This exists because of change-ringing lesson 32: the numbers were right, but the
 | **Typical height** | The median height of a stated group of trees: half are taller, half shorter | The average (mean); the height of a healthy or full-grown tree |
 | **The air's thirst** | Potential evapotranspiration: the water a place's climate could evaporate and draw through plants in a year. Rain divided by it is the **aridity index** | Rainfall; humidity; actual evaporation |
 | **Dry places** | On *The same hug*: where rain meets less than half the air's thirst (aridity index below 0.5) | Deserts; places with little rain (a cool place can be wet with little) |
+| **Leaf, stem and root share** | The part of one plant's oven-dry weight that is leaf, wood and bark above ground (trunk and branches), or root. The three add up to 100% | Shares of its fresh weight; leaf *area*; how a single plant changed over time (each plant was weighed once) |
+| **Basic density** | Oven-dry weight of a piece of wood over its volume while green and wet. What biomass sums use. On the page: say "dry wood in green volume", or convert it | Seasoned density; hardness |
+| **Seasoned density** | Weight over volume of timber dried in air to 12% moisture, counting the water still in it. Basic density divided by 0.828 (Vieilledent et al., 2018). Water is 1. Whether a plank **floats** depends on this one | Basic density; the density of a freshly cut log, which can be much higher |
+| **Ring-width index** | How wide a year's ring was, against what was normal for trees of that age at that site. 1 is normal; 0 means no ring was found for that year | A width in millimetres; rainfall |
 | **Embedding** | AlphaEarth's 64-number summary of a pixel's multi-year, multi-sensor signal | A biomass value. Similarity of embeddings is not similarity of biomass |
 
 ## Rules
