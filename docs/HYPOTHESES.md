@@ -176,6 +176,19 @@ Written 20 December 2026, before changing `Act2Rope.svelte` or `rope.ts`. Baseli
 
 ---
 
+## Phase 6: Where the loss happened (P6-02)
+
+### H14. 2025 tropical primary forest loss concentration by country (Gemini, P6-02)
+Written 25 December 2026, before issuing any query to the GFW Data API or inspecting any country breakdown for 2025. Known from verified rows in `data/claims.csv`: global humid tropical primary forest loss was 4.3 Mha in 2025, down 36% from 2024's fire-driven record high.
+**Expected:**
+- **Brazil's 2025 share of global loss:** **38%** (range **32%–44%**).
+- **Top 3 countries in 2025:** **1. Brazil (`BRA`), 2. Democratic Republic of the Congo (`COD`), 3. Bolivia (`BOL`)**.
+- **Countries needed to reach 75% of 2025 global loss:** **6 countries** (range **5–7**).
+**Why:** Brazil holds roughly a third of the world's humid tropical primary forest and has topped GFW's annual primary-loss table every year since 2002; DRC has been persistently second or third (~0.5 Mha/yr from shifting agriculture); Bolivia surged to second during the 2024 fires and likely remains top three even after a 2025 drop; and the concentration of remaining primary humid tropical forest across the Amazon, Congo Basin and Maritime Southeast Asia typically pushes cumulative loss past 75% within 5–7 countries.
+**🔵 Open** until `pipeline/gfw_country_loss.py` queries the GFW Data API.
+
+---
+
 ## Tally
 
-Counted from H1–H13 above (13 entries): **6 ✅ Held · 4 ❌ Wrong · 1 🟡 Wrong in size · 2 🔵 Open**.
+Counted from H1–H14 above (14 entries): **6 ✅ Held · 4 ❌ Wrong · 1 🟡 Wrong in size · 3 🔵 Open**.
