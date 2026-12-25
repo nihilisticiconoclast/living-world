@@ -185,10 +185,15 @@ Written 25 December 2026, before issuing any query to the GFW Data API or inspec
 - **Top 3 countries in 2025:** **1. Brazil (`BRA`), 2. Democratic Republic of the Congo (`COD`), 3. Bolivia (`BOL`)**.
 - **Countries needed to reach 75% of 2025 global loss:** **6 countries** (range **5–7**).
 **Why:** Brazil holds roughly a third of the world's humid tropical primary forest and has topped GFW's annual primary-loss table every year since 2002; DRC has been persistently second or third (~0.5 Mha/yr from shifting agriculture); Bolivia surged to second during the 2024 fires and likely remains top three even after a 2025 drop; and the concentration of remaining primary humid tropical forest across the Amazon, Congo Basin and Maritime Southeast Asia typically pushes cumulative loss past 75% within 5–7 countries.
-**🔵 Open** until `pipeline/gfw_country_loss.py` queries the GFW Data API.
+**Observed (25 December 2026, `python3 -I pipeline/gfw_country_loss.py` against `gadm__tcl__iso_change v20260424`):**
+- Global 2025 humid tropical primary forest loss (>30% canopy density): **4,286,331.28 ha** across **89 countries** (rounds to **4.3 Mha**, down **36.32%** from **6,731,252.70 ha** in 2024).
+- **Brazil's 2025 share:** **37.95%** (`1,626,784.83 ha`) — within 0.05 percentage points of the 38% point guess (range 32%–44%).
+- **Top 3 countries in 2025:** **1. Brazil (`BRA`, 37.95%)**, **2. Bolivia (`BOL`, 14.51%, `622,092.62 ha`)**, **3. Democratic Republic of the Congo (`COD`, 13.05%, `559,439.24 ha`)** — the exact three countries predicted, but #2 and #3 swapped (even after falling 58% from its 2024 fire peak of `1,480,900.53 ha`, Bolivia still exceeded DRC by `62,653.38 ha`).
+- **Countries needed to reach 75% of 2025 global loss:** **5 countries** (`BRA`, `BOL`, `COD`, `IDN` 6.90%, `PER` 4.06% = **76.47%**; top 4 = 72.41%) — inside the predicted 5–7 range.
+**✅ Held** — Brazil's share (37.95% vs 38%), the top-3 country set, and the count to 75% (5, inside 5–7) all held; only the #2/#3 ordering between Bolivia and DRC was reversed.
 
 ---
 
 ## Tally
 
-Counted from H1–H14 above (14 entries): **6 ✅ Held · 4 ❌ Wrong · 1 🟡 Wrong in size · 3 🔵 Open**.
+Counted from H1–H14 above (14 entries): **7 ✅ Held · 4 ❌ Wrong · 1 🟡 Wrong in size · 2 🔵 Open**.
