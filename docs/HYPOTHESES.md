@@ -186,9 +186,20 @@ Written 25 December 2026, before the plate existed in this repo. The only earlie
 - **90–110 KB over the network** for the plate on a phone: tree records, one sheet of branches, the italic and the code, compressed.
 
 **Why:** the proposal did all its work in one go: parse everything, sort twice, build the labels as a string, paint. Shipping one sheet per layout instead of three, sorting packed numbers instead of comparing objects, and letting Svelte place the labels should split that single block. The painting itself was already smooth.
+**Observed (25 December 2026, three runs of each script on the final build, headless Chrome without a GPU):**
+
+| | 375 × 812 | 1440 × 900 | Expected |
+|---|---|---|---|
+| Worst long task at 4× throttle, the plate alone (`perf_longtasks.mjs`, "hug alone") | 93, 93, 118 ms | 118, 147, 130 ms | < 300 ms |
+| Median frame while growing (`check_hug.mjs`, "frames") | 16.7 ms (p90 16.7) | 16.7 ms (p90 33.3–33.4) | ≤ 17 ms |
+| Over the network, phone: records 30.2, one sheet 28.7, italic 14.3, code 11.6, markup 3.6 KiB | 88.3 KiB (90.4 KB) | – | 90–110 KB |
+
+**✅ Held**, the third part only just: 90.4 thousand bytes is the very bottom of the range.
+- **Not covered by the prediction:** on a desktop screen the *rope* starts building while this tree is growing. That costs one task of 482–515 ms at 4× throttle ("hug" phase). Unthrottled, it shows as one pause of 183–217 ms, 0.1 s after the plate comes into view, when the tree is still a sprout; with the rope kept out of range the longest frame is 50–83 ms ("frames 1440 alone"). On a phone the longest is 33 ms. The growth clock carries on after a pause instead of jumping ahead.
+- **This machine was slow that day.** The rope phase, unchanged by this plate, failed its own 500 ms limit on old `main` too. Five alternating runs of each build at 375 px gave medians of 511 ms (19 December's build, which measured 291–337 ms on the day), 711 ms (`main`) and 565 ms (this branch), with overlapping ranges.
 
 ---
 
 ## Tally
 
-Counted from H1–H14 above (14 entries): **6 ✅ Held · 4 ❌ Wrong · 1 🟡 Wrong in size · 3 🔵 Open**.
+Counted from H1–H14 above (14 entries): **7 ✅ Held · 4 ❌ Wrong · 1 🟡 Wrong in size · 2 🔵 Open**.

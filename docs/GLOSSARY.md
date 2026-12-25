@@ -20,6 +20,12 @@ This exists because of change-ringing lesson 32: the numbers were right, but the
 | **TLS estimate** | Biomass derived from 3D terrestrial laser scanning reconstructions (QSMs) of individual trees | A direct weighing (also an estimate, with its own uncertainty) |
 | **P-band** | Radar at ~435 MHz, wavelength ~70 cm | L-band or C-band radar |
 | **Woody volume** | Volume of a tree's stem and branches, reconstructed from terrestrial laser scans as a quantitative structure model (QSM). On the page: **m³** | Biomass (mass = volume × wood density, which varies by species); leaf volume |
+| **Tree height** | Height of one tree from the ground to its top, as recorded by whoever measured it. On the page: **m** | Canopy height (a map pixel); a species' usual height |
+| **Trunk width** | Diameter of one tree's trunk ("across"). Foresters measure it at 1.3 m up, or above any buttress roots. Where a tree has several stems, Tallo gives one width with the same total cross-section. On the page: **cm** | Girth (distance round the trunk, about three times as much) |
+| **Crown width** | Twice the crown radius recorded for a tree. On the page: **m** | Crown depth; the area a tree shades |
+| **Typical height** | The median height of a stated group of trees: half are taller, half shorter | The average (mean); the height of a healthy or full-grown tree |
+| **The air's thirst** | Potential evapotranspiration: the water a place's climate could evaporate and draw through plants in a year. Rain divided by it is the **aridity index** | Rainfall; humidity; actual evaporation |
+| **Dry places** | On *The same hug*: where rain meets less than half the air's thirst (aridity index below 0.5) | Deserts; places with little rain (a cool place can be wet with little) |
 | **Embedding** | AlphaEarth's 64-number summary of a pixel's multi-year, multi-sensor signal | A biomass value. Similarity of embeddings is not similarity of biomass |
 
 ## Rules
