@@ -11,7 +11,8 @@ Optional third argument: a local cuddly-lamp checkout's assets/ folder, served i
 (for sandboxes without network access to the CDN).
 
 It audits at 1440 x 900 and 375 x 812, once at each moment of each pinned plate ([data-track], see
-scripts/browser.mjs) and once with reduced motion, since a plate shows different things at each.
+scripts/browser.mjs) and once with reduced motion, since a plate shows different things at each. A page
+with no pinned plates (the sketchbook) is scrolled through and audited once.
 Grain: one line per distinct violation per viewport, with where it was first seen. Exits 1 if any.
 """
 import asyncio
@@ -24,6 +25,8 @@ TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]
 VIEWPORTS = [(1440, 900, "desktop"), (375, 812, "mobile")]
 STOPS = """() => [...document.querySelectorAll('[data-track]')].flatMap((t) =>
   [...t.querySelectorAll('[data-caption]')].map((_, i) => [t.dataset.track, i]))"""
+WALK = """async () => { for (let y = 0; y < document.body.scrollHeight; y += innerHeight * 0.8) {
+  scrollTo(0, y); await new Promise((r) => setTimeout(r, 300)); } }"""
 GO = """([track, i]) => { const t = document.querySelector(`[data-track="${track}"]`);
   const n = t.querySelectorAll('[data-caption]').length;
   const span = t.offsetHeight - t.querySelector('[data-held]').offsetHeight;
@@ -48,8 +51,9 @@ async def audit(url: str, axe_js: str, house_dir: str | None) -> int:
             await page.add_script_tag(content=axe_js)
             stops = await page.evaluate(STOPS)
             if not stops:
-                print(f"{name}\tno pinned plates found\tFAIL")
-                failures += 1
+                await page.evaluate(WALK)
+                await page.wait_for_timeout(3000)
+                stops = [["the page", 0]]
             seen: dict[tuple[str, str], str] = {}
             passes = 0
             for plate, moment in stops + [["reduced motion", 0]]:
@@ -58,7 +62,7 @@ async def audit(url: str, axe_js: str, house_dir: str | None) -> int:
                     await page.reload(wait_until="load")
                     await page.wait_for_timeout(1500)
                     await page.add_script_tag(content=axe_js)
-                else:
+                elif plate != "the page":
                     await page.evaluate(GO, [plate, moment])
                     await page.wait_for_timeout(3000)
                 res = await page.evaluate(

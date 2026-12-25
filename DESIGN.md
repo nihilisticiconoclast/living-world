@@ -12,7 +12,7 @@ Reference style: National Geographic's *Executive Antique* map style, the engrav
 
 The structure is the Martini Glass pattern from Segel & Heer (2010).
 
-- **Acts I–III (the stem):** a pinned visual stage with editorial text steps scrolling past it. Scroll position drives the visual, and the reader never has to find a control to continue the story.
+- **Acts I–III (the stem):** a plate that holds still while the reader scrolls, with a caption below it. Scrolling moves both on, one moment at a time, and the reader never has to find a control to continue the story.
 - **Act IV (the bowl):** one full-viewport globe opened by one prompt: *"Click any forest on Earth to ask a foundation model where its twin lives."*
 - Each scroll step makes **one point**. A step's text is at most about 60 words.
 - **Never** build a dashboard layout, sidebar filter panel, KPI tile row, settings drawer or tabbed control panel.
@@ -37,7 +37,7 @@ Use these as CSS custom properties from `src/lib/styles/tokens.css`. **Never har
 | `--ink-umber` | `#3A3128` | Long-form prose, legend text | 11.20 / 10.44 / 8.94 | All text |
 | `--ink-walnut` | `#594D40` | Captions, citations, graticules, ticks | 7.22 / 6.73 / 5.76 | All text |
 | `--border-control` | `#7C6B50` | Control outlines, slider tracks, focus rings | 4.54 / 4.22 / 3.62 | Non-text UI (≥ 3:1) |
-| `--rule-engraved` | `#B8A684` | Decorative hairlines and neatlines | 2.09 / 1.95 / 1.67 | **Decoration only.** Never text, never the only boundary of a control |
+| `--rule-engraved` | `#B8A684` | Decorative hairlines | 2.09 / 1.95 / 1.67 | **Decoration only.** Never text, never the only boundary of a control |
 | `--accent-moss` | `#2D4F38` | Links, active states, living wood | 8.08 / 7.53 / 6.45 | Text and graphics |
 | `--accent-sage` | `#3C5947` | Secondary tags, swath notes | 6.82 / 6.35 / 5.44 | Text and graphics |
 | `--accent-ochre` | `#784C0A` | Radar labels, archival highlights | 6.52 / 6.07 / 5.20 | Text and graphics |
@@ -117,7 +117,17 @@ Body text is 18 px on desktop and 17 px on mobile. Use `clamp()` for fluid sizes
 | UI control, legend | Jost | 14 → 15 px | 500 | 1.2 |
 | Live figure | Plex Mono | 14 → 16 px | 400 | 1.2 |
 
-- The Act title must be at least 3× the body size on desktop (64 / 18 ≈ 3.6).
+**On a plate** (P8-01) the picture leads and the words are few, so they are bigger and closer in size. `Stage.svelte` sets the title and captions; don't override them.
+
+| Role | Family | Size (mobile → desktop) | Weight |
+|---|---|---|---|
+| Plate title (`h2`) | Serif | 26 → 44 px; in a cartouche 27 → 40 px | house heading weight |
+| Plate caption | Serif | 18 → 26 px | 500 |
+| Caption note, source detail | Sans | 14.4 px | 400 |
+| A figure on the picture | Serif, lining numerals | 1.1–2× the label beside it, or up to 80 px where the figure *is* the finding | 600 |
+| A label on the picture | `--font-place`, *italic* | 15 → 24 px | 500 |
+
+- Away from plates, the page title is at least 3× the body size on desktop.
 - The body text column is at most 66ch wide.
 - Headlines use sentence case. **Do not italicise a single word for emphasis.**
 - No all-caps labels with wide letter-spacing above headings ("eyebrow" kickers). Small caps are allowed only in map country labels (see 3.3).
@@ -138,12 +148,24 @@ Typeface, style and colour separate the classes of feature. Never rely on size a
 
 ## 4. Surfaces and framing
 
-- **Paper grain:** a pre-baked 256 × 256 SVG `feTurbulence` tile (`fractalNoise`, `baseFrequency 0.85`, `numOctaves 2`, `stitchTiles stitch`), applied once on `body` as a data URI at 3.5% opacity with `mix-blend-mode: multiply`. Never use a live full-screen SVG filter.
-- **Neatline frame** for every map and plate: a 1.5 px `--border-control` outer rule, a 3 px paper gap, then a 0.5 px `--rule-engraved` inner rule. Provide it as one reusable utility or component.
-- **Corners:** `border-radius` at most 2 px everywhere.
+- **Paper grain on plates:** `static/plates/grain.webp` laid over the picture, under the labels. It lifts while a map is flying (`LossMap.svelte`): a full screen of texture is costly to mix into every frame.
+- **Paper grain on the page:** a pre-baked 256 × 256 SVG `feTurbulence` tile (`fractalNoise`, `baseFrequency 0.85`, `numOctaves 2`, `stitchTiles stitch`), applied once on `body` as a data URI at 3.5% opacity with `mix-blend-mode: multiply`. Never use a live full-screen SVG filter.
+- **A plate runs from edge to edge of the page.** Its frame is a 1.5 px `--ink-walnut` rule above and below (*replaces the four-sided neatline, 25 December 2026*). From 1,100 px wide a map's title sits on it in a **cartouche**: a `--paper-manilla` panel with a 1.5 px `--ink-walnut` rule and a 1 px one inside it (`<Stage cartouche>`). Narrower than that, the title goes above the picture.
+- **Corners:** `border-radius` at most 2 px everywhere. The one exception is a round station marker, in `src/lib/components/markers/`.
 - **Shadows:** only on floating tooltips and popovers: `0 1px 2px color-mix(in oklab, var(--ink-sepia) 18%, transparent)`. Nothing else casts a shadow.
 - **Dividers:** 1 px `--rule-engraved` hairlines. Separate sections with rules and whitespace, never with boxes.
-- **No** `backdrop-filter` or gradients on UI chrome. Painted plates (layered artwork, `tasks/ART-01.md`) are the illustrations; there are no photographic backgrounds.
+- **No** `backdrop-filter` or gradients on UI chrome. Painted plates are the illustrations; there are no photographic backgrounds.
+
+### 4.1 Painted plates
+
+Added 25 December 2026 (P8-01). This is how the site draws, and new plates follow it.
+
+- **Painted by script, ahead of time.** Pictures are ink and watercolour, made by the painters in `pipeline/plates/` (cairo and numpy, seeded) from the site's own data, and saved as WebP. The browser never draws anything elaborate. It places, slides, fades and uncovers finished pictures.
+- **Data first, then art.** If a picture shows data (815 trees where they stand, 3,000 saplings, 100 dots a forest), the painter reads the data file. If part of it is invented, a caption says which part.
+- **On the page's own paper.** Maps and the rope are painted on `--map-sea-buff`, the opening on `--paper-vellum`, so no edge shows. A test holds each painter's paper to its token.
+- **Labels are never painted in.** Words and figures are HTML or SVG over the picture: they stay sharp, can be read aloud, and change with the data.
+- **Two sizes of each big picture,** offered through `srcset`. Nothing loads until the reader is within a screen and a half (`whenNear`), except the opening.
+- **Light from the upper left,** on every object. One dark ink outline, slightly broken. Colours: moss and olive for leaves, heartwood orange for what matters most, bare paper for sea and sky.
 
 ---
 
@@ -152,7 +174,7 @@ Typeface, style and colour separate the classes of feature. Never rely on size a
 - **Every number on the page must trace to a verified row in `data/claims.csv`** and be rendered with a source reference (an id from `src/lib/data/sources.json`). Do not hard-code a statistic in a component. Import it.
 - Every figure sits inside a visual: a scale comparison, a map, a cross-section or a labelled plate. Never use a large standalone number as decoration.
 - Units: write **t/ha** on the page. If a source uses Mg/ha, note once in the caption that 1 Mg = 1 t. Areas are km² and ha; heights are m.
-- British English. Dates as "29 April 2025". Thousands separated with commas ("43,000 km²"). A normal space between number and unit ("409.9 t/ha").
+- British English. Dates as "29 April 2025". Thousands separated with commas ("43,000 km²"). A no-break space between number and unit ("409.9 t/ha"), which `<Fig>` puts in.
 - Quote uncertainty where the source gives it ("870 ± 61 Pg C").
 - Physical comparisons (buses, football pitches, Greater London) are computed from inputs stored in `sources.json`, never typed in by hand.
 
@@ -160,12 +182,15 @@ Typeface, style and colour separate the classes of feature. Never rely on size a
 
 ## 6. Motion
 
-- Scroll-driven visuals use native CSS scroll-driven animations (`animation-timeline: view()` / `scroll()`) inside `@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%))`. Animate **only `transform` and `opacity`** on these timelines.
-- Use Scrollama (IntersectionObserver) only for logic triggers that CSS can't perform: camera moves, layer switches, data loads.
-- Do not use `scroll-timeline-polyfill`. Browsers without support get stepwise transitions triggered by Scrollama, or the static version.
-- No decorative parallax. No motion that isn't explaining something.
-- Transitions not driven by scroll: 200–400 ms, `cubic-bezier(0.2, 0, 0, 1)`.
-- `@media (prefers-reduced-motion: reduce)`: remove all scroll-linked and transition motion and show each Act as a stacked series of finished plates. The reduced-motion version must contain all of the content.
+*Rewritten 25 December 2026 (P8-01). Scrollama and scroll timelines are gone; `Stage.svelte` does the job for every plate.*
+
+- **A plate holds still while the reader scrolls, and has a few moments.** Scrolling chooses the moment. The plate then moves to it in its own time and stops. It never moves in step with the finger, so it can't be left half-way.
+- **What moves is what the caption is about.** One change at a time. No decorative parallax. If nothing in a moment has changed but the words, merge it with the one before.
+- **How long:** 200–400 ms for words, labels and small marks; 0.9–2.2 s for a change of scene (a balance settling, a map diving, a rope growing), with a slow start and a slow stop. A moving picture can be interrupted at any point by the next.
+- **Nothing loops,** except the opening's light and radar, which are waves.
+- **Move, scale or fade a finished picture.** Don't animate a `mask`, a `filter`, a blend or a vector map across a whole screen: each makes the browser paint the picture again every frame. To uncover something, slide a sheet of paper off it.
+- **Limits**, on a machine with no graphics chip (`scripts/check_frames.mjs`): at 1440 × 900 a median frame of 20 ms or less and nine in ten under 34 ms; nowhere a pause of over 250 ms.
+- `@media (prefers-reduced-motion: reduce)`: nothing is pinned. Each moment is laid out on its own, finished, with its caption (`Stage` does this). The reduced-motion version must contain all of the content.
 
 ---
 
@@ -181,9 +206,11 @@ Typeface, style and colour separate the classes of feature. Never rely on size a
 ## 8. Layout and responsiveness
 
 - Design at **375 px** (mobile portrait) and **1440 px**, and check 768 px.
-- On mobile, pinned stages become stacked: the visual sits above its step text, and the step text never covers the visual.
+- **Picture above, caption below, at every size.** Nothing ever lies in front of the words, and the words never cover the picture (`scripts/check_moments.mjs`).
+- The picture gets whatever height the caption leaves, and at least 210 px. If a screen can't give it that (a phone on its side, or very large text), `Stage` lays the moments out one after another instead.
+- On a phone, go closer rather than smaller: show the part the caption is about, and move the view between moments. The opening does this.
 - No horizontal scrolling at 320 px.
-- Maps keep their neatline frame and a visible scale bar at every size.
+- Maps keep a visible scale bar at every size.
 
 ---
 
@@ -216,14 +243,14 @@ Typeface, style and colour separate the classes of feature. Never rely on size a
 
 ## 11. Review checklist (used by Claude on every visual PR)
 
-- [ ] Screenshots at 375 px and 1440 px attached to the PR
+- [ ] Screenshots of every moment at 375 px and 1440 px attached to the PR; 320 and 768 px looked at
 - [ ] Zero items from the banned list (§10)
 - [ ] All colours come from tokens; no new hex values
-- [ ] Type roles and sizes match §3; Act title ≥ 3× body
+- [ ] Type roles and sizes match §3
 - [ ] Map labels follow §3.3
-- [ ] Neatlines, radius ≤ 2 px, shadows only on tooltips
+- [ ] Plate frame as §4, radius ≤ 2 px, shadows only on tooltips
 - [ ] Every figure traces to `sources.json`; units and format follow §5
-- [ ] Scroll animation touches only transform/opacity; reduced-motion version complete
+- [ ] Movement as §6; `check_moments` and `check_frames` pass; reduced-motion version complete
 - [ ] Focus rings visible; keyboard path works; SVG labels state findings
 - [ ] No horizontal scrolling at 320 px
 - [ ] Every sentence describes what the plate actually shows (lesson LW-8: qualitative claims such as "coast to coast" are quantitative claims in disguise)

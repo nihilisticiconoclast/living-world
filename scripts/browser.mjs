@@ -76,15 +76,18 @@ export async function visit(browser, { width, height, dpr = 1, reduced = false, 
 	return { ctx, page };
 }
 
-/** The pinned plates, from the top of the page down. Throws if there are none: an empty check must not pass. */
-export async function plates(page) {
+/**
+ * The pinned plates, from the top of the page down. Throws if there are none, because an empty check must not pass,
+ * unless the caller has something else to check on such a page (the sketchbook at /lab/, say).
+ */
+export async function plates(page, { orNone = false } = {}) {
 	const found = await page.evaluate(() =>
 		[...document.querySelectorAll('[data-track]')].map((t) => ({
 			id: t.dataset.track,
 			moments: t.querySelectorAll('[data-caption]').length
 		}))
 	);
-	if (!found.length) throw new Error('no pinned plates ([data-track]) on this page');
+	if (!found.length && !orNone) throw new Error('no pinned plates ([data-track]) on this page');
 	return found;
 }
 

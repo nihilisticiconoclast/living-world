@@ -100,7 +100,7 @@ async function main() {
 			const { ctx, page } = await visit(browser, { width: w, height: h, init: OBSERVE, settle: 2500, bytes: (n) => (bytes += n) });
 			const shift = await page.evaluate(() => window.__shift);
 			phase('first load');
-			for (const { id, moments } of await plates(page)) {
+			for (const { id, moments } of await plates(page, { orNone: true })) {
 				for (let i = -1; i < moments; i++) {
 					await goTo(page, id, i);
 					await page.waitForTimeout(i < 0 ? 1500 : 900);

@@ -172,3 +172,33 @@ Deriving the *layout name* and reading only that, and repainting once a resize s
 Each check took minutes. Drawing any of them first would have cost a day, and the picture would have made the wrong sentence look convincing.
 
 **Rule:** before sketching, ask three things of the headline number. Does it hold without the biggest source? Does it hold in each group separately? Is it measured the way the sentence sounds? Write down what weakened it next to the idea, so the plate can say so.
+
+### LW-18. Switch things off before fixing anything
+
+25 December 2026 (P8-01). Act III froze for **700 ms** on a phone as the map began its dive. The likely cause was the painted map being drawn for the first time, so I had it drawn early, out of sight. The freeze stayed at 700 ms.
+
+Then a script hid one part at a time and timed each: no map paint, 683 ms; no lettering, 683; no hole, 700; **no coastline, 17**. Each inked coast was a single SVG path of up to 16,700 points. A browser paints a tile at a time, and reads the whole of every path that touches the tile. Cut into pieces no more than 150 px across, the same coast costs **100 ms**.
+
+**Rule:** when something is slow and the profile only says "painting", hide the parts one by one and time each. It took two minutes, and the wrong guess had taken fifteen. In SVG, many short paths are far cheaper than one long one.
+
+### LW-19. To uncover a picture, move the paper
+
+25 December 2026 (P8-01). The rope grew out of the wood behind an animated `mask`. A mask makes the browser paint the picture again for every frame: at 1920 × 1080 the 90th-percentile frame was 33–50 ms. A sheet of paper-coloured `div`, sliding off the same picture, looks identical and took it to **17 ms**, because the browser only moves two finished layers.
+
+In the same hour the opening was slow partly because labels and marks at `opacity: 0` were still being painted. `visibility: hidden` costs nothing.
+
+**Rule:** move, scale or fade finished pictures. Hide with `visibility`, not only `opacity`.
+
+### LW-20. Nobody had measured it, so nobody knew
+
+25 December 2026 (P8-01). Two faults had been live since November, through an audit, an accessibility review and a Lighthouse run. The page jumped as it loaded (layout shift **0.94**, where 0.1 is the limit for "good"), because the logo arrived late and the pinned section got its height from a script. And on a phone the opening painting was **197 px tall**: the desktop picture, shrunk.
+
+Every check we had was green, because no check asked. The first now has a number in `prelaunch_audit.mjs`. The second needed somebody to look at the phone as its own page.
+
+**Rule:** a set of green checks says what was asked, not that the page is good. For each screen size, look at the page as if it were the only one.
+
+### LW-21. A second job in the background is in your measurement
+
+25 December 2026 (P8-01). The first run of the new frame check failed four plates at 1920 × 1080. An earlier timing run had been moved to the background and hadn't finished. With nothing else running, the same build failed one.
+
+**Rule:** before timing anything, check that nothing else is running, and run it twice. If two runs disagree by more than the limit's margin, the result is "don't know".
