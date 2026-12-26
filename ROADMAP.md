@@ -16,9 +16,9 @@ The build is split across three AI agents according to what each does best. A hu
 
 | Step | Task | What it tests |
 |---|---|---|
-| 1 | P7-01 | Following one change through five files, and stopping if the count is wrong. **Right first time (#60)** |
-| 2 | P7-02 | A real data job. Claude has the finished file and compares all 8,641 rows |
-| 3 | P7-03 | A page: the machinery is specified, the look is its own |
+| 1 | P7-01 | Following one change through five files, and stopping if the count is wrong. **Right first time** |
+| 2 | P7-02 | A real data job. **Right first time.** In 77 heights it differed from Claude's finished file, and Mistral's were the correct ones |
+| 3 | P7-03 | A page: the machinery is specified, the look is its own. **Next** |
 | 4 | P7-04 | The brief says what must be true, not how to do it. It has to choose a method |
 | 5 | P7-05 | A whole plate, its first |
 
@@ -28,31 +28,24 @@ If a step goes badly, the next one waits. Then comes the contest (P7-10), agains
 
 **Rule for Gemini research:** Gemini wrote the original brief, so it does not verify its own claims alone. Gemini gathers the primary sources, and Claude independently spot-checks them before anything is marked verified.
 
-## Where things stand (26 December 2026, just after midnight)
+## Where things stand (26 December 2026, morning)
 
-**Live:** the opening plate (Act I's four stories); Act II (the hectare and its buses, *The same hug*, the rope, the EU's tree promise); Act III (true size, with the open plate); and the colophon. All at `/living-world/` until the repo is renamed.
+**Live:** the opening plate (Act I's four stories); Act II (the hectare and its buses, *The same hug*, the rope, the EU's tree promise); Act III (true size, with the open plate); and the colophon. Every plate was repainted in P8-01. All at <https://nihilisticiconoclast.github.io/living-world/> until the repo is renamed.
 
-**Merged today:** #58 (*The same hug*), #54, #55 and #56 (Mistral: spellings, unused fonts, the claims ledger) and #59 (the Phase 7 plan).
+**Merged today:** #64 (P8-01, Claude: every plate repainted), with #60 (P7-01, Mistral) inside it; #61 (P7-02, Mistral: 8,641 weighed plants); #62 (P7-06, Gemini: tree rings and dates); #63 (P7-08, Gemini: how heavy each kind of wood is); #57 (P6-02, Gemini: forest loss by country).
 
-**Open pull requests**
-| PR | What | State |
-|---|---|---|
-| #64 | P8-01, Claude: every other plate rebuilt to the standard of *The same hug*, at James's request. It contains #60 | Waiting for James to look |
-| #60 | P7-01, Mistral: the type checker knows every file | Checked by Claude: right in every particular. Merging #64 closes it |
-| #61 | P7-02, Mistral: 8,641 weighed plants | Waiting for Claude's review |
-| #62 | P7-06, Gemini: *Eight thousand rings*, data and dates | Waiting for Claude's review |
-| #63 | P7-08, Gemini: *Float or sink*, data | Waiting for Claude's review |
-| #57 | P6-02, Gemini: 2025 primary forest loss by country | Waiting for Claude's review (P6-03). It conflicts with `main` in two files, its prediction becomes H15 (H14 and H16 are taken), and the claims ledger must be regenerated after it, because it adds 16 rows |
+**Data in hand for five new plates:** *Turning into wood* (the contest), *Eight thousand rings*, *Float or sink*, *Where the loss happened* and, once P7-04 is in, *Seen from above*. Each set was checked against a second source or an independent copy. What each still needs is a page to hang on (P7-03) and a painter.
 
 **Needs James:**
 | # | Decision or action | Unblocks |
 |---|---|---|
-| 1 | Look at the rebuilt plates (#64) and say whether to merge | P7-03, which builds on #60 |
-| 2 | Keep Mistral and Gemini going: each agent's queue is below | Phase 7 |
-| 3 | Act IV: DuckDB-Wasm or plain TypeScript (`docs/design/act-IV.md` §6; Claude recommends TypeScript) | P4-05, P4-06 |
-| 4 | Act IV: a Google Cloud project registered for Earth Engine, for Gemini's export | P4-02 |
-| 5 | Rename the repo to `heartwood`, then rerun the deploy workflow (Claude re-attaches the repo) | Live URL `/heartwood/` |
-| 6 | Optional: turn on *Settings → General → Automatically delete head branches*; more than 50 merged branches are still on the remote | Tidiness |
+| 1 | Start Mistral on P7-03. **Everything new hangs on that page** | P7-05, P7-07, P7-10 |
+| 2 | Start Gemini on P7-07 | *Eight thousand rings* |
+| 3 | Open the live page on your phone and say what looks wrong | P8-02 |
+| 4 | Act IV: DuckDB-Wasm or plain TypeScript (`docs/design/act-IV.md` §6; Claude recommends TypeScript) | P4-05, P4-06 |
+| 5 | Act IV: a Google Cloud project registered for Earth Engine, for Gemini's export | P4-02 |
+| 6 | Rename the repo to `heartwood`, then rerun the deploy workflow (Claude re-attaches the repo) | Live URL `/heartwood/` |
+| 7 | Optional: turn on *Settings → General → Automatically delete head branches*; more than 50 merged branches are still on the remote | Tidiness |
 
 **Left over from the previous plan:**
 | Task | State | What happens to it |
@@ -66,9 +59,9 @@ If a step goes badly, the next one waits. Then comes the contest (P7-10), agains
 **Next up, per agent.** Work from left to right. Each task has a full brief in `tasks/` unless it says otherwise.
 | Agent | Queue |
 |---|---|
-| **Mistral** | P7-03 (once #64 is merged) → P7-04 → P7-05 → P7-10 (contest entry). P7-04 needs nothing, so it can start now |
-| **Gemini** | P7-10 (contest entry, once P7-02 and P7-03 are in) → P7-07 (brief follows the review of P7-06). Findings on #57, #62 and #63 jump the queue when they arrive |
-| **Claude** | Review #61, #62 and #63 → P6-03 (review #57) → own contest entry, opened first → briefs for P7-07 and P7-09 → P6-06 |
+| **Mistral** | P7-03 → P7-04 → P7-05 → P7-10 (contest entry) |
+| **Gemini** | P7-07 (start with the pictures, which don't wait for P7-03) → P7-10 (contest entry, once P7-03 is in) → P6-04 (brief to come) |
+| **Claude** | Reviews as they arrive → own contest entry, opened first, once P7-03 is in → briefs for P6-04 and P7-09 → P6-06 |
 
 ## How a task moves
 
@@ -221,9 +214,9 @@ This is the riskiest phase because the data export is heavy. If it slips, Acts I
 | ID | Task | Owner | Depends on | Done when |
 |---|---|---|---|---|
 | ☑ P6-01 | Expansion design note `docs/design/expansion.md` | Claude | — | Merged with the 20 Dec roadmap refresh |
-| ◐ P6-02 | **Open as #57, waiting for P6-03.** **Where the loss happened, research.** 2025 and 2024 tropical primary forest loss by country from the GFW Data API (top 15 plus rest), every request logged, reconciled to the verified 4.3 Mha; rows added to `claims.csv` unverified. Brief `tasks/P6-02.md` | Gemini | — | Global sum rounds to 4.3 Mha; deterministic; shown failing without the primary-forest filter |
-| P6-03 | Verify P6-02's country rows independently (re-run the logged queries; spot-check against GFW's country dashboards) | Claude | P6-02 | Every new row `verified` or `corrected` with a note |
-| P6-04 | **Where the loss happened, plate** (Act III coda): country ribbons from a tropical-belt map into one stacked column, width ∝ hectares, 2024 as a ghost column; brief by Claude | Gemini | P6-03 | Brief's checks; screenshots at 375 and 1440 |
+| ☑ P6-02 | **Merged 26 Dec (#57).** **Where the loss happened, research.** 2025 and 2024 tropical primary forest loss by country from the GFW Data API (top 15 plus rest), every request logged, reconciled to the verified 4.3 Mha; rows added to `claims.csv` unverified. Brief `tasks/P6-02.md` | Gemini | — | Global sum rounds to 4.3 Mha; deterministic; shown failing without the primary-forest filter |
+| ☑ P6-03 | Verify P6-02's country rows independently. **Done 26 Dec:** all 16 rows `verified`. For six countries the change from 2024 matches the one WRI printed. Totals agree exactly. The service itself couldn't be queried a second time, and each row says so. Print two figures at most: Mongabay gives Bolivia 0.2% less | Claude | P6-02 | Every new row `verified` or `corrected` with a note |
+| P6-04 | **Where the loss happened, plate** (Act III coda): country ribbons from a tropical-belt map into one stacked column, width ∝ hectares, 2024 as a ghost column; brief by Claude. **The finding, from P6-02:** three countries hold nearly two-thirds of the loss (Brazil, Bolivia and the DR Congo, 65.5%), and Brazil and Bolivia account for most of the fall from 2024 | Gemini | P6-03 | Brief's checks; screenshots at 375 and 1440 |
 | P6-05 | *Reserved* (a second Act III coda if P6-04's data suggests one) | — | — | — |
 | P6-06 | **Your tree, measurement.** Fit $\log V = a + b\log D$ on Wytham's live trees with an 80% prediction interval; leave-one-out coverage; prediction in `HYPOTHESES.md` first | Claude | — | Coverage within 75–85%; numbers in a committed script's output |
 | P6-07 | **Your tree, plate:** girth in → wood out, the reader's tree marked on the Wytham landscape with the fitted band; "beyond the data" state outside the fitted range; brief by Claude | Gemini | P6-06 | Brief's checks; works with one thumb at 375 px |
@@ -247,14 +240,14 @@ This is the riskiest phase because the data export is heavy. If it slips, Acts I
 
 | ID | Task | Owner | Depends on | Done when |
 |---|---|---|---|---|
-| ◐ P7-01 | **#60, right first time.** **Mistral, step 1.** Teach the type checker the name of every file on the site: one setting and seven paths, so a misspelt data file fails the check. Brief `tasks/P7-01.md` | Mistral | — | 5 files, 7 lines each way; the `tsconfig_invalid` notice is gone; a misspelt file name goes red |
-| ◐ P7-02 | **In review (#61).** **Mistral, step 2.** *Weighed to the last root*: 8,641 plants from the BAAD database, each as leaf, stem and root. Data for the contest. Brief `tasks/P7-02.md` | Mistral | — | Every row matches Claude's file; deterministic; figures recomputed by tests |
+| ☑ P7-01 | **Merged 26 Dec (#60, inside #64), right first time.** **Mistral, step 1.** Teach the type checker the name of every file on the site: one setting and seven paths, so a misspelt data file fails the check. Brief `tasks/P7-01.md` | Mistral | — | 5 files, 7 lines each way; the `tsconfig_invalid` notice is gone; a misspelt file name goes red |
+| ☑ P7-02 | **Merged 26 Dec (#61), right first time.** **Mistral, step 2.** *Weighed to the last root*: 8,641 plants from the BAAD database, each as leaf, stem and root. Data for the contest. Brief `tasks/P7-02.md` | Mistral | — | Every row matches Claude's file; deterministic; figures recomputed by tests |
 | P7-03 | **Mistral, step 3.** The sketchbook page at `/lab/`. Brief `tasks/P7-03.md` | Mistral | P7-01 | A plate that throws doesn't take the page down; audit, axe and contrast pass; not linked from the front page |
 | P7-04 | **Mistral, step 4.** *Seen from above*, the geometry: plant two model plots of real trees, and tilt them. The brief says what must be true, not how. Brief `tasks/P7-04.md` | Mistral | — | Every rule tested on both plots with four seeds; each rule shown failing on a bad plot |
 | P7-05 | **Mistral, step 5.** *Seen from above*, the plate: from above you can't tell a dry wood from a wet one; then it tilts. In the sketchbook first. Brief `tasks/P7-05.md` | Mistral | P7-03, P7-04 | Smooth on a slowed phone; ten heights measured against their records; the three design problems in the brief answered |
-| ◐ P7-06 | **In review (#62).** ***Eight thousand rings*, data and dates:** a growth record for every year since 6001 BC, and 8 to 12 dates that were themselves worked out by counting rings. Brief `tasks/P7-06.md` | Gemini | — | Matches the independent copy exactly; every date sourced; BC years can't land one ring off |
-| P7-07 | *Eight thousand rings*, the plate. Brief by Claude after P7-06, with the dates verified | Gemini | P7-03, P7-06 | Brief's checks |
-| ◐ P7-08 | **In review (#63).** ***Float or sink*, data:** how heavy nearly 17,000 kinds of seasoned timber are. Brief `tasks/P7-08.md` | Gemini | — | MD5 and row count exact; 15 woods within about 0.05 of Claude's separate estimates |
+| ☑ P7-06 | **Merged 26 Dec (#62).** All 7,980 widths and all 12 dates right; the notes beside the dates reworded by Claude (LW-25). ***Eight thousand rings*, data and dates:** a growth record for every year since 6001 BC, and 8 to 12 dates that were themselves worked out by counting rings. Brief `tasks/P7-06.md` | Gemini | — | Matches the independent copy exactly; every date sourced; BC years can't land one ring off |
+| P7-07 | ***Eight thousand rings*, the plate:** a tray of forty tree-ring cores, twelve tags, and 28 rings for the reader to count. In the sketchbook first. Brief `tasks/P7-07.md` | Gemini | P7-06; P7-03 to hang it | No ring out of place, shown failing on a file one year out; no tag over another at nine screen sizes; works with one thumb |
+| ☑ P7-08 | **Merged 26 Dec (#63).** ***Float or sink*, data:** how heavy nearly 17,000 kinds of seasoned timber are. Brief `tasks/P7-08.md` | Gemini | — | MD5 and row count exact; 15 woods within about 0.05 of Claude's separate estimates |
 | P7-09 | *Float or sink*, the plate. Owner decided after P7-05 and P7-07 | Gemini or Mistral | P7-03, P7-08 | Brief's checks |
 | P7-10 | **The contest, *Turning into wood*:** Claude, Gemini and Mistral each design a plate from P7-02's data, unsigned. James picks at `/lab/`. Brief `tasks/P7-10.md` | All three | P7-02, P7-03 | Three entries hang in the sketchbook; James has chosen |
 | P7-11 | The winning entry moves into Act II, with a full review | The winner | P7-10 | The gate above |
@@ -267,17 +260,17 @@ This is the riskiest phase because the data export is heavy. If it slips, Acts I
 
 | ID | Task | Owner | Depends on | Done when |
 |---|---|---|---|---|
-| ◐ P8-01 | **Waiting for James to look (#64).** The opening's four stories, Act II's balance, rope and Europe, and Act III, repainted and rebuilt; one way of pinning and captioning for all of them; a frame check for every plate. Brief `tasks/P8-01.md` | Claude | — | Every check in the brief; before and after pictures; James says yes |
+| ☑ P8-01 | **Merged 26 Dec (#64).** The opening's four stories, Act II's balance, rope and Europe, and Act III, repainted and rebuilt; one way of pinning and captioning for all of them; a frame check for every plate. Brief `tasks/P8-01.md` | Claude | — | Every check in the brief; before and after pictures; James says yes |
 | P8-02 | Look at the merged page on a real phone, in Safari and in Firefox, and fix what differs. James's phone is the only one there is, so this starts with what he sees | James, then Claude | P8-01 | A list, then an empty list |
 
 ---
 
 ## Load at a glance
 
-Open tasks only, as of just after midnight on 26 December 2026. A task stays here until its pull request is merged. The contest counts once for each agent.
+Open tasks only, as of the morning of 26 December 2026. A task stays here until its pull request is merged. The contest counts once for each agent.
 
 | Agent | Open tasks |
 |---|---|
-| Claude | 10: P5-01 (live re-run), P5-06, P6-03, P6-06, P6-09, P4-08, P4-10, P7-10, P8-01 (waiting for James), P8-02, plus briefs and reviews |
-| Gemini | 17: P6-02 (in review), P6-04, P6-07, P6-08, P6-10, P6-11, P6-12, P4-03, P4-04, P4-07, P7-06, P7-07, P7-08, P7-10, plus P4-02, P4-05 and P4-06 once unblocked. P7-09 as well, if it gets it |
-| Mistral | 7: P7-01, P7-02, P7-03, P7-04, P7-05, P7-10, P4-09 |
+| Claude | 8: P5-01 (live re-run), P5-06, P6-06, P6-09, P4-08, P4-10, P7-10, P8-02, plus briefs and reviews |
+| Gemini | 14: P7-07, P7-10, P6-04, P6-07, P6-08, P6-10, P6-11, P6-12, P4-03, P4-04, P4-07, plus P4-02, P4-05 and P4-06 once unblocked. P7-09 as well, if it gets it |
+| Mistral | 5: P7-03, P7-04, P7-05, P7-10, P4-09 |

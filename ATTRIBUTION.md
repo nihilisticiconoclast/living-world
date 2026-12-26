@@ -35,7 +35,7 @@ Third-party datasets used in *Heartwood*, with their required citations, licence
 
 ## BAAD: a biomass and allometry database (sketchbook, *Turning into wood*)
 
-*Added 25 December 2026 for P7-02. Nothing from it is published until that task merges.*
+*Added for P7-02, merged 26 December 2026. The files are published. No plate uses them yet.*
 
 - **Dataset:** Falster, D. S., Duursma, R. A., Ishihara, M. I., et al. (2015). *BAAD: a biomass and allometry database for woody plants* (Version 1.0.1) [Dataset]. https://github.com/dfalster/baad/releases/tag/v1.0.1
 - **Publication:** Falster, D. S., et al. (2015). BAAD: a Biomass And Allometry Database for woody plants. *Ecology*, 96(5), 1445. https://doi.org/10.1890/14-1889.1
@@ -45,7 +45,7 @@ Third-party datasets used in *Heartwood*, with their required citations, licence
 
 ## Methuselah Walk tree rings (sketchbook, *Eight thousand rings*)
 
-*Added 25 December 2026 for P7-06. Nothing from it is published until that task merges.*
+*Added for P7-06, merged 26 December 2026. The files are published. No plate uses them yet.*
 
 - **Dataset (cited as NOAA asks):** Graybill, D. A. (2002-04-26): NOAA/WDS Paleoclimatology - Graybill - Methuselah Walk - PILO - ITRDB CA535. NOAA National Centers for Environmental Information. https://doi.org/10.25921/ppqj-xv48
 - **Terms:** NOAA lists no access constraints and asks for the study to be cited.
@@ -54,7 +54,7 @@ Third-party datasets used in *Heartwood*, with their required citations, licence
 
 ## Global Wood Density Database v2.2 (sketchbook, *Float or sink*)
 
-*Added 25 December 2026 for P7-08. Nothing from it is published until that task merges.*
+*Added for P7-08, merged 26 December 2026. The files are published. No plate uses them yet.*
 
 - **Dataset:** Fischer, F. J., Chave, J., Zanne, A., Jucker, T., et al. (2026). *Global Wood Density Database v.2 (GWDD v.2)* (Version 2.2) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.18262736
 - **Licence:** Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/

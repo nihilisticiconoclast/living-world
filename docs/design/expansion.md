@@ -123,26 +123,30 @@ New plates are tried in the sketchbook at `/lab/` first (P7-03), and move to the
 
 ### 7.2 Eight thousand rings (P7-06, P7-07, Gemini)
 
-![Eighty rows of a hundred tree rings each, narrow rings dark, with years marked](sketches/eight-thousand-rings.webp)
+![A shallow wooden tray of forty tree-ring cores with paper tags on twelve of the rings; below it, one core close up with its rings counted from 993 to 1021](sketches/eight-thousand-rings.webp)
 
 **The sentence:** *One pine wood in California has kept a calendar for eight thousand years, and we date our own past by calendars like it.*
 
-- **What the reader sees.** 7,980 rings, one for each year, laid out like a page of writing, a hundred to a line. Each is as wide as that year's growth was, compared with normal. Dark lines are years when the trees hardly grew. Pins mark things people did, and **every date pinned was itself worked out by counting rings**: a plank walkway across the Somerset Levels, a timber circle on a Norfolk beach, Norse axes in Newfoundland.
-- **Why it belongs.** Wood is a record as well as a weight. It also has a link to the look of this site: *National Geographic* told readers in 1977 how these pines had made ancient Europe older.
-- **Tested.** The sketch is drawn from an independent copy of the record (the one that comes with R). Its first eight values match NOAA's file exactly; P7-06 checks the other 7,972. The pins in the sketch have sources.
-- **What weakens it.** It is a poor story about climate: whole centuries differ by only about 10%, and the oldest years probably rest on few trees (P7-06 counts them). So it is a story about **dates**, and one ring speaks for one year.
-- **Still to do:** P7-06 finds more dates, sources all of them, and says how many trees each part of the record rests on.
+- **What the reader sees.** A tray of forty cores of wood, 200 rings to a core, one ring for each year from 6001 BC to AD 1979. Each ring is as wide as that year's growth was, compared with normal. Paper tags mark things people did and storms on the sun, and **every tag's date was itself worked out by counting rings.** Then the reader counts: 28 rings from the storm of 993 to the year the Norse cut wood in Newfoundland.
+- **Why it belongs.** Wood is a record as well as a weight. It also has two links to the look of this site. *National Geographic* sent the expedition that collected the first beams at Mesa Verde for dating, in 1923. In 1977 it told its readers how these pines had made ancient Europe older.
+- **Why a tray.** The first idea was a page of stripes, a hundred years to a line. It looked like a barcode. Drawn as wood, a hundred to a core looked like a brick wall on a laptop, because each ring was longer than the core was thick. Two hundred looks like wood at every size.
+- **Tested.** P7-06's 7,980 widths all match an independent copy of the record. Every date and quotation was read in its source, and twelve rows were reworded where the note said more than the source did. The trial picture is 275 KB for a sharp laptop screen and 85 KB for a phone.
+- **What weakens it.** It is a poor story about climate: whole centuries differ by only about 10%. So it is a story about **dates**, and one ring speaks for one year. Each ring is an average of 11 to 56 samples, and the oldest years may be one out.
 
 ### 7.3 Float or sink (P7-08, P7-09)
 
 ![A tank of water with every kind of timber floating in a raft, lightest to heaviest, and the heaviest lying on the bottom](sketches/float-or-sink.webp)
 
-**The sentence:** *Put a plank of every kind of tree in the water and nearly all of them float. About one in thirty-five goes to the bottom.*
+**The sentence:** *Put a plank of every kind of tree in the water and nearly all of them float. About one in thirty-four goes to the bottom.*
 
 - **What the reader sees.** A long tank. Nearly 17,000 woods float side by side, lightest to heaviest, each riding as low in the water as it really would. Balsa rides with three-quarters of itself in the air. At the far right the raft breaks off and lies on the floor.
 - **Why it belongs.** Height and width still don't give you weight. This is the last thing you have to know about a tree, and it is why "a cubic metre of wood" is not an answer.
-- **Tested.** On an independent table, 483 of 16,882 species sink once seasoned.
-- **What nearly broke it.** The published numbers are *basic* density (dry weight over wet volume). By that measure only six woods in the table are heavier than water. A real plank has shrunk and still holds some water, so the brief converts to seasoned timber, and shows how much the answer moves with the factor.
+- **Measured (P7-08).** 494 of 16,905 species sink once seasoned. An independent table gives 483 of 16,882.
+- **What nearly broke it.** The published numbers are *basic* density (dry weight over wet volume). By that measure only seven woods in the table are heavier than water. A real plank has shrunk and still holds some water, so the figures are converted to seasoned timber, and show how much the answer moves with the factor: 702 sink at 0.80, 207 at 0.86.
+- **What the data won't allow,** for the brief:
+  - *The heaviest is a palm.* It has one sample behind it, and the second table puts it far lower. Name lignum vitae, on which the two agree.
+  - *Tap any wood to meet its species.* Six rows aren't species: four are a genus alone, and two are everyday names.
+  - *A smooth slope.* The densities come in 94 steps, and the biggest step holds 543 species. The raft is layers, not a line.
 - **A good aside.** "Hardwood" says nothing about hardness: balsa is one. Yew is a "softwood", and three times as dense.
 
 ### 7.4 Turning into wood: the contest (P7-02, P7-10, all three agents)
