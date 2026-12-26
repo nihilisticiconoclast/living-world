@@ -1,0 +1,91 @@
+{
+  "generated_by": "pipeline/weighed_plants.py",
+  "plants": 8641,
+  "species": 256,
+  "studies": 65,
+  "lightest_g": 0.001,
+  "heaviest_kg": 3932.0,
+  "classes": [
+    {
+      "from_g": 0,
+      "to_g": 0.01,
+      "plants": 51,
+      "studies": 3,
+      "leaf": 36.8,
+      "stem": 30.0,
+      "root": 28.6
+    },
+    {
+      "from_g": 0.01,
+      "to_g": 0.1,
+      "plants": 454,
+      "studies": 10,
+      "leaf": 38.35,
+      "stem": 27.45,
+      "root": 30.45
+    },
+    {
+      "from_g": 0.1,
+      "to_g": 1,
+      "plants": 2485,
+      "studies": 21,
+      "leaf": 39.7,
+      "stem": 24.5,
+      "root": 31.9
+    },
+    {
+      "from_g": 1,
+      "to_g": 10,
+      "plants": 3456,
+      "studies": 29,
+      "leaf": 37.6,
+      "stem": 28.4,
+      "root": 29.9
+    },
+    {
+      "from_g": 10,
+      "to_g": 100,
+      "plants": 1218,
+      "studies": 26,
+      "leaf": 32.0,
+      "stem": 36.2,
+      "root": 29.9
+    },
+    {
+      "from_g": 100,
+      "to_g": 1000,
+      "plants": 268,
+      "studies": 23,
+      "leaf": 19.65,
+      "stem": 45.85,
+      "root": 32.0
+    },
+    {
+      "from_g": 1000,
+      "to_g": 10000,
+      "plants": 273,
+      "studies": 30,
+      "leaf": 12.4,
+      "stem": 60.9,
+      "root": 20.5
+    },
+    {
+      "from_g": 10000,
+      "to_g": 100000,
+      "plants": 287,
+      "studies": 31,
+      "leaf": 6.9,
+      "stem": 73.7,
+      "root": 19.4
+    },
+    {
+      "from_g": 100000,
+      "to_g": null,
+      "plants": 149,
+      "studies": 16,
+      "leaf": 3.2,
+      "stem": 79.7,
+      "root": 16.7
+    }
+  ]
+}

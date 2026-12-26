@@ -84,6 +84,22 @@
       "grain": "one drawing sheet: a place for every tree in same_hug_trees.json, and the twigs that join them (twigs carry no data)"
     },
     {
+      "file": "weighed_plants.json",
+      "sha256": "f18705a43e06bf2429f5699badc41b84ae87b6dc07e47901ecbc7007a696fbf5",
+      "bytes": 299543,
+      "script": "pipeline/weighed_plants.py",
+      "commit": "14e9d308efa06c4844c9fe3eb3b4f8bffdc7c20a",
+      "source": {
+        "title": "BAAD: a biomass and allometry database for woody plants",
+        "doi": "10.1890/14-1889.1",
+        "version": "1.0.1",
+        "archive": "baad_data.zip",
+        "archive_sha256": "0375f012475658c039e3dcef398951e8f68cdeb5430eec8cd65548965496cfe2",
+        "license": "CC0-1.0"
+      },
+      "grain": "one row = one plant with positive leaf, stem and root dry masses, sorted from lightest to heaviest"
+    },
+    {
       "file": "wytham_trees.json",
       "sha256": "bfb948694d8f0120c8be4fcc9d2a8e467fd49e7d9dee143d72c2cb645a880269",
       "bytes": 118628,
