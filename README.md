@@ -6,7 +6,7 @@ An interactive atlas, styled like an old National Geographic map and hosted on G
 
 The site is not a dashboard. It reads like a printed fold-out map. Three guided, scroll-driven sections build up the reader's sense of scale, then a fourth opens into a globe they can explore freely. It runs entirely in the browser: no server, no API keys, no hosting bill.
 
-> **Status:** live at <https://nihilisticiconoclast.github.io/heartwood/>. The opening plate, Act II (the hectare) and Act III (the footprint) are built; Act IV (the globe) is next. See [ROADMAP.md](ROADMAP.md) for the build plan and who does what.
+> **Status:** live at <https://nihilisticiconoclast.github.io/heartwood/>. The opening, Act II (the weight of a wood) and Act III (a year's loss, at home) are built; Act IV (the globe) is next. See [ROADMAP.md](ROADMAP.md) for the build plan and who does what.
 
 ---
 
@@ -29,9 +29,9 @@ The story follows the "Martini Glass" pattern from Segel & Heer's 2010 study of 
 
 | Act | Title | What the reader sees |
 |---|---|---|
-| **I** | Seeing Through the Leaves | An engraved cross-section of tropical, British temperate and boreal forest on one height scale, drawn next to Elizabeth Tower and St Paul's. A radar wave passes through the canopy while an optical beam reflects off the top leaves. The view then drops below the roots to show soil holding a larger share of forest carbon the further north you go. |
-| **II** | The Hidden Weight of a Hectare | Woody biomass per hectare shown as London double-decker buses. The central moment is **Wytham Woods, Oxfordshire**: older formulas predicted about 18 buses' worth per hectare, and laser scanning found about 32. Roughly half the weight sits in a small minority of very large trees. |
-| **III** | Drag the Footprint Across Home | The reader drags real forest footprints (one Biomass radar scene, one year of tropical primary forest loss) onto Britain, Europe or North America. The shapes keep their true area as they move. The map can switch between Winkel Tripel, Equal Earth and Mercator so the reader can see Mercator's distortion directly. |
+| **I** | Heartwood (the opening) | A painted cross-section of three forests, told four ways. A tree in Borneo stands 4.8 m taller than the Elizabeth Tower. Sunlight stops at the leaves, which is all a camera sees. Radar goes through them and finds the wood. A hundred dots a forest show how much of the carbon is underground, where neither reaches. |
+| **II** | The hidden weight of a wood | A real corner of **Wytham Woods, near Oxford**, hung on a balance against London buses. Old formulas said 27 would level it. A laser scan says 48. Three more plates follow: *The same hug* (4,136 real trees with the same trunk, as the leaves of one tree), a rope spun from every tree in the wood, and the EU's promise of 3 billion trees beside what its forests are losing. |
+| **III** | Drag the loss across home | One year of tropical forest loss, gathered into a single hole. It is brought home to Britain, measured against Mercator's map and the satellite's own pictures, then handed to the reader to drag about. It names the towns it covers as it goes. |
 | **IV** | Find a Forest's AI Twin | A full-screen globe. The reader clicks any forest patch and the browser finds its 25 most similar patches worldwide by comparing AlphaEarth fingerprints, then draws great-circle arcs to them. |
 
 ---
@@ -46,9 +46,10 @@ Everything is static. GitHub Pages serves files, and the browser does all the co
 | Globe (Act IV) | **MapLibre GL JS** in globe projection, with Terrarium/Mapterhorn hillshade | Open source and needs no API key |
 | Basemap | **Protomaps** `@protomaps/basemaps` with a custom colour flavour | Matches the warm-buff map palette |
 | Tiles | **PMTiles** v3 | One file per tile set, streamed in pieces over standard HTTP range requests, which GitHub Pages supports |
-| Projection lab (Act III) | **d3-geo** + `d3-geo-projection` over Natural Earth 1:110m and 1:50m | True-area dragging on the sphere and switching between projections |
+| Pictures | Painted ahead of time by seeded Python scripts (`pipeline/plates/`: cairo, numpy, OpenCV) and saved as WebP | The browser only places, slides and fades finished pictures, so a rich plate still runs on a phone |
+| Maps (Act III) | Relief maps painted in three projections; one small file of our own geometry (`src/lib/geo/sheets.ts`) moves between them | No map library to download. **d3-geo** and Natural Earth are used offline and in the tests |
 | Twin search (Act IV) | **DuckDB-Wasm** in a Web Worker, querying GeoParquet | Exact cosine-similarity search over about 30,000 patches, entirely in the browser |
-| Scroll | Native CSS scroll-driven animations for visual scrubbing, plus **Scrollama** for logic triggers | Smooth animation where the browser supports it, and a fully static version under `prefers-reduced-motion` |
+| Scroll | One component, `Stage.svelte`: the plate holds still, scrolling chooses the moment, CSS moves the picture | The words never cover the picture, and there is a complete still version under `prefers-reduced-motion` |
 | Deploy | GitHub Actions → `actions/deploy-pages` | Skips Jekyll and publishes only the built output |
 
 ### Repository layout (planned)
@@ -56,11 +57,12 @@ Everything is static. GitHub Pages serves files, and the browser does all the co
 ```
 CLAUDE.md, DESIGN.md        agent rules, locked design tokens, banned styles
 .claude/skills/             archival-cartography skill
-pipeline/                   offline Python data preparation (rasterio, pystac-client, duckdb, pmtiles)
-static/data/                GeoParquet + PMTiles + JSON (every file < 50 MiB)
-static/wasm/, static/fonts/ self-hosted DuckDB-Wasm and WOFF2 fonts
+pipeline/                   offline data preparation (Python, and Node where it shares code with the page)
+pipeline/plates/            the painters: every picture on the site, drawn from its data
+static/data/, static/plates/ published data and pictures (every file < 25 MB)
+static/wasm/                self-hosted DuckDB-Wasm (Act IV)
 src/lib/styles/             Protomaps flavour, CSS tokens
-src/lib/components/acts/    Act1CrossSection, Act2BusScale, Act3TrueSizeDrag, Act4TwinGlobe
+src/lib/components/         Stage (every pinned plate), OpeningPlate; acts/ has the rest, two files each: words and picture
 src/lib/workers/            duckdb.worker.ts
 .github/workflows/          deploy.yml
 ```

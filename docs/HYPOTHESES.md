@@ -200,6 +200,39 @@ Written 25 December 2026, before the plate existed in this repo. The only earlie
 
 ---
 
+## Phase 8: every plate, one standard (P8-01)
+
+### H16. Do the painted plates move smoothly? (Claude, P8-01)
+Written 25 December 2026, after the five plates were rebuilt but before `scripts/check_frames.mjs` or the new `scripts/perf_longtasks.mjs` had been run on any of them. (H15 is kept for #57.) What I knew: dragging the hole in Act III had a median frame of 33.3 ms at 4× throttle. Nothing else had been timed.
+**Expected**, in headless Chrome without a GPU:
+- **At 1440 × 900 and 375 × 812, unthrottled:** every plate has a median frame of 16.7 ms and a 90th percentile at or under 34 ms, in its worst moment.
+- **At 1920 × 1080:** the same, except Act III. Its dive from the world to Britain scales a painted map three screens wide, so I expect a median of 33 ms there and a longest frame over 100 ms. It will fail the 20 ms limit that the old rope was held to.
+- **At 4× throttle:** the longest task is under 300 ms for every plate. The old rope took 500.
+- **The opening is the one I'm least sure of.** It blends a painting onto the page while waves cross it.
+
+**Why:** the pictures are painted beforehand, so a plate only fades, slides or masks an image. That is the compositor's work, except where a mask grows or a canvas is drawn on.
+**Observed (25 December 2026, headless Chrome without a GPU).** The first runs went badly, and four things were fixed because of them. "Final" is two runs of the finished build.
+
+| | First run | Fixed by | Final |
+|---|---|---|---|
+| Act III on a phone, longest frame | 700 ms | cutting each coastline into short pieces (LW-18) | 117, 133 ms |
+| The rope at 1920 × 1080, median / p90 | 33 / 50 ms | sliding paper off it instead of masking it (LW-19) | 17 / 33, 17 / 33 ms |
+| The rope's layout at 4× throttle, longest task | 385 ms (phone), 423 (desktop) | working it out in slices | 160, 120 ms; none on desktop |
+| The opening at 1920 × 1080, median / p90 | 50 / 83 ms | painting it on the page's paper, hiding what is clear | 33 / 50, 33 / 50 ms |
+
+Final figures for every plate, worst moment. The machine drifted by half over the evening, so these are ranges over six runs, not one good one:
+- **375 × 812:** medians and p90 all 17 ms, in every run.
+- **1440 × 900:** the balance and the rope 17 ms (p90 17–33); Europe 17 (33–50); the opening 17 in five runs and 33 in one; Act III 17 in two and 33 in four.
+- **1920 × 1080:** the balance and the rope 17 ms (p90 33–50); Europe 17 (50–67); the opening 33 (33–67); Act III 33 in the first two runs and 50 in the rest. The opening it replaced measured 33 / 33 there.
+- **4× throttle**, two runs: the longest task in any plate was 262 ms, in one run of the balance (62 in the other). Everything else was under 200. Loading the page itself takes one of 627–781 ms, against 474–732 for the old build.
+
+`check_frames.mjs` first had limits at 20 and 34 ms, and the same build passed or failed by the hour. They now sit where a reader would notice.
+
+**❌ Wrong**, on three counts. The opening missed at 1920 × 1080, where I had only doubted it. Act III's dive does too, more often than not, at 1440 × 900. And two tasks were over 300 ms until they were broken up. I was right that Act III would be the slowest plate, but the freeze it had was on the *phone*, which I had expected to be fine.
+- **Not covered by the prediction:** the page jumped as it loaded, by 0.94 on a desktop screen, and had done since November (LW-20). It is now 0. The first load went from 1.1 MB to 764 KiB on a phone and 567 KiB on a desktop screen, after two plates were found to be loading before anyone was near them.
+
+---
+
 ## Tally
 
-Counted from H1–H14 above (14 entries): **7 ✅ Held · 4 ❌ Wrong · 1 🟡 Wrong in size · 2 🔵 Open**.
+Counted from H1–H14 and H16 above (15 entries; H15 is kept for #57): **7 ✅ Held · 5 ❌ Wrong · 1 🟡 Wrong in size · 2 🔵 Open**.

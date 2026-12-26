@@ -1,0 +1,9 @@
+{
+  "generated_by": "pipeline/plates/make.py",
+  "stumps": 4300,
+  "km2_per_stump": 10,
+  "radar_prints": {
+    "columns": 4,
+    "rows": 2
+  }
+}

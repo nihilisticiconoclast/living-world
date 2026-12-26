@@ -1,0 +1,21 @@
+{
+  "generated_by": "pipeline/plates/make.py",
+  "trees": 815,
+  "giants": 54,
+  "giants_share_of_wood": 0.494,
+  "biggest_share_of_wood": 0.063,
+  "biggest_trunk_cm": 127,
+  "few": {
+    "biggest": 10,
+    "smallest": 641
+  },
+  "sheet": {
+    "width": 640,
+    "height": 290.0,
+    "biggest": {
+      "x": 389.9,
+      "foot": 248.1,
+      "top": 98.1
+    }
+  }
+}

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import OpeningPlate from '#lib/components/OpeningPlate.svelte';
-	import Act2BusScale from '#lib/components/acts/Act2BusScale.svelte';
-	import Act3TrueSizeDrag from '#lib/components/acts/Act3TrueSizeDrag.svelte';
+	import Act2Balance from '#lib/components/acts/Act2Balance.svelte';
+	import Act3Home from '#lib/components/acts/Act3Home.svelte';
 	import Act2SameHug from '#lib/components/acts/Act2SameHug.svelte';
 	import Act2Rope from '#lib/components/acts/Act2Rope.svelte';
 	import Act2Pledge from '#lib/components/acts/Act2Pledge.svelte';
@@ -17,25 +17,30 @@
 	const STORIES: SpotId[] = ['height', 'light', 'radar', 'soil'];
 
 	let heroActive = $state<SpotId>('height');
-	let heroPinned = $state(false);
+	/** What stays put while the reader scrolls through the four stories: the whole opening, the plate alone, or nothing. */
+	let pin = $state<'hero' | 'plate' | null>(null);
+	let plateFits = $state(true);
 	let heroTrack = $state<HTMLElement>();
+	let plateTrack = $state<HTMLElement>();
+	const holding = $derived(pin === 'plate' && !plateFits ? null : pin);
 	let reducedMotion = $state(false);
 
 	let mark = $state<HTMLElement>();
 	let markFoot = $state<HTMLElement>();
 	let doodle = $state<HTMLElement>();
 
-	// The opening plate is pinned while the reader scrolls through its four stories; each
-	// story gets an equal share of the track's extra height. Only on screens big enough to
-	// hold the whole hero, and never with reduced motion (then the plate tours itself).
+	// The opening is pinned while the reader scrolls through its four stories; each story gets an
+	// equal share of the track's extra height. A wide screen holds the title and the plate
+	// together, a phone the plate alone. Never with reduced motion: then the stories are buttons.
 	function trackSpan() {
-		if (!heroTrack) return null;
-		const top = heroTrack.getBoundingClientRect().top + window.scrollY;
-		return { top, span: heroTrack.offsetHeight - window.innerHeight };
+		const track = holding === 'plate' ? plateTrack : heroTrack;
+		if (!track) return null;
+		const held = track.querySelector<HTMLElement>(holding === 'plate' ? '.plate' : '.hero');
+		return { top: track.getBoundingClientRect().top + window.scrollY, span: track.offsetHeight - (held?.offsetHeight ?? window.innerHeight) };
 	}
 
 	function onScroll() {
-		if (!heroPinned) return;
+		if (!holding) return;
 		const t = trackSpan();
 		if (!t || t.span <= 0) return;
 		const p = Math.min(0.9999, Math.max(0, (window.scrollY - t.top) / t.span));
@@ -44,7 +49,7 @@
 
 	function goToStory(id: SpotId) {
 		const t = trackSpan();
-		if (!heroPinned || !t) {
+		if (!holding || !t) {
 			heroActive = id;
 			return;
 		}
@@ -61,12 +66,15 @@
 	}
 
 	onMount(() => {
-		const pinQuery = window.matchMedia(
-			'(min-width: 961px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)'
+		const heroQuery = window.matchMedia(
+			'(min-width: 961px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)'
+		);
+		const plateQuery = window.matchMedia(
+			'(max-width: 960px) and (min-height: 520px) and (max-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference)'
 		);
 		const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 		const sync = () => {
-			heroPinned = pinQuery.matches;
+			pin = heroQuery.matches ? 'hero' : plateQuery.matches ? 'plate' : null;
 			reducedMotion = motionQuery.matches;
 			onScroll();
 		};
@@ -79,12 +87,14 @@
 				onScroll();
 			});
 		};
-		pinQuery.addEventListener('change', sync);
+		heroQuery.addEventListener('change', sync);
+		plateQuery.addEventListener('change', sync);
 		motionQuery.addEventListener('change', sync);
 		window.addEventListener('scroll', schedule, { passive: true });
 		window.addEventListener('resize', schedule);
 		return () => {
-			pinQuery.removeEventListener('change', sync);
+			heroQuery.removeEventListener('change', sync);
+			plateQuery.removeEventListener('change', sync);
 			motionQuery.removeEventListener('change', sync);
 			window.removeEventListener('scroll', schedule);
 			window.removeEventListener('resize', schedule);
@@ -129,8 +139,8 @@
 </header>
 
 <main>
-<div class="hero-track" class:is-pinned={heroPinned} bind:this={heroTrack}>
-<section class="hero" aria-labelledby="title">
+<div class="hero-track" class:is-pinned={holding === 'hero'} data-track={holding === 'hero' ? 'opening' : undefined} bind:this={heroTrack}>
+<section class="hero" aria-labelledby="title" data-held={holding === 'hero' ? '' : undefined}>
 	<div class="hero-text">
 		<p class="eyebrow">Weighing the world's forests from space</p>
 		<h1 id="title">Heartwood</h1>
@@ -142,47 +152,36 @@
 			This atlas is about that measurement: how much the world's forests weigh, why we have been getting it
 			wrong, and what changes once we can see through the leaves.
 		</p>
-		{#if heroPinned}
-			<p class="hero-hint">Scroll to read the plate, one story at a time</p>
-		{/if}
+		<p class="hero-hint">Scroll to read the plate, one story at a time</p>
 		<a class="begin" href="#act2-heading" onclick={skipAhead}>Skip to the atlas</a>
 	</div>
 
-	<div class="hero-plate">
-		<OpeningPlate bind:active={heroActive} onselect={goToStory} />
+	<div class="hero-plate" class:is-track={holding === 'plate'} data-track={holding === 'plate' ? 'opening' : undefined} bind:this={plateTrack}>
+		<OpeningPlate bind:active={heroActive} bind:fits={plateFits} onselect={goToStory} pinned={holding === 'plate'} />
 	</div>
 </section>
 </div>
 
 <div class="doodle" aria-hidden="true" bind:this={doodle}></div>
 
-<section class="act-wrap">
-	<Act2BusScale />
-</section>
+<Act2Balance />
 
 <section class="act-wrap act-wrap-full">
 	<Act2SameHug />
 </section>
 
-<section class="act-wrap">
-	<Act2Rope />
-</section>
+<Act2Rope />
 
-<section class="act-wrap">
-	<Act2Pledge />
-</section>
+<Act2Pledge />
 
-<section class="act-wrap">
-	<Act3TrueSizeDrag />
-</section>
+<Act3Home />
 
 </main>
 
 <footer class="colophon">
 	<span class="sig sig-foot" aria-hidden="true" bind:this={markFoot}></span>
 	<p>
-		Heartwood is a working draft. Every figure on the page comes from a checked source, linked from its †. The
-		opening plate is concept art and will be replaced by final layered artwork.
+		Heartwood is a working draft. Every figure on the page comes from a checked source, linked from its †.
 	</p>
 </footer>
 
@@ -197,6 +196,8 @@
 	.sig {
 		display: block;
 		width: 3.25rem;
+		/* The mark is drawn by a script that arrives late. Its place is kept, so nothing moves when it does. */
+		aspect-ratio: 1;
 		line-height: 0;
 	}
 	.sig :global(svg) {
@@ -220,21 +221,10 @@
 		color: var(--ink-walnut);
 	}
 
-	/* Pinned hero: the track is taller than the screen; the hero sticks while the reader
-	   scrolls through it, and the scroll position chooses the plate's story. */
-	.hero-track.is-pinned {
-		height: calc(100svh + 4 * 55svh);
-	}
-
-	.hero-track.is-pinned .hero {
-		position: sticky;
-		top: 0;
-		height: 100svh;
-		min-height: 0;
-	}
-
 	.hero-hint {
+		display: none;
 		margin: 0.5rem 0 0;
+		text-wrap: balance;
 		font-family: var(--font-mono);
 		font-size: 0.85rem;
 		color: var(--ink-walnut);
@@ -263,6 +253,27 @@
 		min-height: calc(100svh - 4rem);
 		border-bottom: 1px solid var(--rule-engraved);
 	}
+
+	/* Pinned: the track is taller than the screen, the opening sticks while the reader scrolls through it, and how far
+	   they have got chooses the story. The same test as heroQuery above, but made here, so the page has its full
+	   height before any script has run. */
+	@media (min-width: 961px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+		.hero-track {
+			height: calc(100svh + 4 * 55svh);
+		}
+
+		.hero {
+			position: sticky;
+			top: 0;
+			height: 100svh;
+			min-height: 0;
+		}
+
+		.hero-hint {
+			display: block;
+		}
+	}
+
 	.hero-text {
 		display: flex;
 		flex-direction: column;
@@ -292,6 +303,7 @@
 		font-family: var(--font-serif);
 		font-size: clamp(1.3rem, 1rem + 0.9vw, 1.85rem);
 		line-height: 1.3;
+		text-wrap: pretty;
 		font-weight: 420;
 		color: var(--ink-sepia);
 	}
@@ -323,14 +335,56 @@
 		color: var(--paper-vellum);
 	}
 
+	/* A short window, as on a small laptop: everything beside the plate still fits. */
+	@media (min-width: 961px) and (max-height: 800px) {
+		.hero-text {
+			padding-block: 1rem;
+		}
+		.eyebrow {
+			margin-bottom: 0.7rem;
+			font-size: 0.8rem;
+		}
+		h1 {
+			margin-bottom: 2.2svh;
+			font-size: clamp(2.6rem, min(0.6rem + 4.4vw, 10svh), 5rem);
+		}
+		.lede {
+			margin-bottom: 0.8rem;
+			font-size: clamp(1.15rem, min(1rem + 0.9vw, 3.5svh), 1.85rem);
+		}
+		.sublede {
+			margin-bottom: 0.4rem;
+			font-size: clamp(0.92rem, 2.5svh, 1.05rem);
+			line-height: 1.5;
+		}
+		.hero-hint {
+			margin-top: 0.2rem;
+			font-size: 0.78rem;
+		}
+		.begin {
+			margin-top: 0.7rem;
+			padding: 0.45rem 1.1rem;
+		}
+	}
+
 	.hero-plate {
 		display: flex;
 		align-items: center;
 		background: var(--paper-vellum);
 	}
+	@media (min-width: 961px) {
+		.hero-plate {
+			border-left: 1px solid var(--rule-engraved);
+		}
+	}
 	.hero-plate > :global(*) {
 		flex: 1 1 auto;
 		min-width: 0;
+	}
+	/* On a phone the plate alone sticks, one screen tall, while its four stories go by. */
+	.hero-plate.is-track {
+		display: block;
+		height: calc(100svh + 4 * 62svh);
 	}
 	:global(sup) {
 		line-height: 0;
