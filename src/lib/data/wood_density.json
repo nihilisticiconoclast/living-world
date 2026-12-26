@@ -1,0 +1,153 @@
+{
+  "generated_by": "pipeline/wood_density.py",
+  "conversion_factor": 0.828,
+  "species": 16905,
+  "kinds": {
+    "broadleaf": 16401,
+    "conifer": 362,
+    "neither": 142
+  },
+  "lightest": {
+    "name": "Pachypodium lamerei",
+    "kind": "b",
+    "basic": 0.1,
+    "density": 121,
+    "seasoned": 0.121,
+    "family": "Apocynaceae"
+  },
+  "heaviest": {
+    "name": "Mauritia flexuosa",
+    "kind": "n",
+    "basic": 1.08,
+    "density": 1304,
+    "seasoned": 1.304,
+    "family": "Arecaceae"
+  },
+  "sink": {
+    "count": 494,
+    "one_in": 34.2,
+    "basic_over_one": 7,
+    "sensitivity": {
+      "0.80": 702,
+      "0.828": 494,
+      "0.86": 207
+    }
+  },
+  "median_density": {
+    "broadleaf": 725,
+    "conifer": 556,
+    "neither": 568
+  },
+  "broadleaves_lighter_than_scots_pine": {
+    "count": 1558,
+    "share": 0.095,
+    "scots_pine_density": 531
+  },
+  "woods": {
+    "balsa": {
+      "name": "Ochroma pyramidale",
+      "kind": "b",
+      "basic": 0.2,
+      "density": 242,
+      "seasoned": 0.242
+    },
+    "kapok": {
+      "name": "Ceiba pentandra",
+      "kind": "b",
+      "basic": 0.31,
+      "density": 374,
+      "seasoned": 0.374
+    },
+    "norway_spruce": {
+      "name": "Picea abies",
+      "kind": "c",
+      "basic": 0.38,
+      "density": 459,
+      "seasoned": 0.459
+    },
+    "scots_pine": {
+      "name": "Pinus sylvestris",
+      "kind": "c",
+      "basic": 0.44,
+      "density": 531,
+      "seasoned": 0.531
+    },
+    "sycamore": {
+      "name": "Acer pseudoplatanus",
+      "kind": "b",
+      "basic": 0.51,
+      "density": 616,
+      "seasoned": 0.616
+    },
+    "ash": {
+      "name": "Fraxinus excelsior",
+      "kind": "b",
+      "basic": 0.57,
+      "density": 688,
+      "seasoned": 0.688
+    },
+    "english_oak": {
+      "name": "Quercus robur",
+      "kind": "b",
+      "basic": 0.57,
+      "density": 688,
+      "seasoned": 0.688
+    },
+    "yew": {
+      "name": "Taxus baccata",
+      "kind": "c",
+      "basic": 0.59,
+      "density": 713,
+      "seasoned": 0.713
+    },
+    "beech": {
+      "name": "Fagus sylvatica",
+      "kind": "b",
+      "basic": 0.6,
+      "density": 725,
+      "seasoned": 0.725
+    },
+    "hornbeam": {
+      "name": "Carpinus betulus",
+      "kind": "b",
+      "basic": 0.63,
+      "density": 761,
+      "seasoned": 0.761
+    },
+    "holly": {
+      "name": "Ilex aquifolium",
+      "kind": "b",
+      "basic": 0.66,
+      "density": 797,
+      "seasoned": 0.797
+    },
+    "holm_oak": {
+      "name": "Quercus ilex",
+      "kind": "b",
+      "basic": 0.77,
+      "density": 930,
+      "seasoned": 0.93
+    },
+    "box": {
+      "name": "Buxus sempervirens",
+      "kind": "b",
+      "basic": 0.78,
+      "density": 942,
+      "seasoned": 0.942
+    },
+    "african_blackwood": {
+      "name": "Dalbergia melanoxylon",
+      "kind": "b",
+      "basic": 0.94,
+      "density": 1135,
+      "seasoned": 1.135
+    },
+    "lignum_vitae": {
+      "name": "Guaiacum officinale",
+      "kind": "b",
+      "basic": 1.04,
+      "density": 1256,
+      "seasoned": 1.256
+    }
+  }
+}
