@@ -135,6 +135,7 @@
 {/snippet}
 
 <figure class="plate" class:is-pinned={pinned} data-active={active} data-held={pinned ? '' : undefined}>
+	<div class="fit">
 	<div class="window" data-picture bind:clientWidth={room.w} bind:clientHeight={room.h}>
 		<div
 			class="art"
@@ -149,7 +150,7 @@
 				srcset="{asset('plates/opening-1200.webp')} 1200w, {asset('plates/opening-1600.webp')} 1600w, {asset(
 					'plates/opening.webp'
 				)} {WIDE}w"
-				sizes="(max-width: 960px) 110svh, 64vw"
+				sizes="(max-width: 960px) 110vh, 64vw"
 				fetchpriority="high"
 				decoding="async"
 				width={WIDE}
@@ -244,7 +245,7 @@
 					<span class="label is-high" class:is-on={active === 'height'} style:left={left(112)} style:top={top(up(menara) - 14)}
 						><i>Elizabeth Tower</i> <b>{tower.toLocaleString('en-GB')} m</b></span
 					>
-					<span class="label from-left small" class:is-on={active === 'height'} style:left={left(258)} style:top={top((up(menara) + up(tower)) / 2 + 1)}
+					<span class="label from-left small" class:is-on={active === 'height'} style:left={left(258)} style:top={top(up(tower) + 7)}
 						>{Math.abs(gap).toLocaleString('en-GB', { maximumFractionDigits: 1 })} m</span
 					>
 				{/if}
@@ -296,6 +297,7 @@
 			</div>
 		</div>
 	</div>
+	</div>
 
 	<div class="story" bind:this={words}>
 		<div class="tabs" role="group" aria-label="Stories in the plate">
@@ -330,13 +332,15 @@
 		margin: 0;
 		padding: clamp(0.8rem, 1.6vw, 1.6rem) clamp(1rem, 2.2vw, 2.1rem) clamp(0.9rem, 1.6vw, 1.5rem);
 		background: var(--sheet);
-		border-left: 1px solid var(--rule-engraved);
+	}
+
+	.fit {
+		display: contents;
 	}
 
 	.window {
-		/* The whole plate, its stories and its caption fit one screen when the opening is pinned. */
 		position: relative;
-		width: min(100%, calc((100svh - 21.5rem) * 1.98));
+		width: 100%;
 		margin-inline: auto;
 		aspect-ratio: 2514 / 1258;
 	}
@@ -899,10 +903,95 @@
 		max-width: none;
 	}
 
+	/* ── laptops and up: the plate fits one screen ───────────────────────── */
+	/* The painting takes whatever room the words leave, up to the full width, and its labels and markers grow and
+	   shrink with it (--w is how wide it came out). */
+	@media (min-width: 961px) {
+		.plate {
+			display: flex;
+			flex-direction: column;
+			max-height: max(100svh, 35rem);
+		}
+
+		.fit {
+			display: block;
+			flex: 0 1 auto;
+			width: 100%;
+			min-height: 0;
+			aspect-ratio: 2514 / 1258;
+			container-type: size;
+		}
+
+		.window {
+			--w: min(100cqw, 100cqh * 1.9984);
+			width: var(--w);
+		}
+
+		.label {
+			font-size: clamp(0.8rem, var(--w) * 0.019, 1.3rem);
+		}
+
+		.label.key {
+			font-size: clamp(0.78rem, var(--w) * 0.0165, 1.12rem);
+		}
+
+		.label.small {
+			font-size: clamp(0.72rem, var(--w) * 0.0168, 1.1rem);
+		}
+
+		.label.rung {
+			font-size: clamp(0.66rem, var(--w) * 0.0132, 0.8rem);
+		}
+
+		.stations {
+			--station: clamp(1.45rem, var(--w) * 0.0336, 1.9rem);
+		}
+
+		.story,
+		.caption {
+			flex: none;
+		}
+	}
+
+	/* A short window, as on a small laptop: the stories' names go in a row, so the painting keeps its width. */
+	@media (min-width: 961px) and (max-height: 800px) {
+		.plate {
+			padding-block: 0.7rem;
+		}
+
+		.story {
+			grid-template-columns: 1fr;
+			gap: 0;
+			margin-top: 0.4rem;
+			padding-top: 0.1rem;
+		}
+
+		.tabs {
+			flex-direction: row;
+			justify-content: space-between;
+			gap: 0.6rem;
+		}
+
+		.tab {
+			gap: 0.45rem;
+			font-size: clamp(0.84rem, 0.45rem + 0.6vw, 1rem);
+		}
+
+		.text p {
+			max-width: none;
+			font-size: clamp(1.1rem, min(0.86rem + 0.62vw, 2.9svh), 1.5rem);
+			line-height: 1.36;
+		}
+
+		.caption {
+			margin-top: 0.45rem;
+			font-size: 0.82rem;
+		}
+	}
+
 	/* ── phones and tablets: the painting is held close, and moves ───────── */
 	@media (max-width: 960px) {
 		.plate {
-			border-left: 0;
 			border-top: 1.5px solid var(--ink-walnut);
 			padding: 0 0 1rem;
 		}

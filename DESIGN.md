@@ -205,9 +205,10 @@ Added 25 December 2026 (P8-01). This is how the site draws, and new plates follo
 
 ## 8. Layout and responsiveness
 
-- Design at **375 px** (mobile portrait) and **1440 px**, and check 768 px.
+- Design at **375 px** (mobile portrait) and **1440 px**, and check 768 px and **1280 × 585**: what a small laptop has left once its browser's bars are taken off (LW-23).
 - **Picture above, caption below, at every size.** Nothing ever lies in front of the words, and the words never cover the picture (`scripts/check_moments.mjs`).
-- The picture gets whatever height the caption leaves, and at least 210 px. If a screen can't give it that (a phone on its side, or very large text), `Stage` lays the moments out one after another instead.
+- **Labels and markers grow and shrink with their picture,** down to a size that can still be read. In a short window titles shrink too, and the opening's story names go in a row, so that the picture keeps its width.
+- The picture gets whatever height the caption leaves, measured and never guessed, and at least 210 px. If a screen can't give it that (a phone on its side, or very large text), `Stage` lays the moments out one after another instead.
 - On a phone, go closer rather than smaller: show the part the caption is about, and move the view between moments. The opening does this.
 - No horizontal scrolling at 320 px.
 - Maps keep a visible scale bar at every size.
@@ -243,7 +244,7 @@ Added 25 December 2026 (P8-01). This is how the site draws, and new plates follo
 
 ## 11. Review checklist (used by Claude on every visual PR)
 
-- [ ] Screenshots of every moment at 375 px and 1440 px attached to the PR; 320 and 768 px looked at
+- [ ] Screenshots of every moment at 375 px and 1440 px attached to the PR; 320 px, 768 px and 1280 × 585 looked at
 - [ ] Zero items from the banned list (§10)
 - [ ] All colours come from tokens; no new hex values
 - [ ] Type roles and sizes match §3

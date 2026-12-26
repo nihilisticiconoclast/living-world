@@ -14,11 +14,12 @@
 
 <style>
 	.station {
+		/* --station: how big, if the plate says so */
 		position: relative;
-		width: 1.9rem;
-		height: 1.9rem;
+		width: var(--station, 1.9rem);
+		height: var(--station, 1.9rem);
 		padding: 0;
-		font: 600 0.95rem / 1 var(--font-serif);
+		font: 600 calc(var(--station, 1.9rem) / 2) / 1 var(--font-serif);
 		font-variant-numeric: lining-nums;
 		color: var(--ink-umber);
 		background: var(--paper-vellum);
@@ -44,7 +45,7 @@
 		/* 44 px of touch around a small mark */
 		content: '';
 		position: absolute;
-		inset: -0.5rem;
+		inset: calc((100% - 2.75rem) / 2);
 	}
 
 	.station:hover,

@@ -212,3 +212,13 @@ Three hours later the machine itself had slowed. A change that drew *less* seeme
 Its branch and mine had changed the same lines. Merging Mistral's branch *into* mine settled that once: the two can now go into `main` in either order, and Mistral's commit keeps its name.
 
 **Rule:** before changing a brief, or a file that a queued brief names, list the open pull requests. If two branches must touch the same lines, merge the finished one into the other rather than leaving the clash for whoever merges.
+
+### LW-23. Test the window people have, and count what the test covered
+
+26 December 2026 (P8-01). Every moment passed at six screen sizes, the shortest 720 px tall. The first look in the window James would use for a preview, 1185 × 609, showed the opening's painting 525 px wide in a 745 px column. A fixed 344 px had been set aside for the words, and the labels kept their size while the painting shrank, so a marker stood on "Elizabeth Tower". A Windows laptop at 150% has a window about that tall.
+
+The test I then wrote for words lying over words passed the old build too. At 1280 × 585 the opening wasn't pinned, and the test skipped it without saying so. It now also fails when one size has fewer pinned plates than another.
+
+It found a second fault by itself. With Google's fonts blocked, the map measured its town names in one font and drew them in another, and names ran into each other at seven of the nine sizes.
+
+**Rule:** include a short laptop window in every check. Set no height aside by guess: let the picture take what the words leave, and scale its labels with it. Measure text in the page's own list of fonts. And make a check report what it covered, not only what passed.

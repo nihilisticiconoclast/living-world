@@ -96,7 +96,7 @@ npm run check      # svelte-kit sync + svelte-check (types)
 npm run verify     # every check CI runs, in one command (added by P0-13)
 
 # With `npm run preview` running, and a browser (see scripts/browser.mjs):
-npm run check:moments   # every caption readable, nothing over anything, at six screen sizes
+npm run check:moments   # every caption readable, nothing over anything, at nine screen sizes
 npm run check:frames    # every plate moves smoothly
 npm run check:perf      # nothing blocks the page, at a quarter of the speed
 npm run check:audit     # overflow, spelling, stray digits, bytes, jumps while loading

@@ -312,12 +312,19 @@
 		['Tunisia', 9.6, 35.6]
 	];
 
+	/** Names are measured in the page's own lists of fonts, so they fit whichever the reader has, and again as more arrive. */
 	let pencil: CanvasRenderingContext2D | null = null;
+	let faces = $state({ sans: 'sans-serif', place: 'serif' });
+	let lettered = $state(0);
 	onMount(() => {
 		pencil = document.createElement('canvas').getContext('2d');
-		void document.fonts?.ready.then(() => (lettered = true));
+		const list = getComputedStyle(document.documentElement);
+		faces = { sans: list.getPropertyValue('--font-sans') || faces.sans, place: list.getPropertyValue('--font-place') || faces.place };
+		const again = () => (lettered += 1);
+		void document.fonts?.ready.then(again);
+		document.fonts?.addEventListener('loadingdone', again);
+		return () => document.fonts?.removeEventListener('loadingdone', again);
 	});
-	let lettered = $state(false);
 	const townSize = $derived(wide ? 13.5 : 12);
 	const seaSize = $derived(wide ? 18 : 13.5);
 	const landSize = $derived(wide ? 15 : 11.5);
@@ -354,13 +361,13 @@
 				words.push({ x, y, text, kind });
 			}
 		};
-		const place_ = `italic 500 ${seaSize}px Fraunces`;
+		const place_ = `italic 500 ${seaSize}px ${faces.place}`;
 		if (!tiny) set(SEAS[laidSheet], 'sea', seaSize, place_, 0.04);
 		if (laidSheet === 'world') {
 			set(FORESTS, 'forest', seaSize, place_, 0);
 			return { words, towns: [] };
 		}
-		set(LANDS, 'land', landSize, `600 ${landSize}px "Public Sans"`, 0.16);
+		set(LANDS, 'land', landSize, `600 ${landSize}px ${faces.sans}`, 0.16);
 		// The hole's own names come from the live list, so on the big map only large towns are printed.
 		const least = last ? (wide ? 330_000 : 700_000) : step === 2 ? (wide ? 170_000 : 330_000) : wide ? 24_000 : 120_000;
 		const towns = nameTowns(PRINTED, on, w, h, {
@@ -369,7 +376,7 @@
 			first: step === 1 ? named : [],
 			keepOut: taken,
 			hole: last ? undefined : { x: at[0], y: at[1], r: radius },
-			measure: (text, big) => wide_(text, `${big ? 700 : 500} ${townSize * (big ? 1.08 : 1)}px "Public Sans"`, townSize)
+			measure: (text, big) => wide_(text, `${big ? 700 : 500} ${townSize * (big ? 1.08 : 1)}px ${faces.sans}`, townSize)
 		});
 		return { words, towns };
 	});
@@ -1047,7 +1054,7 @@
 		display: grid;
 		gap: 0.2rem;
 		padding: 0.35rem 0.6rem 0.3rem;
-		background: color-mix(in srgb, var(--map-sea-buff) 86%, transparent);
+		background: color-mix(in srgb, var(--map-sea-buff) 96%, transparent);
 		font: 400 0.8rem / 1.25 var(--font-mono);
 		color: var(--ink-umber);
 		pointer-events: none;

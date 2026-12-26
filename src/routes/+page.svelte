@@ -67,7 +67,7 @@
 
 	onMount(() => {
 		const heroQuery = window.matchMedia(
-			'(min-width: 961px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)'
+			'(min-width: 961px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)'
 		);
 		const plateQuery = window.matchMedia(
 			'(max-width: 960px) and (min-height: 520px) and (max-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference)'
@@ -224,6 +224,7 @@
 	.hero-hint {
 		display: none;
 		margin: 0.5rem 0 0;
+		text-wrap: balance;
 		font-family: var(--font-mono);
 		font-size: 0.85rem;
 		color: var(--ink-walnut);
@@ -256,7 +257,7 @@
 	/* Pinned: the track is taller than the screen, the opening sticks while the reader scrolls through it, and how far
 	   they have got chooses the story. The same test as heroQuery above, but made here, so the page has its full
 	   height before any script has run. */
-	@media (min-width: 961px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+	@media (min-width: 961px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
 		.hero-track {
 			height: calc(100svh + 4 * 55svh);
 		}
@@ -302,6 +303,7 @@
 		font-family: var(--font-serif);
 		font-size: clamp(1.3rem, 1rem + 0.9vw, 1.85rem);
 		line-height: 1.3;
+		text-wrap: pretty;
 		font-weight: 420;
 		color: var(--ink-sepia);
 	}
@@ -333,10 +335,47 @@
 		color: var(--paper-vellum);
 	}
 
+	/* A short window, as on a small laptop: everything beside the plate still fits. */
+	@media (min-width: 961px) and (max-height: 800px) {
+		.hero-text {
+			padding-block: 1rem;
+		}
+		.eyebrow {
+			margin-bottom: 0.7rem;
+			font-size: 0.8rem;
+		}
+		h1 {
+			margin-bottom: 2.2svh;
+			font-size: clamp(2.6rem, min(0.6rem + 4.4vw, 10svh), 5rem);
+		}
+		.lede {
+			margin-bottom: 0.8rem;
+			font-size: clamp(1.15rem, min(1rem + 0.9vw, 3.5svh), 1.85rem);
+		}
+		.sublede {
+			margin-bottom: 0.4rem;
+			font-size: clamp(0.92rem, 2.5svh, 1.05rem);
+			line-height: 1.5;
+		}
+		.hero-hint {
+			margin-top: 0.2rem;
+			font-size: 0.78rem;
+		}
+		.begin {
+			margin-top: 0.7rem;
+			padding: 0.45rem 1.1rem;
+		}
+	}
+
 	.hero-plate {
 		display: flex;
 		align-items: center;
 		background: var(--paper-vellum);
+	}
+	@media (min-width: 961px) {
+		.hero-plate {
+			border-left: 1px solid var(--rule-engraved);
+		}
 	}
 	.hero-plate > :global(*) {
 		flex: 1 1 auto;

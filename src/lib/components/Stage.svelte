@@ -163,7 +163,7 @@
 
 	h2 {
 		margin: 0;
-		font-size: clamp(1.6rem, 1.05rem + 2vw, 2.75rem);
+		font-size: clamp(1.6rem, min(1.05rem + 2vw, 5.8svh), 2.75rem);
 		text-wrap: balance;
 		line-height: 1.04;
 		letter-spacing: -0.012em;
@@ -302,7 +302,7 @@
 		}
 
 		.screen .head.is-cartouche h2 {
-			font-size: clamp(1.7rem, 0.9rem + 1.55vw, 2.5rem);
+			font-size: clamp(1.5rem, min(0.9rem + 1.55vw, 4.3svh), 2.5rem);
 		}
 	}
 
