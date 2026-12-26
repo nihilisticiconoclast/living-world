@@ -323,6 +323,30 @@
     "unit": "%",
     "value": 64
   },
+  "bristlecone-corrected-radiocarbon": {
+    "act": "II",
+    "measure": "limit of the error found in radiocarbon dates",
+    "source": {
+      "locator": "Abstract in the University of Malta's library record",
+      "title": "Renfrew (1977), Ancient Europe is older than we thought. National Geographic 152(5), 614–623",
+      "url": "https://www.um.edu.mt/library/oar/handle/123456789/10468"
+    },
+    "text": "Counting bristlecone rings showed that radiocarbon dates from before 1000 BC had come out too young, as National Geographic told its readers in 1977",
+    "unit": "date",
+    "value": "1000 BC"
+  },
+  "bristlecone-living-and-dead": {
+    "act": "II",
+    "measure": "age of the oldest living trees used",
+    "source": {
+      "locator": "Abstract",
+      "title": "Ferguson (1969), A 7104-year annual tree-ring chronology for bristlecone pine, Pinus aristata, from the White Mountains, California. Tree-Ring Bulletin 29(3–4), 3–29",
+      "url": "https://repository.arizona.edu/handle/10150/259957"
+    },
+    "text": "The bristlecone record of the White Mountains was pieced together from living trees up to 4,600 years old and from dead wood: standing snags, fallen trees and eroded fragments",
+    "unit": "years",
+    "value": 4600
+  },
   "bus-height": {
     "act": "II",
     "measure": "vehicle height",
@@ -659,6 +683,198 @@
     "unit": "km²",
     "value": 1572
   },
+  "loss-2025-bol": {
+    "act": "III",
+    "measure": "primary forest loss",
+    "source": {
+      "locator": "iso=BOL, year=2025, threshold=30, primary_forest_2001=true",
+      "title": "Global Forest Watch / UMD GLAD humid tropical primary forest loss by country (gadm__tcl__iso_change v20260424)",
+      "url": "https://data-api.globalforestwatch.org/dataset/gadm__tcl__iso_change/v20260424"
+    },
+    "text": "Bolivia lost 622,092.62 ha of humid tropical primary forest in 2025",
+    "unit": "ha",
+    "value": 622092.62
+  },
+  "loss-2025-bra": {
+    "act": "III",
+    "measure": "primary forest loss",
+    "source": {
+      "locator": "iso=BRA, year=2025, threshold=30, primary_forest_2001=true",
+      "title": "Global Forest Watch / UMD GLAD humid tropical primary forest loss by country (gadm__tcl__iso_change v20260424)",
+      "url": "https://data-api.globalforestwatch.org/dataset/gadm__tcl__iso_change/v20260424"
+    },
+    "text": "Brazil lost 1,626,784.83 ha of humid tropical primary forest in 2025",
+    "unit": "ha",
+    "value": 1626784.83
+  },
+  "loss-2025-cmr": {
+    "act": "III",
+    "measure": "primary forest loss",
+    "source": {
+      "locator": "iso=CMR, year=2025, threshold=30, primary_forest_2001=true",
+      "title": "Global Forest Watch / UMD GLAD humid tropical primary forest loss by country (gadm__tcl__iso_change v20260424)",
+      "url": "https://data-api.globalforestwatch.org/dataset/gadm__tcl__iso_change/v20260424"
+    },
+    "text": "Cameroon lost 105,303.06 ha of humid tropical primary forest in 2025",
+    "unit": "ha",
+    "value": 105303.06
+  },
+  "loss-2025-cod": {
+    "act": "III",
+    "measure": "primary forest loss",
+    "source": {
+      "locator": "iso=COD, year=2025, threshold=30, primary_forest_2001=true",
+      "title": "Global Forest Watch / UMD GLAD humid tropical primary forest loss by country (gadm__tcl__iso_change v20260424)",
+      "url": "https://data-api.globalforestwatch.org/dataset/gadm__tcl__iso_change/v20260424"
+    },
+    "text": "Democratic Republic of the Congo lost 559,439.24 ha of humid tropical primary forest in 2025",
+    "unit": "ha",
+    "value": 559439.24
+  },
+  "loss-2025-cog": {
+    "act": "III",
+    "measure": "primary forest loss",
+    "source": {
+      "locator": "iso=COG, year=2025, threshold=30, primary_forest_2001=true",
+      "title": "Global Forest Watch / UMD GLAD humid tropical primary forest loss by country (gadm__tcl__iso_change v20260424)",
+      "url": "https://data-api.globalforestwatch.org/dataset/gadm__tcl__iso_change/v20260424"
+    },
+    "text": "Republic of the Congo lost 40,249.70 ha of humid tropical primary forest in 2025",
+    "unit": "ha",
+    "value": 40249.7
+  },
+  "loss-2025-col": {
+    "act": "III",
+    "measure": "primary forest loss",
+    "source": {
+      "locator": "iso=COL, year=2025, threshold=30, primary_forest_2001=true",
+      "title": "Global Forest Watch / UMD GLAD humid tropical primary forest loss by country (gadm__tcl__iso_change v20260424)",
+      "url": "https://data-api.globalforestwatch.org/dataset/gadm__tcl__iso_change/v20260424"
+    },
+    "text": "Colombia lost 81,869.68 ha of humid tropical primary forest in 2025",
+    "unit": "ha",
+    "value": 81869.68
+  },
+  "loss-2025-idn": {
+    "act": "III",
+    "measure": "primary forest loss",
+    "source": {
+      "locator": "iso=IDN, year=2025, threshold=30, primary_forest_2001=true",
+      "title": "Global Forest Watch / UMD GLAD humid tropical primary forest loss by country (gadm__tcl__iso_change v20260424)",
+      "url": "https://data-api.globalforestwatch.org/dataset/gadm__tcl__iso_change/v20260424"
+    },
+    "text": "Indonesia lost 295,595.69 ha of humid tropical primary forest in 2025",
+    "unit": "ha",
+    "value": 295595.69
+  },
+  "loss-2025-lao": {
+    "act": "III",
+    "measure": "primary forest loss",
+    "source": {
+      "locator": "iso=LAO, year=2025, threshold=30, primary_forest_2001=true",
+      "title": "Global Forest Watch / UMD GLAD humid tropical primary forest loss by country (gadm__tcl__iso_change v20260424)",
+      "url": "https://data-api.globalforestwatch.org/dataset/gadm__tcl__iso_change/v20260424"
+    },
+    "text": "Laos lost 80,456.44 ha of humid tropical primary forest in 2025",
+    "unit": "ha",
+    "value": 80456.44
+  },
+  "loss-2025-lbr": {
+    "act": "III",
+    "measure": "primary forest loss",
+    "source": {
+      "locator": "iso=LBR, year=2025, threshold=30, primary_forest_2001=true",
+      "title": "Global Forest Watch / UMD GLAD humid tropical primary forest loss by country (gadm__tcl__iso_change v20260424)",
+      "url": "https://data-api.globalforestwatch.org/dataset/gadm__tcl__iso_change/v20260424"
+    },
+    "text": "Liberia lost 36,676.58 ha of humid tropical primary forest in 2025",
+    "unit": "ha",
+    "value": 36676.58
+  },
+  "loss-2025-mdg": {
+    "act": "III",
+    "measure": "primary forest loss",
+    "source": {
+      "locator": "iso=MDG, year=2025, threshold=30, primary_forest_2001=true",
+      "title": "Global Forest Watch / UMD GLAD humid tropical primary forest loss by country (gadm__tcl__iso_change v20260424)",
+      "url": "https://data-api.globalforestwatch.org/dataset/gadm__tcl__iso_change/v20260424"
+    },
+    "text": "Madagascar lost 91,452.79 ha of humid tropical primary forest in 2025",
+    "unit": "ha",
+    "value": 91452.79
+  },
+  "loss-2025-mex": {
+    "act": "III",
+    "measure": "primary forest loss",
+    "source": {
+      "locator": "iso=MEX, year=2025, threshold=30, primary_forest_2001=true",
+      "title": "Global Forest Watch / UMD GLAD humid tropical primary forest loss by country (gadm__tcl__iso_change v20260424)",
+      "url": "https://data-api.globalforestwatch.org/dataset/gadm__tcl__iso_change/v20260424"
+    },
+    "text": "Mexico lost 40,485.06 ha of humid tropical primary forest in 2025",
+    "unit": "ha",
+    "value": 40485.06
+  },
+  "loss-2025-mmr": {
+    "act": "III",
+    "measure": "primary forest loss",
+    "source": {
+      "locator": "iso=MMR, year=2025, threshold=30, primary_forest_2001=true",
+      "title": "Global Forest Watch / UMD GLAD humid tropical primary forest loss by country (gadm__tcl__iso_change v20260424)",
+      "url": "https://data-api.globalforestwatch.org/dataset/gadm__tcl__iso_change/v20260424"
+    },
+    "text": "Myanmar lost 32,722.06 ha of humid tropical primary forest in 2025",
+    "unit": "ha",
+    "value": 32722.06
+  },
+  "loss-2025-mys": {
+    "act": "III",
+    "measure": "primary forest loss",
+    "source": {
+      "locator": "iso=MYS, year=2025, threshold=30, primary_forest_2001=true",
+      "title": "Global Forest Watch / UMD GLAD humid tropical primary forest loss by country (gadm__tcl__iso_change v20260424)",
+      "url": "https://data-api.globalforestwatch.org/dataset/gadm__tcl__iso_change/v20260424"
+    },
+    "text": "Malaysia lost 65,238.27 ha of humid tropical primary forest in 2025",
+    "unit": "ha",
+    "value": 65238.27
+  },
+  "loss-2025-per": {
+    "act": "III",
+    "measure": "primary forest loss",
+    "source": {
+      "locator": "iso=PER, year=2025, threshold=30, primary_forest_2001=true",
+      "title": "Global Forest Watch / UMD GLAD humid tropical primary forest loss by country (gadm__tcl__iso_change v20260424)",
+      "url": "https://data-api.globalforestwatch.org/dataset/gadm__tcl__iso_change/v20260424"
+    },
+    "text": "Peru lost 174,047.97 ha of humid tropical primary forest in 2025",
+    "unit": "ha",
+    "value": 174047.97
+  },
+  "loss-2025-png": {
+    "act": "III",
+    "measure": "primary forest loss",
+    "source": {
+      "locator": "iso=PNG, year=2025, threshold=30, primary_forest_2001=true",
+      "title": "Global Forest Watch / UMD GLAD humid tropical primary forest loss by country (gadm__tcl__iso_change v20260424)",
+      "url": "https://data-api.globalforestwatch.org/dataset/gadm__tcl__iso_change/v20260424"
+    },
+    "text": "Papua New Guinea lost 40,928.40 ha of humid tropical primary forest in 2025",
+    "unit": "ha",
+    "value": 40928.4
+  },
+  "loss-2025-rest": {
+    "act": "III",
+    "measure": "primary forest loss",
+    "source": {
+      "locator": "global total minus top 15 ISOs, year=2025, threshold=30, primary_forest_2001=true",
+      "title": "Global Forest Watch / UMD GLAD humid tropical primary forest loss by country (gadm__tcl__iso_change v20260424)",
+      "url": "https://data-api.globalforestwatch.org/dataset/gadm__tcl__iso_change/v20260424"
+    },
+    "text": "The remaining 74 tropical countries lost 392,988.89 ha of humid tropical primary forest in 2025",
+    "unit": "ha",
+    "value": 392988.89
+  },
   "menara-height": {
     "act": "I",
     "measure": "tree height",
@@ -683,6 +899,42 @@
     "unit": "rank",
     "value": "tallest known tropical tree"
   },
+  "methuselah-walk-rain": {
+    "act": "II",
+    "measure": "what a ring's width records",
+    "source": {
+      "locator": "Results, non-treeline chronologies (PAL, CWL, MWK)",
+      "title": "Salzer et al. (2009), Recent unprecedented tree-ring growth in bristlecone pine at the highest elevations and possible causes. PNAS 106(48), 20348–20353",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2777957/"
+    },
+    "text": "At Methuselah Walk, below the tree line, the trees grow more in wetter years",
+    "unit": "text",
+    "value": "more growth in wetter years"
+  },
+  "methuselah-walk-rings": {
+    "act": "II",
+    "measure": "length of a tree-ring record",
+    "source": {
+      "locator": "ca535-crn-noaa.txt, columns age_CE, trsgi, numsamp",
+      "title": "NOAA/WDS Paleoclimatology - Graybill - Methuselah Walk - PILO - ITRDB CA535",
+      "url": "https://doi.org/10.25921/ppqj-xv48"
+    },
+    "text": "The bristlecone pines of Methuselah Walk, California, have a growth record for every year from 6001 BC to AD 1979: 7,980 years",
+    "unit": "years",
+    "value": 7980
+  },
+  "natgeo-beam-expedition": {
+    "act": "II",
+    "measure": "event date",
+    "source": {
+      "locator": "First paragraph",
+      "title": "Tree Ring Dating at Mesa Verde National Park. US National Park Service, Archeology E-Gram, August 2010",
+      "url": "https://npshistory.com/publications/archeology/e-grams/1008rip.pdf"
+    },
+    "text": "The National Geographic Society's First Beam Expedition collected wood from the cliff houses of Mesa Verde in 1923",
+    "unit": "date",
+    "value": 1923
+  },
   "natgeo-winkel-tripel-adoption": {
     "act": "III",
     "measure": "event date",
@@ -694,6 +946,150 @@
     "text": "National Geographic adopted Winkel Tripel in 1998, after a decade (1988–1998) using Robinson",
     "unit": "years",
     "value": "1998; 1988–1998"
+  },
+  "ring-date-altscherbitz-well": {
+    "act": "II",
+    "measure": "tree-ring date",
+    "source": {
+      "locator": "Results, Altscherbitz well",
+      "title": "Tegel et al. (2012), PLoS ONE 7(12): e51374",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3526582/"
+    },
+    "text": "Early farmers sink an oak-lined well at Altscherbitz in Saxony, Germany: 5099 BC",
+    "unit": "date",
+    "value": "5099 BC"
+  },
+  "ring-date-cascadia-earthquake": {
+    "act": "II",
+    "measure": "tree-ring date",
+    "source": {
+      "locator": "Section 4.2",
+      "title": "Dziak et al. (2021), Natural Hazards and Earth System Sciences 21, 1971–1982",
+      "url": "https://nhess.copernicus.org/articles/21/1971/2021/"
+    },
+    "text": "The coast of the Pacific Northwest drops in a great earthquake, between one growing season and the next: AD 1699 or 1700",
+    "unit": "date",
+    "value": "AD 1699 or 1700"
+  },
+  "ring-date-egtved-coffin": {
+    "act": "II",
+    "measure": "tree-ring date",
+    "source": {
+      "locator": "Text on the Egtved burial",
+      "title": "Frei et al. (2017), Antiquity 91(357), 640–654",
+      "url": "https://www.cambridge.org/core/journals/antiquity/article/bronze-age-wool-provenance-and-dye-investigations-of-danish-textiles/2D406712772DF195E4ED6ED594B4F1D8"
+    },
+    "text": "An oak is felled for the coffin of a young woman at Egtved in Denmark: 1370 BC",
+    "unit": "date",
+    "value": "1370 BC"
+  },
+  "ring-date-lanse-aux-meadows": {
+    "act": "II",
+    "measure": "tree-ring date",
+    "source": {
+      "locator": "Abstract; main text",
+      "title": "Kuitems et al. (2022), Nature 601, 388–391",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8770119/"
+    },
+    "text": "Norse travellers cut wood with metal tools at L'Anse aux Meadows, Newfoundland: AD 1021",
+    "unit": "date",
+    "value": "AD 1021"
+  },
+  "ring-date-mesa-verde-last-tree": {
+    "act": "II",
+    "measure": "tree-ring date",
+    "source": {
+      "locator": "Main text",
+      "title": "Nash, Towner & Dean (2021), American Antiquity 86(3), 549–568",
+      "url": "https://par.nsf.gov/servlets/purl/10311205"
+    },
+    "text": "The last tree with a known date is cut at Mesa Verde, Colorado: AD 1281",
+    "unit": "date",
+    "value": "AD 1281"
+  },
+  "ring-date-oseberg-burial": {
+    "act": "II",
+    "measure": "tree-ring date",
+    "source": {
+      "locator": "Text on the Oseberg mound",
+      "title": "Cannell (2021), European Journal of Archaeology 24(3), 367–387",
+      "url": "https://www.cambridge.org/core/journals/european-journal-of-archaeology/article/ship-mounds-matter-the-referential-qualities-of-earthsourced-materials-in-viking-ship-mounds/66C3E580C41DFB85714FFB9C47BC3D15"
+    },
+    "text": "The Oseberg ship is buried in Norway, in this year or soon after: AD 834",
+    "unit": "date",
+    "value": "AD 834"
+  },
+  "ring-date-seahenge": {
+    "act": "II",
+    "measure": "tree-ring date",
+    "source": {
+      "locator": "Abstract",
+      "title": "Robertson et al. (2016), Proceedings of the Prehistoric Society 82, 227–258",
+      "url": "https://www.cambridge.org/core/journals/proceedings-of-the-prehistoric-society/article/abs/second-timber-circle-trackways-and-coppicing-at-holmenextthesea-beach-norfolk-use-of-salt-and-freshwater-marshes-in-the-bronze-age/AA880E49556BCCC20EF063A79D8F5381"
+    },
+    "text": "Oaks are felled for two timber circles on the Norfolk coast, one of them Seahenge: 2049 BC",
+    "unit": "date",
+    "value": "2049 BC"
+  },
+  "ring-date-solar-storm-5259-bc": {
+    "act": "II",
+    "measure": "tree-ring date",
+    "source": {
+      "locator": "Abstract; Results; Table 2",
+      "title": "Brehm et al. (2022), Nature Communications 13, 1196",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8901681/"
+    },
+    "text": "A strong solar storm leaves a spike of radiocarbon in trees in Ireland, the Alps, Russia and the USA: 5259 BC",
+    "unit": "date",
+    "value": "5259 BC"
+  },
+  "ring-date-solar-storm-664-bc": {
+    "act": "II",
+    "measure": "tree-ring date",
+    "source": {
+      "locator": "Abstract",
+      "title": "Panyushkina et al. (2024), Communications Earth & Environment 5, 454",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11343717/"
+    },
+    "text": "A solar storm leaves a spike of radiocarbon in larches in the Altai mountains and on the Yamal Peninsula, Russia: 664 or 663 BC",
+    "unit": "date",
+    "value": "664 or 663 BC"
+  },
+  "ring-date-solar-storm-774": {
+    "act": "II",
+    "measure": "tree-ring date",
+    "source": {
+      "locator": "Abstract",
+      "title": "Büntgen et al. (2018), Nature Communications 9, 3605",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6127282/"
+    },
+    "text": "A solar storm leaves a spike of radiocarbon in trees on five continents: AD 774 or 775",
+    "unit": "date",
+    "value": "AD 774 or 775"
+  },
+  "ring-date-solar-storm-993": {
+    "act": "II",
+    "measure": "tree-ring date",
+    "source": {
+      "locator": "Results, the 993 event",
+      "title": "Büntgen et al. (2018), Nature Communications 9, 3605",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6127282/"
+    },
+    "text": "A weaker solar storm leaves its spike in trees in both hemispheres: AD 993 or 994",
+    "unit": "date",
+    "value": "AD 993 or 994"
+  },
+  "ring-date-sweet-track": {
+    "act": "II",
+    "measure": "tree-ring date",
+    "source": {
+      "locator": "Text on archaeological oak, citing Hillam et al. (1990)",
+      "title": "Haneca, Čufar & Beeckman (2009), Journal of Archaeological Science 36, 1–11",
+      "url": "https://www.africamuseum.be/publication_docs/Haneca%20et%20al%202009%20-%20Oaks%20tree-rings%20and%20wooden%20cultural%20heritage%20-%20J.Arch%20Sci.pdf"
+    },
+    "text": "People build a wooden causeway, the Sweet Track, across the Somerset Levels: 3807 or 3806 BC",
+    "unit": "date",
+    "value": "3807 or 3806 BC"
   },
   "st-pauls-height": {
     "act": "I",
