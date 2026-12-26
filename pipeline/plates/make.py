@@ -40,6 +40,7 @@ import europe  # noqa: E402
 import opening  # noqa: E402
 import radar  # noqa: E402
 import relief  # noqa: E402
+import rings  # noqa: E402
 import rope  # noqa: E402
 import wood  # noqa: E402
 
@@ -268,6 +269,18 @@ def paint_relief() -> dict[Path, bytes]:
     return out
 
 
+def paint_rings() -> dict[Path, bytes]:
+    wide, phone, core, marks = rings.paint_all()
+    return {
+        PLATES / "rings-tray.webp": webp(wide, quality=76),
+        PLATES / "rings-tray-1440.webp": webp(wide, 1440, quality=78),
+        PLATES / "rings-tray-phone.webp": webp(phone, quality=78),
+        PLATES / "rings-core.webp": webp(core, quality=80),
+        PLATES / "rings-core-960.webp": webp(core, 960, quality=80),
+        DATA / "ring_marks.json": pretty(marks),
+    }
+
+
 JOBS = {
     "opening": paint_opening,
     "wood": paint_wood,
@@ -276,6 +289,7 @@ JOBS = {
     "relief": paint_relief,
     "europe": paint_europe,
     "rope": paint_rope,
+    "rings": paint_rings,
 }
 
 
