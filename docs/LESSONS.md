@@ -207,7 +207,7 @@ Three hours later the machine itself had slowed. A change that drew *less* seeme
 
 ### LW-22. Look for the pull request before editing the brief
 
-26 December 2026 (P8-01). P8-01 replaced most of the files that P7-01's brief named, so I rewrote the brief: new counts, a new hazard, and a rehearsal of the whole task. Mistral had opened its pull request for the original brief four hours earlier. The rewrite was thrown away.
+26 December 2026 (P8-01). P8-01 replaced most of the files that P7-01's brief named, so I rewrote the brief: new counts, a new hazard, and a rehearsal of the whole task. Mistral had opened its pull request for the original brief more than three hours earlier. The rewrite was thrown away.
 
 Its branch and mine had changed the same lines. Merging Mistral's branch *into* mine settled that once: the two can now go into `main` in either order, and Mistral's commit keeps its name.
 
