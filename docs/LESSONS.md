@@ -222,3 +222,27 @@ The test I then wrote for words lying over words passed the old build too. At 12
 It found a second fault by itself. With Google's fonts blocked, the map measured its town names in one font and drew them in another, and names ran into each other at seven of the nine sizes.
 
 **Rule:** include a short laptop window in every check. Set no height aside by guess: let the picture take what the words leave, and scale its labels with it. Measure text in the page's own list of fonts. And make a check report what it covered, not only what passed.
+
+### LW-24. The answer sheet can be the one that's wrong
+
+26 December 2026 (P7-02 review). Claude kept a finished copy of *Weighed to the last root* to compare with Mistral's. They differed in 77 heights out of 8,641. All 77 were Claude's mistakes: heights that end in exactly half a unit, rounded the wrong way because the computer holds 0.145 as slightly less than 0.145. Had the review been a comparison of fingerprints, correct work would have been sent back.
+
+**Rule:** when a result differs from the reference, find the first row that differs and work it out by hand from the source. Only then say who is wrong. Put the raw values in a brief as well as the fingerprint.
+
+### LW-25. The date was right, the quotation was right, and the sentence between them wasn't
+
+26 December 2026 (P7-06 review). All twelve tree-ring dates were correct, and every quotation was in its source. All twelve rows were still reworded, because the plain-English sentence said more than the source did. One storm was "the strongest known", where the paper only says it was the stronger of the two it studied. The Oseberg row buried "two women", and the page it cited doesn't say who was in the grave.
+
+This is change-ringing's lesson about identifiers in prose, one step further on. The figures came from the source and the words round them came from memory.
+
+**Rule:** a source is checked against the *sentence* the reader will see, not only the number in it. Watch for superlatives, for people, and for reasons.
+
+### LW-26. A check for one page isn't a check for another
+
+26 December 2026 (P7-07 brief). Three briefs told agents to run the browser checks on the sketchbook, `/lab/`. Nobody had tried it. Two of the scripts would have crashed there, because they look for the front page's own plates by name. A third would have passed while looking at only the first sketch or two, since each sketch is fetched when the reader comes near.
+
+Tried on a stand-in page with a slow sketch planted in it, the first repair still blamed the wrong one: a sketch loads while the reader is looking at its neighbour, so the delay was charged to the neighbour. Each sketch is now timed with the others taken off the page.
+
+The same trial showed that the check for words over words ignored one paper tag lying on another. The tree-ring plate has twelve.
+
+**Rule:** LW-6 again, and one step further. Try each check on the page it will be used on. If that page doesn't exist yet, build a stand-in, plant the fault in it, and throw it away.

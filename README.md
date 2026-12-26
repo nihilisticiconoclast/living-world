@@ -6,7 +6,7 @@ An interactive atlas, styled like an old National Geographic map and hosted on G
 
 The site is not a dashboard. It reads like a printed fold-out map. Three guided, scroll-driven sections build up the reader's sense of scale, then a fourth opens into a globe they can explore freely. It runs entirely in the browser: no server, no API keys, no hosting bill.
 
-> **Status:** live at <https://nihilisticiconoclast.github.io/heartwood/>. The opening, Act II (the weight of a wood) and Act III (a year's loss, at home) are built; Act IV (the globe) is next. See [ROADMAP.md](ROADMAP.md) for the build plan and who does what.
+> **Status:** live at <https://nihilisticiconoclast.github.io/living-world/>, and at `/heartwood/` once the repository is renamed. The opening, Act II (the weight of a wood) and Act III (a year's loss, at home) are built; Act IV (the globe) is next. See [ROADMAP.md](ROADMAP.md) for the build plan and who does what.
 
 ---
 

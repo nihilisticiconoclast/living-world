@@ -24,8 +24,10 @@
  *
  *   npm run build && npm run preview
  *   node scripts/check_frames.mjs [url] [cuddly-lamp assets dir]
+ *
+ * Works on the sketchbook too (a url ending in /lab/), for the sketches that are pinned.
  */
-import { goTo, launch, painted, plates, visit } from './browser.mjs';
+import { goTo, launch, painted, plates, sketchbook, visit } from './browser.mjs';
 
 const PHONE = { median: 20, p90: 34 };
 const DESKTOP = { median: 34, p90: 67 };
@@ -145,28 +147,32 @@ try {
 		for (const c of canvases) say(c.ratio >= 1.9 || c.pixels >= 8e6, 'canvas', id, `${c.ratio.toFixed(2)} px per px`, `${(c.pixels / 1e6).toFixed(1)} MP`);
 	}
 
-	await goTo(page, 'rope', 1);
-	await page.waitForTimeout(2600);
-	const art = await page.locator('[data-track="rope"] .art').boundingBox();
-	await page.mouse.move(art.x + art.width * 0.5, art.y + art.height * 0.45);
-	let named = '';
-	for (let k = 0; k < 12 && !named; k++) {
-		await page.mouse.move(art.x + art.width * (0.42 + k * 0.02), art.y + art.height * 0.45, { steps: 3 });
-		await page.waitForTimeout(120);
-		named = (await page.locator('[data-track="rope"] .meet').innerText()).replace(/\s+/g, ' ').trim();
-	}
-	say(/^Tree \d+ .*\d m³/.test(named), 'thread', named || 'nothing was named');
+	if (sketchbook) {
+		console.log('thread, drag\tnot in the sketchbook');
+	} else {
+		await goTo(page, 'rope', 1);
+		await page.waitForTimeout(2600);
+		const art = await page.locator('[data-track="rope"] .art').boundingBox();
+		await page.mouse.move(art.x + art.width * 0.5, art.y + art.height * 0.45);
+		let named = '';
+		for (let k = 0; k < 12 && !named; k++) {
+			await page.mouse.move(art.x + art.width * (0.42 + k * 0.02), art.y + art.height * 0.45, { steps: 3 });
+			await page.waitForTimeout(120);
+			named = (await page.locator('[data-track="rope"] .meet').innerText()).replace(/\s+/g, ' ').trim();
+		}
+		say(/^Tree \d+ .*\d m³/.test(named), 'thread', named || 'nothing was named');
 
-	const last = (await plates(page)).at(-1);
-	await goTo(page, last.id, last.moments - 1);
-	await page.waitForTimeout(3200);
-	const towns = () => page.locator(`[data-track="${last.id}"] [data-caption].is-on`).innerText();
-	const before = await towns();
-	await page.locator(`[data-track="${last.id}"] [aria-label^="The hole."]`).focus();
-	for (let k = 0; k < 4; k++) await page.keyboard.press('ArrowUp');
-	await page.waitForTimeout(900);
-	const after = await towns();
-	say(before !== after && /cover/.test(after), 'drag', after.replace(/\s+/g, ' ').slice(0, 110));
+		const last = (await plates(page)).at(-1);
+		await goTo(page, last.id, last.moments - 1);
+		await page.waitForTimeout(3200);
+		const towns = () => page.locator(`[data-track="${last.id}"] [data-caption].is-on`).innerText();
+		const before = await towns();
+		await page.locator(`[data-track="${last.id}"] [aria-label^="The hole."]`).focus();
+		for (let k = 0; k < 4; k++) await page.keyboard.press('ArrowUp');
+		await page.waitForTimeout(900);
+		const after = await towns();
+		say(before !== after && /cover/.test(after), 'drag', after.replace(/\s+/g, ' ').slice(0, 110));
+	}
 	await ctx.close();
 	atEnd = await machine(browser);
 } finally {

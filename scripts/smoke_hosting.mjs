@@ -6,7 +6,7 @@
  *
  * Examples:
  *   node scripts/smoke_hosting.mjs http://localhost:4173/heartwood
- *   node scripts/smoke_hosting.mjs https://nihilisticiconoclast.github.io/heartwood
+ *   node scripts/smoke_hosting.mjs https://nihilisticiconoclast.github.io/living-world
  *
  * Exits 0 if all applicable checks pass, non-zero otherwise.
  */
