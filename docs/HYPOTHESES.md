@@ -229,7 +229,7 @@ Final figures for every plate, worst moment. The machine drifted by half over th
 `check_frames.mjs` first had limits at 20 and 34 ms, and the same build passed or failed by the hour. They now sit where a reader would notice.
 
 **❌ Wrong**, on three counts. The opening missed at 1920 × 1080, where I had only doubted it. Act III's dive does too, more often than not, at 1440 × 900. And two tasks were over 300 ms until they were broken up. I was right that Act III would be the slowest plate, but the freeze it had was on the *phone*, which I had expected to be fine.
-- **Not covered by the prediction:** the page jumped as it loaded, by 0.94 on a desktop screen, and had done since November (LW-20). It is now 0. The first load went from 1.1 MB to 766 KB on a phone and 568 KB on a desktop screen, after two plates were found to be loading before anyone was near them.
+- **Not covered by the prediction:** the page jumped as it loaded, by 0.94 on a desktop screen, and had done since November (LW-20). It is now 0. The first load went from 1.1 MB to 764 KiB on a phone and 567 KiB on a desktop screen, after two plates were found to be loading before anyone was near them.
 
 ---
 

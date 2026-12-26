@@ -7,7 +7,8 @@
  *   figures      visible text containing a digit that is not inside a <Fig> ([data-claim-id]),
  *                for a human to trace (P5-05: every figure traces to a verified claim)
  *   spelling     American spellings from a fixed word list (CLAUDE.md rule 7: British English)
- *   bytes        bytes transferred (encoded) per phase: first load, then each plate reached
+ *   bytes        bytes transferred (encoded) per phase: first load, then each plate reached. The phone sizes
+ *                have two pixels to the point, as phones do, so they fetch the pictures a phone would
  *   shift        how far the page jumps about while it loads (cumulative layout shift, "good" under 0.1)
  * and saves a full-page screenshot per width to the output folder.
  * Grain: one block per viewport; figures are unique (text, nearest element) pairs.
@@ -97,7 +98,7 @@ async function main() {
 				phases.push([name, bytes - mark]);
 				mark = bytes;
 			};
-			const { ctx, page } = await visit(browser, { width: w, height: h, init: OBSERVE, settle: 2500, bytes: (n) => (bytes += n) });
+			const { ctx, page } = await visit(browser, { width: w, height: h, dpr: w < 600 ? 2 : 1, init: OBSERVE, settle: 2500, bytes: (n) => (bytes += n) });
 			const shift = await page.evaluate(() => window.__shift);
 			phase('first load');
 			for (const { id, moments } of await plates(page, { orNone: true })) {
@@ -119,7 +120,7 @@ async function main() {
 			const r = await page.evaluate(inspect, US_WORDS);
 			await page.evaluate(() => scrollTo(0, 0));
 			await page.waitForTimeout(500);
-			await page.screenshot({ path: join(out, `page-${w}.png`), fullPage: true });
+			await page.screenshot({ path: join(out, `page-${w}.png`), fullPage: true, scale: 'css' });
 
 			const total = phases.reduce((a, [, b]) => a + b, 0);
 			console.log(`\n## ${w} × ${h}`);
