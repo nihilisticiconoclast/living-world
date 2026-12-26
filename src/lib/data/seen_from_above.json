@@ -1,0 +1,34 @@
+{
+  "all": {
+    "dry": {
+      "trees": 1355,
+      "median_height_m": 9.5,
+      "median_crown_width_m": 7,
+      "wider_than_tall": 375
+    },
+    "elsewhere": {
+      "trees": 2781,
+      "median_height_m": 23.2,
+      "median_crown_width_m": 7.4,
+      "wider_than_tall": 59
+    },
+    "elsewhere_wider_crown_pct": 53.09,
+    "elsewhere_taller_pct": 88.24
+  },
+  "without_spain": {
+    "dry": {
+      "trees": 393,
+      "median_height_m": 12,
+      "median_crown_width_m": 6,
+      "wider_than_tall": 36
+    },
+    "elsewhere": {
+      "trees": 2233,
+      "median_height_m": 25.1,
+      "median_crown_width_m": 7.5,
+      "wider_than_tall": 28
+    },
+    "elsewhere_wider_crown_pct": 64.75,
+    "elsewhere_taller_pct": 82.92
+  }
+}
