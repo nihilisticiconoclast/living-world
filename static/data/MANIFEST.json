@@ -2,6 +2,20 @@
   "schema_version": 1,
   "files": [
     {
+      "file": "atlas_outlines.json",
+      "sha256": "7264c37b4d1889d6a79195240ac0eb30b79d00a639205cd65d800f326047450a",
+      "bytes": 383021,
+      "script": "pipeline/atlas.mjs",
+      "commit": "e3fe0681d2c541eb968e38bd543b9231a8d99fd3",
+      "source": {
+        "title": "Natural Earth, through world-atlas",
+        "doi": "none (public domain, naturalearthdata.com)",
+        "version": "2.0.2",
+        "license": "public domain"
+      },
+      "grain": "one string = the coast, borders or grid within one 150 px square, as an SVG path in the pixels of static/plates/relief-<sheet>.webp"
+    },
+    {
       "file": "country_loss_2025.json",
       "sha256": "d69eb2a3c19f7e13e096e3df7978fb5953e1cd322ba67b674feb028fcad28fb8",
       "bytes": 3408,
@@ -16,6 +30,140 @@
         "license": "CC-BY-4.0"
       },
       "grain": "one row = one country (ISO3, name, 2024 ha, 2025 ha) for the top 15 countries by 2025 humid tropical primary forest loss, plus one REST row (global total minus top 15)"
+    },
+    {
+      "file": "eight_thousand_rings.json",
+      "sha256": "06ce4b857ea3fabf476882ffb08a01c72abfbb0f0e0c65ba78289c71b04177e6",
+      "bytes": 60568,
+      "script": "pipeline/eight_thousand_rings.py",
+      "commit": "46a192f470b8628c75c393cf971ac6bdcab05c61",
+      "source": {
+        "title": "NOAA/WDS Paleoclimatology - Graybill - Methuselah Walk - PILO - ITRDB CA535",
+        "doi": "10.25921/ppqj-xv48",
+        "version": "2002-04-26",
+        "archive": "ca535-crn-noaa.txt",
+        "archive_md5": "41eb26e9ccae1e8ee4b0bbe37c386246",
+        "terms": "NOAA lists no access constraints and asks for the study to be cited"
+      },
+      "grain": "one entry per calendar year from 6001 BC to AD 1979; year 0 is 1 BC (so -1 is 2 BC and -2048 is 2049 BC); width is the standardised ring-width index in thousandths (1000 = expected growth, not millimetres); samples is the number of measured tree-ring series behind that year"
+    },
+    {
+      "file": "same_hug_mid.json",
+      "sha256": "2bc693e088faca157a2c2dd76ed54de3934545af541dc1e391d8d83f1b6741e2",
+      "bytes": 85044,
+      "script": "pipeline/same_hug.py",
+      "commit": "55db949bffa1879ad284124235b6db66b679d430",
+      "source": {
+        "title": "Tallo database",
+        "doi": "10.5281/zenodo.6637599",
+        "version": "1.0.0",
+        "archive": "Tallo.csv",
+        "archive_md5": "39bc05164a8cafa237c9b5fea5d73544",
+        "license": "CC-BY-4.0",
+        "order_from": "Global Aridity Index v2 as extracted in github.com/selva-lab-repo/TALLO@95d7788; order and colour step only, values not republished"
+      },
+      "grain": "one drawing sheet: a place for every tree in same_hug_trees.json, and the twigs that join them (twigs carry no data)"
+    },
+    {
+      "file": "same_hug_narrow.json",
+      "sha256": "068c6a1363cd6c022f115c11772f7b470d70f54017dd90f86b48ee052bd42980",
+      "bytes": 82091,
+      "script": "pipeline/same_hug.py",
+      "commit": "55db949bffa1879ad284124235b6db66b679d430",
+      "source": {
+        "title": "Tallo database",
+        "doi": "10.5281/zenodo.6637599",
+        "version": "1.0.0",
+        "archive": "Tallo.csv",
+        "archive_md5": "39bc05164a8cafa237c9b5fea5d73544",
+        "license": "CC-BY-4.0",
+        "order_from": "Global Aridity Index v2 as extracted in github.com/selva-lab-repo/TALLO@95d7788; order and colour step only, values not republished"
+      },
+      "grain": "one drawing sheet: a place for every tree in same_hug_trees.json, and the twigs that join them (twigs carry no data)"
+    },
+    {
+      "file": "same_hug_trees.json",
+      "sha256": "49be4ee29948ee76ae48edbd7ebb8e91798320094486a83ec80eb86f2a1682d4",
+      "bytes": 120671,
+      "script": "pipeline/same_hug.py",
+      "commit": "55db949bffa1879ad284124235b6db66b679d430",
+      "source": {
+        "title": "Tallo database",
+        "doi": "10.5281/zenodo.6637599",
+        "version": "1.0.0",
+        "archive": "Tallo.csv",
+        "archive_md5": "39bc05164a8cafa237c9b5fea5d73544",
+        "license": "CC-BY-4.0",
+        "order_from": "Global Aridity Index v2 as extracted in github.com/selva-lab-repo/TALLO@95d7788; order and colour step only, values not republished"
+      },
+      "grain": "one row = one tree, 39 to 41 cm across, height and crown measured, driest home first"
+    },
+    {
+      "file": "same_hug_wide.json",
+      "sha256": "e2569eaf044d61879edf8b7aefa2b688880ca326a859f9e1d6def56741c89c70",
+      "bytes": 97483,
+      "script": "pipeline/same_hug.py",
+      "commit": "55db949bffa1879ad284124235b6db66b679d430",
+      "source": {
+        "title": "Tallo database",
+        "doi": "10.5281/zenodo.6637599",
+        "version": "1.0.0",
+        "archive": "Tallo.csv",
+        "archive_md5": "39bc05164a8cafa237c9b5fea5d73544",
+        "license": "CC-BY-4.0",
+        "order_from": "Global Aridity Index v2 as extracted in github.com/selva-lab-repo/TALLO@95d7788; order and colour step only, values not republished"
+      },
+      "grain": "one drawing sheet: a place for every tree in same_hug_trees.json, and the twigs that join them (twigs carry no data)"
+    },
+    {
+      "file": "weighed_plants.json",
+      "sha256": "f18705a43e06bf2429f5699badc41b84ae87b6dc07e47901ecbc7007a696fbf5",
+      "bytes": 299543,
+      "script": "pipeline/weighed_plants.py",
+      "commit": "14e9d308efa06c4844c9fe3eb3b4f8bffdc7c20a",
+      "source": {
+        "title": "BAAD: a biomass and allometry database for woody plants",
+        "doi": "10.1890/14-1889.1",
+        "version": "1.0.1",
+        "archive": "baad_data.zip",
+        "archive_sha256": "0375f012475658c039e3dcef398951e8f68cdeb5430eec8cd65548965496cfe2",
+        "license": "CC0-1.0"
+      },
+      "grain": "one row = one plant with positive leaf, stem and root dry masses, sorted from lightest to heaviest"
+    },
+    {
+      "file": "wood_density.json",
+      "sha256": "52790336deb5dfef5c026028ae25d0780db87864be3c534fdd502b6164b66dee",
+      "bytes": 85419,
+      "script": "pipeline/wood_density.py",
+      "commit": "d651c3cbf0c1a7cabf7f93b5b15058ce4c692835",
+      "source": {
+        "title": "Global Wood Density Database v.2 (GWDD v.2)",
+        "doi": "10.5281/zenodo.18262736",
+        "version": "2.2",
+        "archive": "gwddagg_v2.2_binomial.csv",
+        "archive_md5": "2ce721e791fca2b5eb17c31f81a59228",
+        "license": "CC-BY-4.0",
+        "conversion": "D_seasoned = D_basic / 0.828 (12% moisture; Vieilledent et al. 2018, American Journal of Botany 105:1653-1661, DOI 10.1002/ajb2.1175)"
+      },
+      "grain": "one entry per species in Global Wood Density Database v2.2 (16,905 species), sorted by seasoned density before rounding then binomial name; density is seasoned timber density at 12% moisture (wsg_est / 0.828, Vieilledent et al. 2018) in whole thousandths of g/cm3 (1000 = fresh water); kind is one character per species (b = broadleaf, c = conifer, n = neither)"
+    },
+    {
+      "file": "wood_names.json",
+      "sha256": "725ea3e6038f55aecf361a23d1d686d011ef077aa29a6408a8bf8a008792bb1b",
+      "bytes": 326995,
+      "script": "pipeline/wood_density.py",
+      "commit": "d651c3cbf0c1a7cabf7f93b5b15058ce4c692835",
+      "source": {
+        "title": "Global Wood Density Database v.2 (GWDD v.2)",
+        "doi": "10.5281/zenodo.18262736",
+        "version": "2.2",
+        "archive": "gwddagg_v2.2_binomial.csv",
+        "archive_md5": "2ce721e791fca2b5eb17c31f81a59228",
+        "license": "CC-BY-4.0",
+        "conversion": "D_seasoned = D_basic / 0.828 (12% moisture; Vieilledent et al. 2018, American Journal of Botany 105:1653-1661, DOI 10.1002/ajb2.1175)"
+      },
+      "grain": "species names in the exact order of wood_density.json: genera is the sorted list of unique genera, genus gives each species' index into genera, and epithet gives its species epithet (empty string for four genus-only rows in GWDD v2.2)"
     },
     {
       "file": "wytham_trees.json",

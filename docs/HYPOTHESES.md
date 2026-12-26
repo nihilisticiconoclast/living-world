@@ -176,9 +176,33 @@ Written 20 December 2026, before changing `Act2Rope.svelte` or `rope.ts`. Baseli
 
 ---
 
+## Phase 2: Act II, The same hug (P2-19)
+
+### H14. What the plate costs a phone (Claude, P2-19)
+Written 25 December 2026, before the plate existed in this repo. The only earlier measurement is of the stand-alone proposal page: at 4× throttle its worst long task was 741 ms, with a median frame of 16.8 ms while the tree grew.
+**Expected**, for the plate built into the page:
+- **Worst long task under 300 ms** at 4× throttle, at 375 and 1440 px, in the plate's own phase of `scripts/perf_longtasks.mjs`.
+- **Median frame at or under 17 ms** while the tree grows, unthrottled, at both sizes.
+- **90–110 KB over the network** for the plate on a phone: tree records, one sheet of branches, the italic and the code, compressed.
+
+**Why:** the proposal did all its work in one go: parse everything, sort twice, build the labels as a string, paint. Shipping one sheet per layout instead of three, sorting packed numbers instead of comparing objects, and letting Svelte place the labels should split that single block. The painting itself was already smooth.
+**Observed (25 December 2026, three runs of each script on the final build, headless Chrome without a GPU):**
+
+| | 375 × 812 | 1440 × 900 | Expected |
+|---|---|---|---|
+| Worst long task at 4× throttle, the plate alone (`perf_longtasks.mjs`, "hug alone") | 93, 93, 118 ms | 118, 147, 130 ms | < 300 ms |
+| Median frame while growing (`check_hug.mjs`, "frames") | 16.7 ms (p90 16.7) | 16.7 ms (p90 33.3–33.4) | ≤ 17 ms |
+| Over the network (`prelaunch_audit.mjs`, whole page: 625.2 KiB here, 536.9 on `main`): 29.5 KiB at first load for code, markup and the italic, 58.9 on reaching the plate for the trees and one sheet | 88.3 KiB (90.4 KB) | 94.4 KiB | 90–110 KB on a phone |
+
+**✅ Held**, the third part only just: 90.4 thousand bytes is the very bottom of the range.
+- **Not covered by the prediction:** on a desktop screen the *rope* starts building while this tree is growing. That costs one task of 482–515 ms at 4× throttle ("hug" phase). Unthrottled, it shows as one pause of 183–217 ms, 0.1 s after the plate comes into view, when the tree is still a sprout; with the rope kept out of range the longest frame is 50–83 ms ("frames 1440 alone"). On a phone the longest is 33 ms. The growth clock carries on after a pause instead of jumping ahead.
+- **This machine was slow that day.** The rope phase, unchanged by this plate, failed its own 500 ms limit on old `main` too. Five alternating runs of each build at 375 px gave medians of 511 ms (19 December's build, which measured 291–337 ms on the day), 711 ms (`main`) and 565 ms (this branch), with overlapping ranges.
+
+---
+
 ## Phase 6: Where the loss happened (P6-02)
 
-### H14. 2025 tropical primary forest loss concentration by country (Gemini, P6-02)
+### H15. 2025 tropical primary forest loss concentration by country (Gemini, P6-02)
 Written 25 December 2026, before issuing any query to the GFW Data API or inspecting any country breakdown for 2025. Known from verified rows in `data/claims.csv`: global humid tropical primary forest loss was 4.3 Mha in 2025, down 36% from 2024's fire-driven record high.
 **Expected:**
 - **Brazil's 2025 share of global loss:** **38%** (range **32%–44%**).
@@ -190,10 +214,45 @@ Written 25 December 2026, before issuing any query to the GFW Data API or inspec
 - **Brazil's 2025 share:** **37.95%** (`1,626,784.83 ha`) — within 0.05 percentage points of the 38% point guess (range 32%–44%).
 - **Top 3 countries in 2025:** **1. Brazil (`BRA`, 37.95%)**, **2. Bolivia (`BOL`, 14.51%, `622,092.62 ha`)**, **3. Democratic Republic of the Congo (`COD`, 13.05%, `559,439.24 ha`)** — the exact three countries predicted, but #2 and #3 swapped (even after falling 58% from its 2024 fire peak of `1,480,900.53 ha`, Bolivia still exceeded DRC by `62,653.38 ha`).
 - **Countries needed to reach 75% of 2025 global loss:** **5 countries** (`BRA`, `BOL`, `COD`, `IDN` 6.90%, `PER` 4.06% = **76.47%**; top 4 = 72.41%) — inside the predicted 5–7 range.
+(`gfw_country_loss.py` prints its summary as `H14_SUMMARY`: this entry was H14 when it was written, and became H15 because two were written on the same day.)
+
 **✅ Held** — Brazil's share (37.95% vs 38%), the top-3 country set, and the count to 75% (5, inside 5–7) all held; only the #2/#3 ordering between Bolivia and DRC was reversed.
+
+---
+
+## Phase 8: every plate, one standard (P8-01)
+
+### H16. Do the painted plates move smoothly? (Claude, P8-01)
+Written 25 December 2026, after the five plates were rebuilt but before `scripts/check_frames.mjs` or the new `scripts/perf_longtasks.mjs` had been run on any of them. What I knew: dragging the hole in Act III had a median frame of 33.3 ms at 4× throttle. Nothing else had been timed.
+**Expected**, in headless Chrome without a GPU:
+- **At 1440 × 900 and 375 × 812, unthrottled:** every plate has a median frame of 16.7 ms and a 90th percentile at or under 34 ms, in its worst moment.
+- **At 1920 × 1080:** the same, except Act III. Its dive from the world to Britain scales a painted map three screens wide, so I expect a median of 33 ms there and a longest frame over 100 ms. It will fail the 20 ms limit that the old rope was held to.
+- **At 4× throttle:** the longest task is under 300 ms for every plate. The old rope took 500.
+- **The opening is the one I'm least sure of.** It blends a painting onto the page while waves cross it.
+
+**Why:** the pictures are painted beforehand, so a plate only fades, slides or masks an image. That is the compositor's work, except where a mask grows or a canvas is drawn on.
+**Observed (25 December 2026, headless Chrome without a GPU).** The first runs went badly, and four things were fixed because of them. "Final" is two runs of the finished build.
+
+| | First run | Fixed by | Final |
+|---|---|---|---|
+| Act III on a phone, longest frame | 700 ms | cutting each coastline into short pieces (LW-18) | 117, 133 ms |
+| The rope at 1920 × 1080, median / p90 | 33 / 50 ms | sliding paper off it instead of masking it (LW-19) | 17 / 33, 17 / 33 ms |
+| The rope's layout at 4× throttle, longest task | 385 ms (phone), 423 (desktop) | working it out in slices | 160, 120 ms; none on desktop |
+| The opening at 1920 × 1080, median / p90 | 50 / 83 ms | painting it on the page's paper, hiding what is clear | 33 / 50, 33 / 50 ms |
+
+Final figures for every plate, worst moment. The machine drifted by half over the evening, so these are ranges over six runs, not one good one:
+- **375 × 812:** medians and p90 all 17 ms, in every run.
+- **1440 × 900:** the balance and the rope 17 ms (p90 17–33); Europe 17 (33–50); the opening 17 in five runs and 33 in one; Act III 17 in two and 33 in four.
+- **1920 × 1080:** the balance and the rope 17 ms (p90 33–50); Europe 17 (50–67); the opening 33 (33–67); Act III 33 in the first two runs and 50 in the rest. The opening it replaced measured 33 / 33 there.
+- **4× throttle**, two runs: the longest task in any plate was 262 ms, in one run of the balance (62 in the other). Everything else was under 200. Loading the page itself takes one of 627–781 ms, against 474–732 for the old build.
+
+`check_frames.mjs` first had limits at 20 and 34 ms, and the same build passed or failed by the hour. They now sit where a reader would notice.
+
+**❌ Wrong**, on three counts. The opening missed at 1920 × 1080, where I had only doubted it. Act III's dive does too, more often than not, at 1440 × 900. And two tasks were over 300 ms until they were broken up. I was right that Act III would be the slowest plate, but the freeze it had was on the *phone*, which I had expected to be fine.
+- **Not covered by the prediction:** the page jumped as it loaded, by 0.94 on a desktop screen, and had done since November (LW-20). It is now 0. The first load went from 1.1 MB to 764 KiB on a phone and 567 KiB on a desktop screen, after two plates were found to be loading before anyone was near them.
 
 ---
 
 ## Tally
 
-Counted from H1–H14 above (14 entries): **7 ✅ Held · 4 ❌ Wrong · 1 🟡 Wrong in size · 2 🔵 Open**.
+Counted from H1–H16 above (16 entries): **8 ✅ Held · 5 ❌ Wrong · 1 🟡 Wrong in size · 2 🔵 Open**.

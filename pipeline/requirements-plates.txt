@@ -1,0 +1,7 @@
+# For pipeline/plates/make.py (offline only; nothing here ships with the site)
+cairocffi==1.7.1
+numpy>=2.0
+opencv-python-headless>=4.10
+pillow>=11
+# Carries shadedrelief.jpg: Tom Patterson's Physical Map of the World, public domain
+basemap-data==2.0.0

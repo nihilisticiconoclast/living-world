@@ -16,7 +16,7 @@ These rules apply to **every agent working in this repo** (Claude, Gemini, Mistr
 
 - **Claude**: plans, writes briefs, owns `DESIGN.md`, `CLAUDE.md`, `ROADMAP.md` and `.claude/skills/`, reviews every PR, and signs off facts.
 - **Gemini**: large implementation tasks: pipelines, components, illustration, bulk research.
-- **Mistral**: small single-file tasks with a mechanical check.
+- **Mistral**: small, fully specified tasks with a mechanical check, and the Phase 7 ladder (P7-01 to P7-05), where each step gives it more room.
 
 Only Claude edits `DESIGN.md`, `CLAUDE.md`, `ROADMAP.md` and `tasks/`. Other agents propose changes in their PR description.
 
@@ -42,6 +42,7 @@ Only Claude edits `DESIGN.md`, `CLAUDE.md`, `ROADMAP.md` and `tasks/`. Other age
 11. **Defined terms.** Any measure named in on-page text uses a term from `docs/GLOSSARY.md` with exactly that meaning. Biomass is not carbon; tree cover loss is not primary forest loss.
 12. **Prose follows data.** Any count, date range or figure in on-page text is interpolated from data, never typed. When the data changes, the sentence changes with it.
 13. **Fresh branches.** Branch from current `main`, and rebase on `main` before opening a PR.
+14. **Sketchbook first.** A new plate goes in `src/lib/components/lab/`, where `/lab/` shows it (P7-03). It moves to the front page only in a separate PR, after James says so.
 
 ## What a good submission looks like
 
@@ -62,6 +63,7 @@ Taken from change-ringing, where one PR took twenty minutes to accept and compar
 - **Completeness against an independent count.** Third-party services truncate and still return success. Check every download or export against an expected count from another source (STAC `numberMatched`, published file checksums, the sampling plan's per-stratum totals). Use exact equality wherever the true number is knowable.
 - **Retries and a cache.** Retry with backoff, cache raw downloads in `pipeline/raw/`, and make re-runs cheap.
 - **State the grain.** Every output file's header or manifest entry says what one row or one pixel is.
+- **`MANIFEST.json` is generated.** If it conflicts with another PR, take `main`'s version and run your script again. Never merge it by hand.
 - **Run as** `python3 -I pipeline/<script>.py` from the repo root.
 - Processed data follows decision D-001 (`docs/decisions/`).
 
@@ -76,7 +78,7 @@ Taken from change-ringing, where one PR took twenty minutes to accept and compar
 
 ## Stack
 
-SvelteKit (Svelte 5 runes, TypeScript) + `@sveltejs/adapter-static` · MapLibre GL JS · Protomaps basemaps · PMTiles · d3-geo · DuckDB-Wasm (Web Worker) · Scrollama · Python pipeline (rasterio, pystac-client, duckdb, pmtiles).
+SvelteKit (Svelte 5 runes, TypeScript) + `@sveltejs/adapter-static` · pictures painted offline by Python (cairo, numpy, OpenCV; `pipeline/plates/`) · d3-geo and Natural Earth, offline and in tests only · for Act IV: MapLibre GL JS, Protomaps basemaps, PMTiles, DuckDB-Wasm (Web Worker) · Python pipeline (rasterio, pystac-client, duckdb, pmtiles).
 
 Use Svelte 5 runes (`$state`, `$derived`, `$effect`, `$props`), not legacy `export let` or stores, unless a library requires them.
 
@@ -92,6 +94,15 @@ BASE_PATH='' npm run build   # build for serving from a domain root (any other v
 npm run preview    # serve the production build locally
 npm run check      # svelte-kit sync + svelte-check (types)
 npm run verify     # every check CI runs, in one command (added by P0-13)
+
+# With `npm run preview` running, and a browser (see scripts/browser.mjs):
+npm run check:moments   # every caption readable, nothing over anything, at nine screen sizes
+npm run check:frames    # every plate moves smoothly
+npm run check:perf      # nothing blocks the page, at a quarter of the speed
+npm run check:audit     # overflow, spelling, stray digits, bytes, jumps while loading
+npm run check:contrast  # every control, in every state
+
+python3 -I pipeline/plates/make.py --check   # the painted pictures match their painters
 ```
 
 Deploys to GitHub Pages on every push to `main` (added by P0-09). The build is not byte-deterministic, because SvelteKit's default `kit.version.name` is a timestamp. That's harmless while `build/` is never committed.
@@ -106,11 +117,16 @@ docs/LESSONS.md                 lessons, including those inherited from change-r
 docs/HYPOTHESES.md              predictions written before measuring
 docs/GLOSSARY.md                defined measures used on the page
 docs/decisions/                 decision records with numbers and acceptance tests
+docs/design/                    design intent for each Act and phase, with sketches
 data/claims.csv                 every on-page claim and its verification status
-pipeline/                       offline Python; raw/ is git-ignored
+data/research/                  sourced findings that Claude hasn't verified yet; never shown on the page
+pipeline/                       offline scripts; raw/ is git-ignored
+pipeline/plates/                the painters: make.py runs them all (P8-01)
 static/data|plates|wasm/        published assets (fonts come from the linked cuddly-lamp house style, not static/)
 src/lib/styles/tokens.css       colour and type tokens (mirrors DESIGN.md)
 src/lib/data/sources.json       citations used by components
-src/lib/components/acts/        one component per Act
+src/lib/components/Stage.svelte every pinned plate: moments, captions, still version (P8-01)
+src/lib/components/acts/        two files a plate: the words (Act2Rope) and the picture (Rope)
+src/lib/components/lab/         plates being tried out, shown at /lab/ (added by P7-03)
 src/lib/workers/                DuckDB worker
 ```

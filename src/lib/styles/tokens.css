@@ -41,8 +41,20 @@
   --ramp-change-4: #6E9E8C;
   --ramp-change-5: #2B6659;
 
+  /* Dry-to-wet ramp, stops 1-9 (driest home -> wettest) */
+  --ramp-dry-1: #96361B;
+  --ramp-dry-2: #BF5A20;
+  --ramp-dry-3: #DD8A2C;
+  --ramp-dry-4: #E0AE45;
+  --ramp-dry-5: #B9AE55;
+  --ramp-dry-6: #7F9F62;
+  --ramp-dry-7: #3F8168;
+  --ramp-dry-8: #1F6153;
+  --ramp-dry-9: #123F38;
+
   /* Font stacks */
   --font-serif: Newsreader, Georgia, serif;
   --font-sans: Jost, "Futura", "Century Gothic", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-place: "Fraunces Italic", Fraunces, Georgia, serif;
 }

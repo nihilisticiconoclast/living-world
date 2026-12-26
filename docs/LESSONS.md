@@ -97,6 +97,8 @@ Two days of lessons in one: CR 27 (judge the merge, not the branch) and CR 9 (th
 
 Either way the site looks built and the fonts are gone. What goes red (exit 1) is a check on the emitted CSS: exactly 5 font URLs, each under the base path and present in `build/`. That is now rule R7 in P0-13. This is CR 25 applied to my own briefs: a negative check goes into a brief only after it has been seen failing.
 
+**Again, 25 December 2026, the other way round (P5-11, #55).** I specified a check that could never *pass*: it filtered a lock-file diff by package name, but the lines it looked at don't contain the name. Mistral stopped and reported it instead of guessing. The same day P5-10 (#56) followed my brief to the letter and printed "26 January 2026 date", because I had never looked at what the `unit` column holds. **So: run every check in a brief, and every formatting rule on every row, before handing it over.**
+
 ### LW-7. Two green deploys racing for one site
 
 29 November 2026. After #17 merged, the live site served a Jekyll rendering of the repository (`/living-world/assets/css/style.css?v=62e7f38…`) instead of the SvelteKit build, and `/living-world/_app/version.json` returned 404. Nothing was wrong with #17. Since P0-09, **every push to `main` had triggered two deployments**: our `Deploy to GitHub Pages` workflow, and GitHub's built-in `pages build and deployment` (Jekyll, from the branch). Both concluded `success` on all four pushes (`e59efdc`, `0bc8979`, `e8f7150`, `62e7f38`). The site showed whichever finished last: ours on the first three, Jekyll on the fourth.
@@ -136,3 +138,87 @@ Nobody had suspected the proxy. It only showed up because the long-task script t
 
 **Second lesson from the same PR:** clipping a projection (`clipExtent`) also clips the probe that `localAreaScale` measures, so an off-screen probe has zero area and the component throws. Keep measurement projections unclipped and clip only the one you draw with. No unit test caught this; the perf script did, because Act III disappeared halfway through its run.
 
+### LW-14. The licence belongs to the column, not the file
+
+25 December 2026 (P2-19). The Tallo tree database is CC BY 4.0, so the plate looked clear to publish. But the plate is *ordered* by a column that isn't in that release. The aridity index sits in the authors' GitHub repository (GPL-3.0), extracted from a dataset "provided for non-commercial use". It only came to light when writing `ATTRIBUTION.md` field by field, before anything was committed.
+
+The site now ships each tree's place in the order and a colour step, never an index value. "Of the tropics" is decided from latitude, not from the GPL table's biome column.
+
+**Rule:** before committing derived data, trace **every column** to where it came from and that source's terms. One file can carry three licences.
+
+### LW-15. Taking the neighbour away let the next one in
+
+25 December 2026 (P2-19). Scrolling to the new plate on a desktop screen gave a worst task of **461 ms**. A profile by function name showed most of it was `buildRope`: the next plate down was already within its loading distance. So the script removed the rope and measured again: **349–378 ms**. That was `buildPledge`: with the rope gone, the Europe plate had slid up into range. With 5,000 px of blank space under the plate instead, its own worst task was **118–155 ms**.
+
+**Rule:** isolate by adding space, not by removing things. Before believing a phase's name, look at which functions ran in it.
+
+### LW-16. An effect that reads a width runs on every pixel
+
+25 December 2026 (P2-19). The effect that fetched the drawing for "this screen's layout" also read the exact width, only to check it wasn't zero. Every pixel of a window drag therefore fetched the sheet, rebuilt 4,136 leaves and repainted: **130–190 ms per step**. Every test passed, and nothing looked wrong until a script dragged the window.
+
+Deriving the *layout name* and reading only that, and repainting once a resize settles, brought it to **no long tasks at all**.
+
+**Rule:** make an effect depend on the thing it needs (which layout?), not on the number behind it (how many pixels?). A `$derived` value stops the ripple when its answer hasn't changed.
+
+### LW-17. Break the story before drawing it
+
+25 December 2026 (planning Phase 7). Six ideas for new plates looked good on the first query. Three didn't survive a second one, and a fourth was wrong by definition:
+
+- **"One big tree carries a tennis court of leaves"** (274 m²). The figure mixed conifers with broadleaves, whose leaf area is measured differently. Broadleaves alone gave anything from 150 to 255 m², depending on which trees counted as big.
+- **"The tallest trees stand on the equator."** The gaps in the picture were places nobody had measured, and two of the tallest trees known in Asia weren't in the data.
+- **"Several hundred trees for every person alive."** One estimate, ten years old.
+- **"Only six kinds of wood sink."** True of the published numbers in that table, which are dry weight over *wet* volume. A real plank has shrunk and still holds water: by that measure it is nearer 500.
+
+Each check took minutes. Drawing any of them first would have cost a day, and the picture would have made the wrong sentence look convincing.
+
+**Rule:** before sketching, ask three things of the headline number. Does it hold without the biggest source? Does it hold in each group separately? Is it measured the way the sentence sounds? Write down what weakened it next to the idea, so the plate can say so.
+
+### LW-18. Switch things off before fixing anything
+
+25 December 2026 (P8-01). Act III froze for **700 ms** on a phone as the map began its dive. The likely cause was the painted map being drawn for the first time, so I had it drawn early, out of sight. The freeze stayed at 700 ms.
+
+Then a script hid one part at a time and timed each: no map paint, 683 ms; no lettering, 683; no hole, 700; **no coastline, 17**. Each inked coast was a single SVG path of up to 16,700 points. A browser paints a tile at a time, and reads the whole of every path that touches the tile. Cut into pieces no more than 150 px across, the same coast costs **100 ms**.
+
+**Rule:** when something is slow and the profile only says "painting", hide the parts one by one and time each. It took two minutes, and the wrong guess had taken fifteen. In SVG, many short paths are far cheaper than one long one.
+
+### LW-19. To uncover a picture, move the paper
+
+25 December 2026 (P8-01). The rope grew out of the wood behind an animated `mask`. A mask makes the browser paint the picture again for every frame: at 1920 × 1080 the 90th-percentile frame was 33–50 ms. A sheet of paper-coloured `div`, sliding off the same picture, looks identical and took it to **17 ms**, because the browser only moves two finished layers.
+
+In the same hour the opening was slow partly because labels and marks at `opacity: 0` were still being painted. `visibility: hidden` costs nothing.
+
+**Rule:** move, scale or fade finished pictures. Hide with `visibility`, not only `opacity`.
+
+### LW-20. Nobody had measured it, so nobody knew
+
+25 December 2026 (P8-01). Two faults had been live since November, through an audit, an accessibility review and a Lighthouse run. The page jumped as it loaded (layout shift **0.94**, where 0.1 is the limit for "good"), because the logo arrived late and the pinned section got its height from a script. And on a phone the opening painting was **197 px tall**: the desktop picture, shrunk.
+
+Every check we had was green, because no check asked. The first now has a number in `prelaunch_audit.mjs`. The second needed somebody to look at the phone as its own page.
+
+**Rule:** a set of green checks says what was asked, not that the page is good. For each screen size, look at the page as if it were the only one.
+
+### LW-21. A second job in the background is in your measurement
+
+25 December 2026 (P8-01). The first run of the new frame check failed four plates at 1920 × 1080. An earlier timing run had been moved to the background and hadn't finished. With nothing else running, the same build failed one.
+
+Three hours later the machine itself had slowed. A change that drew *less* seemed to make Act III slower, five runs out of five. The build from before the change was just as slow when timed at that moment.
+
+**Rule:** before timing anything, check that nothing else is running, and run it twice. To compare two builds, alternate them: old, new, old, new. If two runs disagree by more than the limit's margin, the result is "don't know".
+
+### LW-22. Look for the pull request before editing the brief
+
+26 December 2026 (P8-01). P8-01 replaced most of the files that P7-01's brief named, so I rewrote the brief: new counts, a new hazard, and a rehearsal of the whole task. Mistral had opened its pull request for the original brief more than three hours earlier. The rewrite was thrown away.
+
+Its branch and mine had changed the same lines. Merging Mistral's branch *into* mine settled that once: the two can now go into `main` in either order, and Mistral's commit keeps its name.
+
+**Rule:** before changing a brief, or a file that a queued brief names, list the open pull requests. If two branches must touch the same lines, merge the finished one into the other rather than leaving the clash for whoever merges.
+
+### LW-23. Test the window people have, and count what the test covered
+
+26 December 2026 (P8-01). Every moment passed at six screen sizes, the shortest 720 px tall. The first look in the window James would use for a preview, 1185 × 609, showed the opening's painting 525 px wide in a 745 px column. A fixed 344 px had been set aside for the words, and the labels kept their size while the painting shrank, so a marker stood on "Elizabeth Tower". A Windows laptop at 150% has a window about that tall.
+
+The test I then wrote for words lying over words passed the old build too. At 1280 × 585 the opening wasn't pinned, and the test skipped it without saying so. It now also fails when one size has fewer pinned plates than another.
+
+It found a second fault by itself. With Google's fonts blocked, the map measured its town names in one font and drew them in another, and names ran into each other at seven of the nine sizes.
+
+**Rule:** include a short laptop window in every check. Set no height aside by guess: let the picture take what the words leave, and scale its labels with it. Measure text in the page's own list of fonts. And make a check report what it covered, not only what passed.
