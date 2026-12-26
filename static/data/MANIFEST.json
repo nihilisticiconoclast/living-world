@@ -16,6 +16,22 @@
       "grain": "one string = the coast, borders or grid within one 150 px square, as an SVG path in the pixels of static/plates/relief-<sheet>.webp"
     },
     {
+      "file": "country_loss_2025.json",
+      "sha256": "d69eb2a3c19f7e13e096e3df7978fb5953e1cd322ba67b674feb028fcad28fb8",
+      "bytes": 3408,
+      "script": "pipeline/gfw_country_loss.py",
+      "commit": "d3ec1dc55f59dd5ed167ae4c3f11053458ae7b60",
+      "source": {
+        "title": "Global Forest Watch / UMD GLAD humid tropical primary forest loss by country (gadm__tcl__iso_change)",
+        "doi": "10.1126/science.1244693; 10.1088/1748-9326/aacd1c",
+        "version": "gadm__tcl__iso_change v20260424 (umd_tree_cover_loss v1.13; umd_regional_primary_forest_2001 v201901; gadm_administrative_boundaries v4.1.85)",
+        "url": "https://data-api.globalforestwatch.org/dataset/gadm__tcl__iso_change/v20260424",
+        "updated_on": "2026-04-24T21:41:47.165301",
+        "license": "CC-BY-4.0"
+      },
+      "grain": "one row = one country (ISO3, name, 2024 ha, 2025 ha) for the top 15 countries by 2025 humid tropical primary forest loss, plus one REST row (global total minus top 15)"
+    },
+    {
       "file": "eight_thousand_rings.json",
       "sha256": "06ce4b857ea3fabf476882ffb08a01c72abfbb0f0e0c65ba78289c71b04177e6",
       "bytes": 60568,

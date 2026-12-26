@@ -1,0 +1,141 @@
+{
+  "grain": "one row = one country (ISO3, name, 2024 ha, 2025 ha) for the top 15 countries by 2025 humid tropical primary forest loss, plus one REST row (global total minus top 15)",
+  "dataset": "gadm__tcl__iso_change",
+  "version": "v20260424",
+  "dataset_updated_on": "2026-04-24T21:41:47.165301",
+  "underlying_datasets": {
+    "tree_cover_loss": "umd_tree_cover_loss v1.13 (GFC-2025-v1.13)",
+    "primary_forest_mask": "umd_regional_primary_forest_2001 v201901",
+    "boundaries": "gadm_administrative_boundaries v4.1.85"
+  },
+  "filters": {
+    "umd_tree_cover_density_2000__threshold": 30,
+    "is__umd_regional_primary_forest_2001": true,
+    "years": [
+      2024,
+      2025
+    ]
+  },
+  "query_date": "2026-12-25",
+  "totals": {
+    "countries_with_primary_forest_loss": 89,
+    "loss_2024_ha": 6731252.7,
+    "loss_2025_ha": 4286331.28,
+    "loss_2025_mha_rounded": 4.3,
+    "change_pct": -36.32
+  },
+  "countries": [
+    {
+      "iso3": "BRA",
+      "name": "Brazil",
+      "loss_2024_ha": 2823646.58,
+      "loss_2025_ha": 1626784.83,
+      "share_2025": 0.3795
+    },
+    {
+      "iso3": "BOL",
+      "name": "Bolivia",
+      "loss_2024_ha": 1480900.53,
+      "loss_2025_ha": 622092.62,
+      "share_2025": 0.1451
+    },
+    {
+      "iso3": "COD",
+      "name": "Democratic Republic of the Congo",
+      "loss_2024_ha": 589811.83,
+      "loss_2025_ha": 559439.24,
+      "share_2025": 0.1305
+    },
+    {
+      "iso3": "IDN",
+      "name": "Indonesia",
+      "loss_2024_ha": 258811.68,
+      "loss_2025_ha": 295595.69,
+      "share_2025": 0.069
+    },
+    {
+      "iso3": "PER",
+      "name": "Peru",
+      "loss_2024_ha": 189004.55,
+      "loss_2025_ha": 174047.97,
+      "share_2025": 0.0406
+    },
+    {
+      "iso3": "CMR",
+      "name": "Cameroon",
+      "loss_2024_ha": 95573.5,
+      "loss_2025_ha": 105303.06,
+      "share_2025": 0.0246
+    },
+    {
+      "iso3": "MDG",
+      "name": "Madagascar",
+      "loss_2024_ha": 55929.17,
+      "loss_2025_ha": 91452.79,
+      "share_2025": 0.0213
+    },
+    {
+      "iso3": "COL",
+      "name": "Colombia",
+      "loss_2024_ha": 98219.38,
+      "loss_2025_ha": 81869.68,
+      "share_2025": 0.0191
+    },
+    {
+      "iso3": "LAO",
+      "name": "Laos",
+      "loss_2024_ha": 116514.9,
+      "loss_2025_ha": 80456.44,
+      "share_2025": 0.0188
+    },
+    {
+      "iso3": "MYS",
+      "name": "Malaysia",
+      "loss_2024_ha": 68850.48,
+      "loss_2025_ha": 65238.27,
+      "share_2025": 0.0152
+    },
+    {
+      "iso3": "PNG",
+      "name": "Papua New Guinea",
+      "loss_2024_ha": 43754.51,
+      "loss_2025_ha": 40928.4,
+      "share_2025": 0.0095
+    },
+    {
+      "iso3": "MEX",
+      "name": "Mexico",
+      "loss_2024_ha": 93089.98,
+      "loss_2025_ha": 40485.06,
+      "share_2025": 0.0094
+    },
+    {
+      "iso3": "COG",
+      "name": "Republic of the Congo",
+      "loss_2024_ha": 62044.8,
+      "loss_2025_ha": 40249.7,
+      "share_2025": 0.0094
+    },
+    {
+      "iso3": "LBR",
+      "name": "Liberia",
+      "loss_2024_ha": 38549.69,
+      "loss_2025_ha": 36676.58,
+      "share_2025": 0.0086
+    },
+    {
+      "iso3": "MMR",
+      "name": "Myanmar",
+      "loss_2024_ha": 44555.57,
+      "loss_2025_ha": 32722.06,
+      "share_2025": 0.0076
+    },
+    {
+      "iso3": "REST",
+      "name": "Rest of the tropics",
+      "loss_2024_ha": 671995.55,
+      "loss_2025_ha": 392988.89,
+      "share_2025": 0.0917
+    }
+  ]
+}

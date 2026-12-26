@@ -200,10 +200,30 @@ Written 25 December 2026, before the plate existed in this repo. The only earlie
 
 ---
 
+## Phase 6: Where the loss happened (P6-02)
+
+### H15. 2025 tropical primary forest loss concentration by country (Gemini, P6-02)
+Written 25 December 2026, before issuing any query to the GFW Data API or inspecting any country breakdown for 2025. Known from verified rows in `data/claims.csv`: global humid tropical primary forest loss was 4.3 Mha in 2025, down 36% from 2024's fire-driven record high.
+**Expected:**
+- **Brazil's 2025 share of global loss:** **38%** (range **32%–44%**).
+- **Top 3 countries in 2025:** **1. Brazil (`BRA`), 2. Democratic Republic of the Congo (`COD`), 3. Bolivia (`BOL`)**.
+- **Countries needed to reach 75% of 2025 global loss:** **6 countries** (range **5–7**).
+**Why:** Brazil holds roughly a third of the world's humid tropical primary forest and has topped GFW's annual primary-loss table every year since 2002; DRC has been persistently second or third (~0.5 Mha/yr from shifting agriculture); Bolivia surged to second during the 2024 fires and likely remains top three even after a 2025 drop; and the concentration of remaining primary humid tropical forest across the Amazon, Congo Basin and Maritime Southeast Asia typically pushes cumulative loss past 75% within 5–7 countries.
+**Observed (25 December 2026, `python3 -I pipeline/gfw_country_loss.py` against `gadm__tcl__iso_change v20260424`):**
+- Global 2025 humid tropical primary forest loss (>30% canopy density): **4,286,331.28 ha** across **89 countries** (rounds to **4.3 Mha**, down **36.32%** from **6,731,252.70 ha** in 2024).
+- **Brazil's 2025 share:** **37.95%** (`1,626,784.83 ha`) — within 0.05 percentage points of the 38% point guess (range 32%–44%).
+- **Top 3 countries in 2025:** **1. Brazil (`BRA`, 37.95%)**, **2. Bolivia (`BOL`, 14.51%, `622,092.62 ha`)**, **3. Democratic Republic of the Congo (`COD`, 13.05%, `559,439.24 ha`)** — the exact three countries predicted, but #2 and #3 swapped (even after falling 58% from its 2024 fire peak of `1,480,900.53 ha`, Bolivia still exceeded DRC by `62,653.38 ha`).
+- **Countries needed to reach 75% of 2025 global loss:** **5 countries** (`BRA`, `BOL`, `COD`, `IDN` 6.90%, `PER` 4.06% = **76.47%**; top 4 = 72.41%) — inside the predicted 5–7 range.
+(`gfw_country_loss.py` prints its summary as `H14_SUMMARY`: this entry was H14 when it was written, and became H15 because two were written on the same day.)
+
+**✅ Held** — Brazil's share (37.95% vs 38%), the top-3 country set, and the count to 75% (5, inside 5–7) all held; only the #2/#3 ordering between Bolivia and DRC was reversed.
+
+---
+
 ## Phase 8: every plate, one standard (P8-01)
 
 ### H16. Do the painted plates move smoothly? (Claude, P8-01)
-Written 25 December 2026, after the five plates were rebuilt but before `scripts/check_frames.mjs` or the new `scripts/perf_longtasks.mjs` had been run on any of them. (H15 is kept for #57.) What I knew: dragging the hole in Act III had a median frame of 33.3 ms at 4× throttle. Nothing else had been timed.
+Written 25 December 2026, after the five plates were rebuilt but before `scripts/check_frames.mjs` or the new `scripts/perf_longtasks.mjs` had been run on any of them. What I knew: dragging the hole in Act III had a median frame of 33.3 ms at 4× throttle. Nothing else had been timed.
 **Expected**, in headless Chrome without a GPU:
 - **At 1440 × 900 and 375 × 812, unthrottled:** every plate has a median frame of 16.7 ms and a 90th percentile at or under 34 ms, in its worst moment.
 - **At 1920 × 1080:** the same, except Act III. Its dive from the world to Britain scales a painted map three screens wide, so I expect a median of 33 ms there and a longest frame over 100 ms. It will fail the 20 ms limit that the old rope was held to.
@@ -235,4 +255,4 @@ Final figures for every plate, worst moment. The machine drifted by half over th
 
 ## Tally
 
-Counted from H1–H14 and H16 above (15 entries; H15 is kept for #57): **7 ✅ Held · 5 ❌ Wrong · 1 🟡 Wrong in size · 2 🔵 Open**.
+Counted from H1–H16 above (16 entries): **8 ✅ Held · 5 ❌ Wrong · 1 🟡 Wrong in size · 2 🔵 Open**.
