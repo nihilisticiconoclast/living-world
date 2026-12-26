@@ -204,3 +204,11 @@ Every check we had was green, because no check asked. The first now has a number
 Three hours later the machine itself had slowed. A change that drew *less* seemed to make Act III slower, five runs out of five. The build from before the change was just as slow when timed at that moment.
 
 **Rule:** before timing anything, check that nothing else is running, and run it twice. To compare two builds, alternate them: old, new, old, new. If two runs disagree by more than the limit's margin, the result is "don't know".
+
+### LW-22. Look for the pull request before editing the brief
+
+26 December 2026 (P8-01). P8-01 replaced most of the files that P7-01's brief named, so I rewrote the brief: new counts, a new hazard, and a rehearsal of the whole task. Mistral had opened its pull request for the original brief four hours earlier. The rewrite was thrown away.
+
+Its branch and mine had changed the same lines. Merging Mistral's branch *into* mine settled that once: the two can now go into `main` in either order, and Mistral's commit keeps its name.
+
+**Rule:** before changing a brief, or a file that a queued brief names, list the open pull requests. If two branches must touch the same lines, merge the finished one into the other rather than leaving the clash for whoever merges.

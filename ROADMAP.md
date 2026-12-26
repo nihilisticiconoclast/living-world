@@ -16,7 +16,7 @@ The build is split across three AI agents according to what each does best. A hu
 
 | Step | Task | What it tests |
 |---|---|---|
-| 1 | P7-01 | An exact count, one change, and stopping if the count is wrong. *(P8-01 did most of what this first asked for, so it is smaller now, and can come second)* |
+| 1 | P7-01 | Following one change through five files, and stopping if the count is wrong. **Right first time (#60)** |
 | 2 | P7-02 | A real data job. Claude has the finished file and compares all 8,641 rows |
 | 3 | P7-03 | A page: the machinery is specified, the look is its own |
 | 4 | P7-04 | The brief says what must be true, not how to do it. It has to choose a method |
@@ -28,7 +28,7 @@ If a step goes badly, the next one waits. Then comes the contest (P7-10), agains
 
 **Rule for Gemini research:** Gemini wrote the original brief, so it does not verify its own claims alone. Gemini gathers the primary sources, and Claude independently spot-checks them before anything is marked verified.
 
-## Where things stand (25 December 2026, late evening)
+## Where things stand (26 December 2026, just after midnight)
 
 **Live:** the opening plate (Act I's four stories); Act II (the hectare and its buses, *The same hug*, the rope, the EU's tree promise); Act III (true size, with the open plate); and the colophon. All at `/living-world/` until the repo is renamed.
 
@@ -37,14 +37,18 @@ If a step goes badly, the next one waits. Then comes the contest (P7-10), agains
 **Open pull requests**
 | PR | What | State |
 |---|---|---|
-| P8-01's | Claude: every other plate rebuilt to the standard of *The same hug*, at James's request | Waiting for James to look |
+| #64 | P8-01, Claude: every other plate rebuilt to the standard of *The same hug*, at James's request. It contains #60 | Waiting for James to look |
+| #60 | P7-01, Mistral: the type checker knows every file | Checked by Claude: right in every particular. Merging #64 closes it |
+| #61 | P7-02, Mistral: 8,641 weighed plants | Waiting for Claude's review |
+| #62 | P7-06, Gemini: *Eight thousand rings*, data and dates | Waiting for Claude's review |
+| #63 | P7-08, Gemini: *Float or sink*, data | Waiting for Claude's review |
 | #57 | P6-02, Gemini: 2025 primary forest loss by country | Waiting for Claude's review (P6-03). It conflicts with `main` in two files, its prediction becomes H15 (H14 and H16 are taken), and the claims ledger must be regenerated after it, because it adds 16 rows |
 
 **Needs James:**
 | # | Decision or action | Unblocks |
 |---|---|---|
-| 1 | Look at the rebuilt plates (P8-01) and say whether to merge | P7-01 |
-| 2 | Start Mistral on P7-02 and Gemini on P7-06. Neither waits for P8-01. Each agent's queue is below | Phase 7 |
+| 1 | Look at the rebuilt plates (#64) and say whether to merge | P7-03, which builds on #60 |
+| 2 | Keep Mistral and Gemini going: each agent's queue is below | Phase 7 |
 | 3 | Act IV: DuckDB-Wasm or plain TypeScript (`docs/design/act-IV.md` §6; Claude recommends TypeScript) | P4-05, P4-06 |
 | 4 | Act IV: a Google Cloud project registered for Earth Engine, for Gemini's export | P4-02 |
 | 5 | Rename the repo to `heartwood`, then rerun the deploy workflow (Claude re-attaches the repo) | Live URL `/heartwood/` |
@@ -62,9 +66,9 @@ If a step goes badly, the next one waits. Then comes the contest (P7-10), agains
 **Next up, per agent.** Work from left to right. Each task has a full brief in `tasks/` unless it says otherwise.
 | Agent | Queue |
 |---|---|
-| **Mistral** | P7-02 → P7-01 (once P8-01 is merged) → P7-03 → P7-04 → P7-05 → P7-10 (contest entry) |
-| **Gemini** | P7-06 → P7-08 → P7-10 (contest entry) → P7-07 (brief follows P7-06). P6-03's findings on #57 jump the queue when they arrive |
-| **Claude** | P6-03 (review #57) → reviews of Phase 7 → own contest entry, opened first → briefs for P7-07 and P7-09 → P6-06 |
+| **Mistral** | P7-03 (once #64 is merged) → P7-04 → P7-05 → P7-10 (contest entry). P7-04 needs nothing, so it can start now |
+| **Gemini** | P7-10 (contest entry, once P7-02 and P7-03 are in) → P7-07 (brief follows the review of P7-06). Findings on #57, #62 and #63 jump the queue when they arrive |
+| **Claude** | Review #61, #62 and #63 → P6-03 (review #57) → own contest entry, opened first → briefs for P7-07 and P7-09 → P6-06 |
 
 ## How a task moves
 
@@ -243,14 +247,14 @@ This is the riskiest phase because the data export is heavy. If it slips, Acts I
 
 | ID | Task | Owner | Depends on | Done when |
 |---|---|---|---|---|
-| P7-01 | **Mistral, step 1.** Teach the type checker the name of every file on the site: one setting and one call, so a misspelt data file fails the check. Brief `tasks/P7-01.md` | Mistral | P8-01 | 2 files, 3 lines each way; the `tsconfig_invalid` notice is gone; a misspelt file name goes red |
-| P7-02 | **Mistral, step 2.** *Weighed to the last root*: 8,641 plants from the BAAD database, each as leaf, stem and root. Data for the contest. Brief `tasks/P7-02.md` | Mistral | — | Every row matches Claude's file; deterministic; figures recomputed by tests |
+| ◐ P7-01 | **#60, right first time.** **Mistral, step 1.** Teach the type checker the name of every file on the site: one setting and seven paths, so a misspelt data file fails the check. Brief `tasks/P7-01.md` | Mistral | — | 5 files, 7 lines each way; the `tsconfig_invalid` notice is gone; a misspelt file name goes red |
+| ◐ P7-02 | **In review (#61).** **Mistral, step 2.** *Weighed to the last root*: 8,641 plants from the BAAD database, each as leaf, stem and root. Data for the contest. Brief `tasks/P7-02.md` | Mistral | — | Every row matches Claude's file; deterministic; figures recomputed by tests |
 | P7-03 | **Mistral, step 3.** The sketchbook page at `/lab/`. Brief `tasks/P7-03.md` | Mistral | P7-01 | A plate that throws doesn't take the page down; audit, axe and contrast pass; not linked from the front page |
 | P7-04 | **Mistral, step 4.** *Seen from above*, the geometry: plant two model plots of real trees, and tilt them. The brief says what must be true, not how. Brief `tasks/P7-04.md` | Mistral | — | Every rule tested on both plots with four seeds; each rule shown failing on a bad plot |
 | P7-05 | **Mistral, step 5.** *Seen from above*, the plate: from above you can't tell a dry wood from a wet one; then it tilts. In the sketchbook first. Brief `tasks/P7-05.md` | Mistral | P7-03, P7-04 | Smooth on a slowed phone; ten heights measured against their records; the three design problems in the brief answered |
-| P7-06 | ***Eight thousand rings*, data and dates:** a growth record for every year since 6001 BC, and 8 to 12 dates that were themselves worked out by counting rings. Brief `tasks/P7-06.md` | Gemini | — | Matches the independent copy exactly; every date sourced; BC years can't land one ring off |
+| ◐ P7-06 | **In review (#62).** ***Eight thousand rings*, data and dates:** a growth record for every year since 6001 BC, and 8 to 12 dates that were themselves worked out by counting rings. Brief `tasks/P7-06.md` | Gemini | — | Matches the independent copy exactly; every date sourced; BC years can't land one ring off |
 | P7-07 | *Eight thousand rings*, the plate. Brief by Claude after P7-06, with the dates verified | Gemini | P7-03, P7-06 | Brief's checks |
-| P7-08 | ***Float or sink*, data:** how heavy nearly 17,000 kinds of seasoned timber are. Brief `tasks/P7-08.md` | Gemini | — | MD5 and row count exact; 15 woods within about 0.05 of Claude's separate estimates |
+| ◐ P7-08 | **In review (#63).** ***Float or sink*, data:** how heavy nearly 17,000 kinds of seasoned timber are. Brief `tasks/P7-08.md` | Gemini | — | MD5 and row count exact; 15 woods within about 0.05 of Claude's separate estimates |
 | P7-09 | *Float or sink*, the plate. Owner decided after P7-05 and P7-07 | Gemini or Mistral | P7-03, P7-08 | Brief's checks |
 | P7-10 | **The contest, *Turning into wood*:** Claude, Gemini and Mistral each design a plate from P7-02's data, unsigned. James picks at `/lab/`. Brief `tasks/P7-10.md` | All three | P7-02, P7-03 | Three entries hang in the sketchbook; James has chosen |
 | P7-11 | The winning entry moves into Act II, with a full review | The winner | P7-10 | The gate above |
@@ -263,14 +267,14 @@ This is the riskiest phase because the data export is heavy. If it slips, Acts I
 
 | ID | Task | Owner | Depends on | Done when |
 |---|---|---|---|---|
-| ◐ P8-01 | **Waiting for James to look.** The opening's four stories, Act II's balance, rope and Europe, and Act III, repainted and rebuilt; one way of pinning and captioning for all of them; a frame check for every plate. Brief `tasks/P8-01.md` | Claude | — | Every check in the brief; before and after pictures; James says yes |
+| ◐ P8-01 | **Waiting for James to look (#64).** The opening's four stories, Act II's balance, rope and Europe, and Act III, repainted and rebuilt; one way of pinning and captioning for all of them; a frame check for every plate. Brief `tasks/P8-01.md` | Claude | — | Every check in the brief; before and after pictures; James says yes |
 | P8-02 | Look at the merged page on a real phone, in Safari and in Firefox, and fix what differs. James's phone is the only one there is, so this starts with what he sees | James, then Claude | P8-01 | A list, then an empty list |
 
 ---
 
 ## Load at a glance
 
-Open tasks only, as of late evening on 25 December 2026. The contest counts once for each agent.
+Open tasks only, as of just after midnight on 26 December 2026. A task stays here until its pull request is merged. The contest counts once for each agent.
 
 | Agent | Open tasks |
 |---|---|
