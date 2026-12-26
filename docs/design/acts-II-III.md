@@ -2,6 +2,8 @@
 
 Written 29 November 2026 by Claude. **Merging this document is James's sign-off** (P2-01's done-when). Briefs P2-05 and P2-06 (Act III) are written against it; Act II's briefs (P2-02 to P2-04) follow once its claims are verified in P1-03.
 
+**Replaced by P8-01 on 25 December 2026, except §0.1.** This is the record of how the two Acts were first built. How a plate is framed, pinned and paced is now in `DESIGN.md` §4–§6 and `src/lib/components/Stage.svelte`; what each plate shows is in `tasks/P8-01.md`. The contract for figures (§0.1) still holds.
+
 Rules that apply throughout: `DESIGN.md` (tokens, type, motion, banned list), `.claude/skills/archival-cartography/SKILL.md` (craft), CLAUDE.md hard rules 1, 11 and 12.
 
 ---

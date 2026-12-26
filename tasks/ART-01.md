@@ -2,6 +2,8 @@
 
 **Owner:** Gemini (image generation) · **Reviewer:** Claude · **Sign-off:** James
 
+**Closed 25 December 2026.** P8-01 took Gemini's flat painting apart by script instead (`pipeline/plates/opening.py`), so the layers below are no longer needed. The flat painting is now at `pipeline/plates/source/cross-section.webp`.
+
 ## What this is
 
 The site's look is set by Gemini's own concept art: the painted cross-section of rainforest, oak woodland and boreal forest under a satellite. The page now uses Gemini's full-resolution redraw of it (`static/plates/cross-section.webp`, 2392 × 1258, no text or marks, received 29 November 2026), with live animation drawn on top of it in code: radar pulses, sunlight rays, the trunk lighting up, the soil breathing, and a height scale.

@@ -17,7 +17,7 @@
  *   npm run build && npm run preview
  *   node scripts/check_hug.mjs [url] [cuddly-lamp assets dir]
  *
- * Playwright as in scripts/check_mobile_steps.mjs (set CHROME to use a system Chrome). On a machine
+ * Playwright as in scripts/browser.mjs (set CHROME to use a system Chrome). On a machine
  * that can't reach Google Fonts, set FONTS to a node_modules folder holding @fontsource-variable/fraunces,
  * @fontsource-variable/public-sans and @fontsource/ibm-plex-mono, so lettering has its real width.
  */

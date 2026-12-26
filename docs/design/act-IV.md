@@ -16,7 +16,7 @@ The reader picks a forest. The browser finds the 25 places whose year looks most
 
 ### 2.1 Arrival
 
-- **Full-width plate.** The globe fills the width of the page, with the house paper behind it, and the `ActHeader` heading pins as in Acts II and III. No narrow column.
+- **Full-width plate.** The globe fills the width of the page, with the house paper behind it, and the title and captions come from `Stage`, as in Acts II and III (P8-01). No narrow column.
 - **The globe** is MapLibre in globe projection: land in the house paper tones, sea in `--map-sea-buff`, and the CCI 2024 above-ground biomass layer as the one saturated thing on the map (DESIGN.md §2.2 sequential ramp). It turns slowly until the reader touches it (reduced motion: still).
 - **The first action is made for them.** On arrival the globe is already centred on Wytham Woods, with Wytham's twins drawn. The step text says so: Act II's wood, and its lookalikes. The reader doesn't face a blank globe and an instruction.
 

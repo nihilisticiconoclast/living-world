@@ -23,12 +23,12 @@
 				: entry.value;
 
 		if (unit) {
-			return `${base} ${unit}`;
+			return `${base}\u00a0${unit}`;
 		}
 		if (!entry.unit || NON_DISPLAY_UNITS.has(entry.unit)) {
 			return base;
 		}
-		return entry.unit === '%' ? `${base}%` : `${base} ${entry.unit}`;
+		return entry.unit === '%' ? `${base}%` : `${base}\u00a0${entry.unit}`;
 	}
 
 	const entry = $derived(claim(id));
