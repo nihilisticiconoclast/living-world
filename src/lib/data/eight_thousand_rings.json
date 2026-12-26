@@ -1,0 +1,58 @@
+{
+  "generated_by": "pipeline/eight_thousand_rings.py",
+  "years": 7980,
+  "first_year": {
+    "year": -6000,
+    "label": "6001 BC",
+    "width": 1345,
+    "samples": 11
+  },
+  "last_year": {
+    "year": 1979,
+    "label": "AD 1979",
+    "width": 1160,
+    "samples": 15
+  },
+  "sum_thousandths": 7954753,
+  "widest": {
+    "year": -3816,
+    "label": "3817 BC",
+    "width": 1908,
+    "samples": 31
+  },
+  "zero_width": [
+    {
+      "year": -4606,
+      "label": "4607 BC",
+      "width": 0,
+      "samples": 29
+    }
+  ],
+  "next_narrowest": [
+    {
+      "year": -5371,
+      "label": "5372 BC",
+      "width": 2,
+      "samples": 33
+    },
+    {
+      "year": -1498,
+      "label": "1499 BC",
+      "width": 3,
+      "samples": 16
+    }
+  ],
+  "under_0_2": 121,
+  "reference_2049_bc": {
+    "year": -2048,
+    "label": "2049 BC",
+    "width": 1207,
+    "samples": 20
+  },
+  "samples": {
+    "min": 11,
+    "median": 24,
+    "max": 56,
+    "under_10": 0
+  }
+}

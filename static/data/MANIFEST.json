@@ -16,6 +16,22 @@
       "grain": "one string = the coast, borders or grid within one 150 px square, as an SVG path in the pixels of static/plates/relief-<sheet>.webp"
     },
     {
+      "file": "eight_thousand_rings.json",
+      "sha256": "06ce4b857ea3fabf476882ffb08a01c72abfbb0f0e0c65ba78289c71b04177e6",
+      "bytes": 60568,
+      "script": "pipeline/eight_thousand_rings.py",
+      "commit": "46a192f470b8628c75c393cf971ac6bdcab05c61",
+      "source": {
+        "title": "NOAA/WDS Paleoclimatology - Graybill - Methuselah Walk - PILO - ITRDB CA535",
+        "doi": "10.25921/ppqj-xv48",
+        "version": "2002-04-26",
+        "archive": "ca535-crn-noaa.txt",
+        "archive_md5": "41eb26e9ccae1e8ee4b0bbe37c386246",
+        "terms": "NOAA lists no access constraints and asks for the study to be cited"
+      },
+      "grain": "one entry per calendar year from 6001 BC to AD 1979; year 0 is 1 BC (so -1 is 2 BC and -2048 is 2049 BC); width is the standardised ring-width index in thousandths (1000 = expected growth, not millimetres); samples is the number of measured tree-ring series behind that year"
+    },
+    {
       "file": "same_hug_mid.json",
       "sha256": "2bc693e088faca157a2c2dd76ed54de3934545af541dc1e391d8d83f1b6741e2",
       "bytes": 85044,
