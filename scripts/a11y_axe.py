@@ -12,12 +12,14 @@ Optional third argument: a local cuddly-lamp checkout's assets/ folder, served i
 
 It audits at 1440 x 900 and 375 x 812, once at each moment of each pinned plate ([data-track], see
 scripts/browser.mjs) and once with reduced motion, since a plate shows different things at each. A page
-with no pinned plates (the sketchbook) is scrolled through and audited once.
+with no pinned plates is scrolled through and audited once. On the sketchbook (a url ending in /lab/) it goes
+down the page first, because each sketch is only fetched when the reader comes near, and does both.
 Grain: one line per distinct violation per viewport, with where it was first seen. Exits 1 if any.
 """
 import asyncio
 import os
 import sys
+from urllib.parse import urlparse
 
 from playwright.async_api import async_playwright
 
@@ -35,6 +37,7 @@ GO = """([track, i]) => { const t = document.querySelector(`[data-track="${track
 
 async def audit(url: str, axe_js: str, house_dir: str | None) -> int:
     failures = 0
+    sketchbook = urlparse(url).path.rstrip("/").endswith("/lab")
     async with async_playwright() as p:
         browser = await p.chromium.launch(executable_path=os.environ.get('CHROME') or None)
         for w, h, name in VIEWPORTS:
@@ -49,11 +52,11 @@ async def audit(url: str, axe_js: str, house_dir: str | None) -> int:
             await page.goto(url, wait_until="load")
             await page.wait_for_timeout(1500)
             await page.add_script_tag(content=axe_js)
-            stops = await page.evaluate(STOPS)
+            stops = [] if sketchbook else await page.evaluate(STOPS)
             if not stops:
                 await page.evaluate(WALK)
                 await page.wait_for_timeout(3000)
-                stops = [["the page", 0]]
+                stops = await page.evaluate(STOPS) + [["the page", 0]]
             seen: dict[tuple[str, str], str] = {}
             passes = 0
             for plate, moment in stops + [["reduced motion", 0]]:
@@ -61,6 +64,8 @@ async def audit(url: str, axe_js: str, house_dir: str | None) -> int:
                     await page.emulate_media(reduced_motion="reduce")
                     await page.reload(wait_until="load")
                     await page.wait_for_timeout(1500)
+                    if sketchbook:
+                        await page.evaluate(WALK)
                     await page.add_script_tag(content=axe_js)
                 elif plate != "the page":
                     await page.evaluate(GO, [plate, moment])

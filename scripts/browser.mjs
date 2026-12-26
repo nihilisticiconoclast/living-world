@@ -18,6 +18,8 @@ const PLAYWRIGHT_VERSION = '1.66.0';
 /** The page to check, and optionally a folder to serve the cuddly-lamp house style from instead of jsDelivr. */
 export const url = process.argv[2] ?? 'http://localhost:4173/heartwood/';
 export const house = process.argv[3];
+/** The sketchbook holds whatever is being tried out. Only the front page is held to having its own plates. */
+export const sketchbook = /\/lab\/?$/.test(new URL(url).pathname);
 
 async function playwright() {
 	try {
@@ -76,17 +78,38 @@ export async function visit(browser, { width, height, dpr = 1, reduced = false, 
 	return { ctx, page };
 }
 
+/** The names of the plates in the sketchbook, from the top of the page down. */
+export const sketches = (page) =>
+	page.evaluate(() => [...document.querySelectorAll('section[id]')].filter((s) => !s.parentElement.closest('section[id]')).map((s) => s.id));
+
+/** The sketchbook fetches each plate as the reader reaches it, so go down the page once and wait for them all. */
+async function wake(page) {
+	const at = await page.evaluate(() => scrollY);
+	for (const id of await sketches(page)) {
+		await page.evaluate((name) => document.getElementById(name).scrollIntoView({ block: 'start', behavior: 'instant' }), id);
+		await page.waitForTimeout(500);
+	}
+	await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), at);
+}
+
+/** The pinned plates in one part of the page, as it stands. */
+export const pinned = (page, within = 'body') =>
+	page.evaluate(
+		(where) =>
+			[...document.querySelector(where).querySelectorAll('[data-track]')].map((t) => ({
+				id: t.dataset.track,
+				moments: t.querySelectorAll('[data-caption]').length
+			})),
+		within
+	);
+
 /**
  * The pinned plates, from the top of the page down. Throws if there are none, because an empty check must not pass,
  * unless the caller has something else to check on such a page (the sketchbook at /lab/, say).
  */
 export async function plates(page, { orNone = false } = {}) {
-	const found = await page.evaluate(() =>
-		[...document.querySelectorAll('[data-track]')].map((t) => ({
-			id: t.dataset.track,
-			moments: t.querySelectorAll('[data-caption]').length
-		}))
-	);
+	if (sketchbook) await wake(page);
+	const found = await pinned(page);
 	if (!found.length && !orNone) throw new Error('no pinned plates ([data-track]) on this page');
 	return found;
 }
