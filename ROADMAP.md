@@ -19,7 +19,7 @@ The build is split across three AI agents according to what each does best. A hu
 | 1 | P7-01 | Following one change through five files, and stopping if the count is wrong. **Right first time** |
 | 2 | P7-02 | A real data job. **Right first time.** In 77 heights it differed from Claude's finished file, and Mistral's were the correct ones |
 | 3 | P7-03 | A page: the machinery is specified, the look is its own. **Next** |
-| 4 | P7-04 | The brief says what must be true, not how to do it. It has to choose a method |
+| 4 | P7-04 | The brief says what must be true, not how to do it. It has to choose a method. **In (#65), before step 3** |
 | 5 | P7-05 | A whole plate, its first |
 
 If a step goes badly, the next one waits. Then comes the contest (P7-10), against Gemini and Claude.
@@ -59,7 +59,7 @@ If a step goes badly, the next one waits. Then comes the contest (P7-10), agains
 **Next up, per agent.** Work from left to right. Each task has a full brief in `tasks/` unless it says otherwise.
 | Agent | Queue |
 |---|---|
-| **Mistral** | P7-03 → P7-04 → P7-05 → P7-10 (contest entry) |
+| **Mistral** | P7-03 → P7-05 → P7-10 (contest entry). P7-04 is in (#65) |
 | **Gemini** | P7-07 (start with the pictures, which don't wait for P7-03) → P7-10 (contest entry, once P7-03 is in) → P6-04 (brief to come) |
 | **Claude** | Reviews as they arrive → own contest entry, opened first, once P7-03 is in → briefs for P6-04 and P7-09 → P6-06 |
 
@@ -243,7 +243,7 @@ This is the riskiest phase because the data export is heavy. If it slips, Acts I
 | ☑ P7-01 | **Merged 26 Dec (#60, inside #64), right first time.** **Mistral, step 1.** Teach the type checker the name of every file on the site: one setting and seven paths, so a misspelt data file fails the check. Brief `tasks/P7-01.md` | Mistral | — | 5 files, 7 lines each way; the `tsconfig_invalid` notice is gone; a misspelt file name goes red |
 | ☑ P7-02 | **Merged 26 Dec (#61), right first time.** **Mistral, step 2.** *Weighed to the last root*: 8,641 plants from the BAAD database, each as leaf, stem and root. Data for the contest. Brief `tasks/P7-02.md` | Mistral | — | Every row matches Claude's file; deterministic; figures recomputed by tests |
 | P7-03 | **Mistral, step 3.** The sketchbook page at `/lab/`. Brief `tasks/P7-03.md` | Mistral | P7-01 | A plate that throws doesn't take the page down; audit, axe and contrast pass; not linked from the front page |
-| P7-04 | **Mistral, step 4.** *Seen from above*, the geometry: plant two model plots of real trees, and tilt them. The brief says what must be true, not how. Brief `tasks/P7-04.md` | Mistral | — | Every rule tested on both plots with four seeds; each rule shown failing on a bad plot |
+| ◐ P7-04 | **In review (#65).** **Mistral, step 4.** *Seen from above*, the geometry: plant two model plots of real trees, and tilt them. The brief says what must be true, not how. Brief `tasks/P7-04.md` | Mistral | — | Every rule tested on both plots with four seeds; each rule shown failing on a bad plot |
 | P7-05 | **Mistral, step 5.** *Seen from above*, the plate: from above you can't tell a dry wood from a wet one; then it tilts. In the sketchbook first. Brief `tasks/P7-05.md` | Mistral | P7-03, P7-04 | Smooth on a slowed phone; ten heights measured against their records; the three design problems in the brief answered |
 | ☑ P7-06 | **Merged 26 Dec (#62).** All 7,980 widths and all 12 dates right; the notes beside the dates reworded by Claude (LW-25). ***Eight thousand rings*, data and dates:** a growth record for every year since 6001 BC, and 8 to 12 dates that were themselves worked out by counting rings. Brief `tasks/P7-06.md` | Gemini | — | Matches the independent copy exactly; every date sourced; BC years can't land one ring off |
 | P7-07 | ***Eight thousand rings*, the plate:** a tray of forty tree-ring cores, twelve tags, and 28 rings for the reader to count. In the sketchbook first. Brief `tasks/P7-07.md` | Gemini | P7-06; P7-03 to hang it | No ring out of place, shown failing on a file one year out; no tag over another at nine screen sizes; works with one thumb |
