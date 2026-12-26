@@ -201,4 +201,6 @@ Every check we had was green, because no check asked. The first now has a number
 
 25 December 2026 (P8-01). The first run of the new frame check failed four plates at 1920 × 1080. An earlier timing run had been moved to the background and hadn't finished. With nothing else running, the same build failed one.
 
-**Rule:** before timing anything, check that nothing else is running, and run it twice. If two runs disagree by more than the limit's margin, the result is "don't know".
+Three hours later the machine itself had slowed. A change that drew *less* seemed to make Act III slower, five runs out of five. The build from before the change was just as slow when timed at that moment.
+
+**Rule:** before timing anything, check that nothing else is running, and run it twice. To compare two builds, alternate them: old, new, old, new. If two runs disagree by more than the limit's margin, the result is "don't know".

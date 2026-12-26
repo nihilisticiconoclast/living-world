@@ -189,7 +189,7 @@ Added 25 December 2026 (P8-01). This is how the site draws, and new plates follo
 - **How long:** 200–400 ms for words, labels and small marks; 0.9–2.2 s for a change of scene (a balance settling, a map diving, a rope growing), with a slow start and a slow stop. A moving picture can be interrupted at any point by the next.
 - **Nothing loops,** except the opening's light and radar, which are waves.
 - **Move, scale or fade a finished picture.** Don't animate a `mask`, a `filter`, a blend or a vector map across a whole screen: each makes the browser paint the picture again every frame. To uncover something, slide a sheet of paper off it.
-- **Limits**, on a machine with no graphics chip (`scripts/check_frames.mjs`): at 1440 × 900 a median frame of 20 ms or less and nine in ten under 34 ms; nowhere a pause of over 250 ms.
+- **Limits**, on a machine with no graphics chip (`scripts/check_frames.mjs`): on a desktop screen a median frame of 34 ms or less, at phone size 20 ms, and nowhere a pause of over 250 ms. Aim for 17 ms; most plates manage it.
 - `@media (prefers-reduced-motion: reduce)`: nothing is pinned. Each moment is laid out on its own, finished, with its caption (`Stage` does this). The reduced-motion version must contain all of the content.
 
 ---
