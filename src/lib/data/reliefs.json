@@ -1,0 +1,36 @@
+{
+  "generated_by": "pipeline/plates/make.py",
+  "world": {
+    "width": 1480,
+    "height": 720,
+    "scale": 273.4027,
+    "x": 740,
+    "y": 360,
+    "centre": [
+      0,
+      0
+    ]
+  },
+  "home": {
+    "width": 2930,
+    "height": 2150,
+    "scale": 4969.38,
+    "x": 1170,
+    "y": 858,
+    "centre": [
+      1,
+      53
+    ]
+  },
+  "mercator": {
+    "width": 2790,
+    "height": 2364,
+    "scale": 2420.98,
+    "x": 1140,
+    "y": 1200,
+    "centre": [
+      1,
+      53
+    ]
+  }
+}

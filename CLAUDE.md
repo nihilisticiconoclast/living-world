@@ -78,7 +78,7 @@ Taken from change-ringing, where one PR took twenty minutes to accept and compar
 
 ## Stack
 
-SvelteKit (Svelte 5 runes, TypeScript) + `@sveltejs/adapter-static` · MapLibre GL JS · Protomaps basemaps · PMTiles · d3-geo · DuckDB-Wasm (Web Worker) · Scrollama · Python pipeline (rasterio, pystac-client, duckdb, pmtiles).
+SvelteKit (Svelte 5 runes, TypeScript) + `@sveltejs/adapter-static` · pictures painted offline by Python (cairo, numpy, OpenCV; `pipeline/plates/`) · d3-geo and Natural Earth, offline and in tests only · for Act IV: MapLibre GL JS, Protomaps basemaps, PMTiles, DuckDB-Wasm (Web Worker) · Python pipeline (rasterio, pystac-client, duckdb, pmtiles).
 
 Use Svelte 5 runes (`$state`, `$derived`, `$effect`, `$props`), not legacy `export let` or stores, unless a library requires them.
 
@@ -94,6 +94,15 @@ BASE_PATH='' npm run build   # build for serving from a domain root (any other v
 npm run preview    # serve the production build locally
 npm run check      # svelte-kit sync + svelte-check (types)
 npm run verify     # every check CI runs, in one command (added by P0-13)
+
+# With `npm run preview` running, and a browser (see scripts/browser.mjs):
+npm run check:moments   # every caption readable, nothing over anything, at nine screen sizes
+npm run check:frames    # every plate moves smoothly
+npm run check:perf      # nothing blocks the page, at a quarter of the speed
+npm run check:audit     # overflow, spelling, stray digits, bytes, jumps while loading
+npm run check:contrast  # every control, in every state
+
+python3 -I pipeline/plates/make.py --check   # the painted pictures match their painters
 ```
 
 Deploys to GitHub Pages on every push to `main` (added by P0-09). The build is not byte-deterministic, because SvelteKit's default `kit.version.name` is a timestamp. That's harmless while `build/` is never committed.
@@ -111,11 +120,13 @@ docs/decisions/                 decision records with numbers and acceptance tes
 docs/design/                    design intent for each Act and phase, with sketches
 data/claims.csv                 every on-page claim and its verification status
 data/research/                  sourced findings that Claude hasn't verified yet; never shown on the page
-pipeline/                       offline Python; raw/ is git-ignored
+pipeline/                       offline scripts; raw/ is git-ignored
+pipeline/plates/                the painters: make.py runs them all (P8-01)
 static/data|plates|wasm/        published assets (fonts come from the linked cuddly-lamp house style, not static/)
 src/lib/styles/tokens.css       colour and type tokens (mirrors DESIGN.md)
 src/lib/data/sources.json       citations used by components
-src/lib/components/acts/        one component per Act
+src/lib/components/Stage.svelte every pinned plate: moments, captions, still version (P8-01)
+src/lib/components/acts/        two files a plate: the words (Act2Rope) and the picture (Rope)
 src/lib/components/lab/         plates being tried out, shown at /lab/ (added by P7-03)
 src/lib/workers/                DuckDB worker
 ```

@@ -2,6 +2,20 @@
   "schema_version": 1,
   "files": [
     {
+      "file": "atlas_outlines.json",
+      "sha256": "7264c37b4d1889d6a79195240ac0eb30b79d00a639205cd65d800f326047450a",
+      "bytes": 383021,
+      "script": "pipeline/atlas.mjs",
+      "commit": "e3fe0681d2c541eb968e38bd543b9231a8d99fd3",
+      "source": {
+        "title": "Natural Earth, through world-atlas",
+        "doi": "none (public domain, naturalearthdata.com)",
+        "version": "2.0.2",
+        "license": "public domain"
+      },
+      "grain": "one string = the coast, borders or grid within one 150 px square, as an SVG path in the pixels of static/plates/relief-<sheet>.webp"
+    },
+    {
       "file": "same_hug_mid.json",
       "sha256": "2bc693e088faca157a2c2dd76ed54de3934545af541dc1e391d8d83f1b6741e2",
       "bytes": 85044,
